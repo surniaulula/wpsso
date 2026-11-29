@@ -282,9 +282,9 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Developer Notes**
 	* None.
 * **Requires At Least**
-	* PHP v7.4.33.
-	* WordPress v6.0.
-	* WPSSO Update Manager v7.2.0 (for Premium edition).
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 **Version 22.8.0 (2026/11/26)**
 
