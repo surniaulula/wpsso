@@ -2392,7 +2392,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			'php' => array(
 				'label'       => 'PHP',
 				'min_version' => '7.4.33',	// Hard limit - deactivate the plugin when activating.
-				'rec_version' => '7.4.33',	// Soft limit - issue warning if lower version found.
+				'rec_version' => '8.2.36',	// Soft limit - issue warning if lower version found.
 				'version_url' => 'https://www.php.net/supported-versions.php',
 				'extensions'  => array(
 					'curl' => array(	// PHP extension name.
@@ -2459,8 +2459,8 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			'wp' => array(
 				'label'       => 'WordPress',
-				'min_version' => '5.9',		// Hard limit - deactivate the plugin when activating.
-				'rec_version' => '6.6.2',	// Soft limit - issue warning if lower version found.
+				'min_version' => '6.0',		// Hard limit - deactivate the plugin when activating.
+				'rec_version' => '7.1.5',	// Soft limit - issue warning if lower version found.
 				'version_url' => 'https://codex.wordpress.org/Supported_Versions?nocache=1',
 				'tb_iframe'   => array(		// Thickbox iframe.
 					'width'  => 772,	// Url query argument.
