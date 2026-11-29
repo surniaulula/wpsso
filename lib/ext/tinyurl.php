@@ -94,20 +94,7 @@ if ( ! class_exists( 'SuextTinyUrl' ) ) {
 			// rebuild url if we don't use post
 			if( ! empty( $aParameters ) ) {
 
-				// init var
-				$queryString = '';
-
-				// loop parameters and add them to the queryString
-				foreach( $aParameters as $key => $value) {
-
-					$queryString .= '&'. $key .'='. urlencode(utf8_encode($value));
-				}
-
-				// cleanup querystring
-				$queryString = trim($queryString, '&');
-
-				// append to url
-				$url .= (strpos($url, '?') === false ? '?' : '&').$queryString;
+				add_query_arg( $aParameters, $url );	// Added by jsmoriss 2026/11/28.
 			}
 
 			// set options
