@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.8.1\n"
+"Project-Id-Version: WPSSO Core 22.8.2-dev.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -9887,11 +9887,11 @@ msgstr ""
 
 #: lib/media.php:1803 lib/register.php:315 lib/util-cache.php:481
 #: lib/util.php:897 lib/util.php:1012 lib/util.php:1044 lib/util.php:1082
-#: lib/util.php:3583
+#: lib/util.php:3596
 msgid "%s warning:"
 msgstr ""
 
-#: lib/media.php:1804 lib/util.php:898 lib/util.php:3584
+#: lib/media.php:1804 lib/util.php:898 lib/util.php:3597
 msgid "longer than recommended max of %1$.3f secs"
 msgstr ""
 
@@ -15190,26 +15190,26 @@ msgstr ""
 msgid "adding schema product"
 msgstr ""
 
-#: lib/schema.php:746
+#: lib/schema.php:753
 msgid "adding schema"
 msgstr ""
 
-#: lib/schema.php:2247
+#: lib/schema.php:2254
 msgid "adding schema %s #%d image"
 msgstr ""
 
-#: lib/schema.php:2420
+#: lib/schema.php:2427
 msgid ""
 "Please note that although the Schema standard allows the subject of a review "
 "to be any Schema type, <a href=\"%1$s\">Google does not allow reviews for "
 "the Schema %2$s type</a>."
 msgstr ""
 
-#: lib/schema.php:2447
+#: lib/schema.php:2454
 msgid "adding reviewed subject image"
 msgstr ""
 
-#: lib/schema.php:4348
+#: lib/schema.php:4355
 msgid "checking schema properties"
 msgstr ""
 
@@ -15482,7 +15482,7 @@ msgctxt "option label"
 msgid "Use Plugin MO Translations"
 msgstr ""
 
-#: lib/submenu/advanced.php:288 lib/util.php:3607
+#: lib/submenu/advanced.php:288 lib/util.php:3620
 msgctxt "option label"
 msgid "Disable Cache for Debugging"
 msgstr ""
@@ -16392,11 +16392,11 @@ msgstr ""
 msgid "Slow PHP function detected - %1$s took %2$.3f secs for %3$s (%4$s)."
 msgstr ""
 
-#: lib/util.php:910 lib/util.php:3588
+#: lib/util.php:910 lib/util.php:3601
 msgid "See %s for more information."
 msgstr ""
 
-#: lib/util.php:911 lib/util.php:3589
+#: lib/util.php:911 lib/util.php:3602
 msgid "Server request URI = %s"
 msgstr ""
 
@@ -16434,150 +16434,150 @@ msgid ""
 "the missing function installed."
 msgstr ""
 
-#: lib/util.php:3581
+#: lib/util.php:3594
 msgid "https://developer.wordpress.org/reference/hooks/%s/"
 msgstr ""
 
-#: lib/util.php:3585
+#: lib/util.php:3598
 msgid ""
 "Slow filter hook(s) detected - WordPress took %1$.3f secs to execute the "
 "\"%2$s\" filter (%3$s)."
 msgstr ""
 
-#: lib/util.php:3613
+#: lib/util.php:3626
 msgid ""
 "Slow filter hook(s) detected - the WordPress %1$s filter took %2$.3f seconds "
 "to execute."
 msgstr ""
 
-#: lib/util.php:3615
+#: lib/util.php:3628
 msgid ""
 "This is longer than the recommended maximum of %1$.3f seconds and may affect "
 "page load time."
 msgstr ""
 
-#: lib/util.php:3617
+#: lib/util.php:3630
 msgid ""
 "You should consider reviewing active plugin and theme functions hooked into "
 "the WordPress %1$s filter for slow and/or sub-optimal PHP code."
 msgstr ""
 
-#: lib/util.php:3619
+#: lib/util.php:3632
 msgid ""
 "Activating the %1$s plugin and enabling the the %2$s option (to apply the "
 "filter consistently) may provide more information on the specific hooks or "
 "PHP code affecting performance."
 msgstr ""
 
-#: lib/util.php:4010
+#: lib/util.php:4023
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr ""
 
-#: lib/util.php:4011
+#: lib/util.php:4024
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr ""
 
-#: lib/util.php:4015
+#: lib/util.php:4028
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
-#: lib/util.php:4016
+#: lib/util.php:4029
 msgctxt "validator type"
 msgid "Microdata"
 msgstr ""
 
-#: lib/util.php:4020
+#: lib/util.php:4033
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr ""
 
-#: lib/util.php:4021
+#: lib/util.php:4034
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr ""
 
-#: lib/util.php:4025
+#: lib/util.php:4038
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr ""
 
-#: lib/util.php:4026
+#: lib/util.php:4039
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr ""
 
-#: lib/util.php:4030
+#: lib/util.php:4043
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr ""
 
-#: lib/util.php:4031
+#: lib/util.php:4044
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr ""
 
-#: lib/util.php:4035
+#: lib/util.php:4048
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr ""
 
-#: lib/util.php:4036
+#: lib/util.php:4049
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr ""
 
-#: lib/util.php:4040
+#: lib/util.php:4053
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
-#: lib/util.php:4041
+#: lib/util.php:4054
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr ""
 
-#: lib/util.php:4045
+#: lib/util.php:4058
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr ""
 
-#: lib/util.php:4046
+#: lib/util.php:4059
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr ""
 
-#: lib/util.php:4050
+#: lib/util.php:4063
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr ""
 
-#: lib/util.php:4051
+#: lib/util.php:4064
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr ""
 
-#: lib/util.php:4056
+#: lib/util.php:4069
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4057
+#: lib/util.php:4070
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4127
+#: lib/util.php:4140
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4137
+#: lib/util.php:4150
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 

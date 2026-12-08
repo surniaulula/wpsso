@@ -504,6 +504,9 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 				} else WpssoSchemaGraph::optimize_json( $graph_json );
 
+				/*
+				 * Calls wp_json_encode() with JSON_UNESCAPED_SLASHES and JSON_HEX_TAG flags by default.
+				 */
 				$schema_scripts[][] = '<script type="application/ld+json" id="wpsso-schema-graph">' .
 					$this->p->util->json_format( $graph_json ) . '</script>' . "\n";
 			}
@@ -692,7 +695,11 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 				$css_id = 'wpsso-schema-' . md5( serialize( $json_data ) );	// md5() input must be a string.
 			}
 
-			return '<script type="application/ld+json" id="' . $css_id . '">' . $this->p->util->json_format( $json_data ) . '</script>' . "\n";
+			/*
+			 * Calls wp_json_encode() with JSON_UNESCAPED_SLASHES and JSON_HEX_TAG flags by default.
+			 */
+			return '<script type="application/ld+json" id="' . $css_id . '">' .
+				$this->p->util->json_format( $json_data ) . '</script>' . "\n";
 		}
 
 		public function get_mod_json_data( array $mod ) {

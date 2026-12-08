@@ -1983,19 +1983,22 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $long_url;
 		}
 
-		public function json_format( array $data, $options = 0, $depth = 32 ) {
+		/*
+		 * Calls wp_json_encode() with JSON_UNESCAPED_SLASHES and JSON_HEX_TAG flags by default.
+		 */
+		public function json_format( array $data, $flags = 0, $depth = 128 ) {
 
-			if ( 0 === $options ) {
+			if ( 0 === $flags ) {
 
-				$options = JSON_UNESCAPED_SLASHES;
+				$flags = JSON_UNESCAPED_SLASHES|JSON_HEX_TAG;
 			}
 
 			if ( $this->is_json_pretty() ) {
 
-				$options = $options|JSON_PRETTY_PRINT;
+				$flags = $flags|JSON_PRETTY_PRINT;
 			}
 
-			return wp_json_encode( $data, $options, $depth );
+			return wp_json_encode( $data, $flags, $depth );
 		}
 
 		/*
@@ -2462,6 +2465,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 					$url = self::get_url( $remove_ignored_args = true );	// Uses a local cache.
 
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'self::get_url() returned "' . $url . '"' );
+					}
+
 					$url = apply_filters( 'wpsso_server_request_url', $url );
 				}
 			}
@@ -2913,6 +2921,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			} else {	// Example: file/
 
 				$base = self::get_url( $remove_ignored_args = true );	// Uses a local cache.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'self::get_url() returned "' . $url . '"' );
+				}
 
 				if ( false !== strpos( $base, '?' ) ) {
 

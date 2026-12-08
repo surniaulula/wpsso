@@ -2434,7 +2434,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		}
 
 		/*
-		 * Get the current $_SERVER[ 'REQUEST_URI' ] URL, optionally with tracking and advertising query args removed.
+		 * Get the current $_SERVER[ 'REQUEST_URI' ] URL and optionally remove tracking query args.
 		 */
 		public static function get_url( $clean_args = true ) {
 
@@ -2449,7 +2449,14 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			$base_url = preg_replace( '/^(.*\/\/[^\/]*).*$/', '$1', get_home_url() );
 
-			$local_cache[ $cache_idx ] = esc_url_raw( $base_url . $_SERVER[ 'REQUEST_URI' ] );
+			/*
+			 * Do not trust 'REQUEST_URI':
+			 *
+			 * rawurldecode() Returns a string in which the sequences with percent (%) signs followed by two hex digits
+			 * have been replaced with literal characters, and wp_strip_all_tags() strips all HTML tags including
+			 * 'script' and 'style' (and their content). 
+			 */
+			$stripped_url = wp_strip_all_tags( rawurldecode( $base_url . $_SERVER[ 'REQUEST_URI' ] ) );
 
 			if ( $clean_args ) {	// Remove tracking and advertising query args.
 
@@ -2461,11 +2468,11 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 					$query_args = array_fill_keys( array_keys( $query_args ), false );	// Set all values to false.
 
-					$local_cache[ $cache_idx ] = add_query_arg( $query_args, $local_cache[ $cache_idx ] );	// Remove keys with false values.
+					$stripped_url = add_query_arg( $query_args, $stripped_url );	// Remove keys with false values.
 				}
 			}
 
-			return $local_cache[ $cache_idx ];
+			return $local_cache[ $cache_idx ] = sanitize_url( $stripped_url );
 		}
 
 		public static function get_use_post_string( $use_post ) {
