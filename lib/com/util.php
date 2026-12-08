@@ -2473,7 +2473,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 				}
 			}
 
-			return $local_cache[ $cache_idx ] = sanitize_url( $stripped_url );
+			return $local_cache[ $cache_idx ] = sanitize_url( $stripped_url );	// Sanitize and save to local cache.
 		}
 
 		public static function get_use_post_string( $use_post ) {
