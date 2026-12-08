@@ -86,7 +86,7 @@ function sucomShowLibraryImage( t, e ) {
 
 	var img_lib_value = jQuery( '#' + img_lib_css_id ).val();
 
-	if ( 'wp' === img_lib_value && Number.isInteger( img_id_thumb ) ) {
+	if ( 'wp' === img_lib_value && !isNaN( img_id_thumb ) ) {
 
 		if ( img_url_css_id ) {
 
@@ -154,7 +154,7 @@ function sucomSelectLibraryImage( t, e ) {
 
 		var img_id = jQuery( t ).attr( 'data-wp-img-id' );
 
-		if ( img_id && Number.isInteger( img_id ) ) {
+		if ( img_id && !isNaN( img_id ) ) {
 
 			var selection  = window.sucom_image_upload_media.state().get( 'selection' );
 			var attachment = wp.media.attachment( img_id );
