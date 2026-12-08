@@ -448,7 +448,7 @@ function sucomPlaceholderDep( container_id, container_dep_id ) {
 
 	if ( '' === dep_val ) dep_val = dep_el.attr( 'placeholder' );
 
-	el.attr( 'placeholder', dep_val ).on( 'change' );
+	el.attr( 'placeholder', dep_val ).change();	// Trigger a change event.
 }
 
 /*
