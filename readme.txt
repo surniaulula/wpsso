@@ -278,8 +278,9 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Improvements**
 	* None.
 * **Bugfixes**
-	* None.
+	* Fixed validation of uploaded image ID strings as numbers.
 * **Developer Notes**
+	* Replaced `Number.isInteger()` by `!isNaN()`.
 	* Added extra sanitation to the `SucomUtil::get_url()` method.
 	* Added `JSON_HEX_TAG` flag by default to `WpssoUtil->json_format()` method.
 * **Requires At Least**
@@ -629,7 +630,7 @@ WPSSO Core can reduce its use of the WordPress transients cache (used by plugins
 
 = 22.8.2-dev.1 =
 
-(2026/12/08) None.
+(2026/12/08) Fixed validation of uploaded image ID strings as numbers.
 
 = 22.8.1 =
 
