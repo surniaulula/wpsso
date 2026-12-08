@@ -1982,6 +1982,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 *	get_url()
 		 *	get_use_post_string()
 		 *	insert_html_tag_attributes()
+		 *	mb_convert_encoding_utf8_html_entities
 		 *	mb_convert_encoding_ucs2_utf8()
 		 *	mb_decode_numericentity_utf8()
 		 *	minify_css()
@@ -2501,6 +2502,24 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			}
 
 			return $html;
+		}
+
+		/*
+		 * PHP 8.2 mb_convert_encoding() will no longer return the following non text encodings:
+		 *
+		 * "Base64", "QPrint", "UUencode", "HTML entities", "7 bit" and "8 bit".
+		 */
+		public static function mb_convert_encoding_utf8_html_entities( &$html ) {	// Pass by reference is OK.
+
+			if ( function_exists( 'htmlentities' ) && function_exists( 'mb_encode_numericentity' ) ) {	// Just in case.
+
+				/*
+				 * Use call_user_func_array() to pass $html by reference.
+				 */
+				call_user_func_array( 'htmlentities', array( &$html, ENT_QUOTES, 'UTF-8', $double_encode = false ) );
+
+				call_user_func_array( 'mb_encode_numericentity', array( &$html, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' ) );
+			}
 		}
 
 		public static function mb_convert_encoding_ucs2_utf8( array $match ) {

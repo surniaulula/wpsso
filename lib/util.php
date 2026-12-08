@@ -1638,21 +1638,13 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$is_admin = is_admin();	// Optimize and call once.
 
-			if ( ! function_exists( 'mb_convert_encoding' ) ) {
-
-				$this->php_function_missing( 'mb_convert_encoding()', __METHOD__ );
-
-				return false;
-			}
-
 			if ( ! class_exists( 'DOMDocument' ) ) {
 
 				$this->php_class_missing( 'DOMDocument', __METHOD__ );
 
 				return false;
-			}
 
-			if ( empty( $request ) ) {	// Just in case.
+			} elseif ( empty( $request ) ) {	// Just in case.
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1660,9 +1652,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 
 				return false;
-			}
 
-			if ( empty( $query ) ) {	// Just in case.
+			} elseif ( empty( $query ) ) {	// Just in case.
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1727,13 +1718,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 			}
 
-			if ( function_exists( 'mb_convert_encoding' ) ) {	// Just in case.
-
-				/*
-				 * Use call_user_func_array() to pass $html by reference.
-				 */
-				call_user_func_array( 'mb_convert_encoding', array( &$html, $to_encoding = 'HTML-ENTITIES', $from_encoding = 'UTF-8' ) );
-			}
+			SucomUtil::mb_convert_encoding_utf8_html_entities( $html );
 
 			/*
 			 * U = Invert greediness of quantifiers, so they are NOT greedy by default, but become greedy if followed by ?.

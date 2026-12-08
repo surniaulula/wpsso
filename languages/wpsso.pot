@@ -9887,11 +9887,11 @@ msgstr ""
 
 #: lib/media.php:1803 lib/register.php:315 lib/util-cache.php:481
 #: lib/util.php:897 lib/util.php:1012 lib/util.php:1044 lib/util.php:1082
-#: lib/util.php:3596
+#: lib/util.php:3581
 msgid "%s warning:"
 msgstr ""
 
-#: lib/media.php:1804 lib/util.php:898 lib/util.php:3597
+#: lib/media.php:1804 lib/util.php:898 lib/util.php:3582
 msgid "longer than recommended max of %1$.3f secs"
 msgstr ""
 
@@ -15482,7 +15482,7 @@ msgctxt "option label"
 msgid "Use Plugin MO Translations"
 msgstr ""
 
-#: lib/submenu/advanced.php:288 lib/util.php:3620
+#: lib/submenu/advanced.php:288 lib/util.php:3605
 msgctxt "option label"
 msgid "Disable Cache for Debugging"
 msgstr ""
@@ -16392,11 +16392,11 @@ msgstr ""
 msgid "Slow PHP function detected - %1$s took %2$.3f secs for %3$s (%4$s)."
 msgstr ""
 
-#: lib/util.php:910 lib/util.php:3601
+#: lib/util.php:910 lib/util.php:3586
 msgid "See %s for more information."
 msgstr ""
 
-#: lib/util.php:911 lib/util.php:3602
+#: lib/util.php:911 lib/util.php:3587
 msgid "Server request URI = %s"
 msgstr ""
 
@@ -16408,176 +16408,176 @@ msgstr ""
 msgid "Error reading the %s file for the product categories list."
 msgstr ""
 
-#: lib/util.php:1695
+#: lib/util.php:1686
 msgid "The <code>%1$s</code> request argument is not HTML or a valid URL."
 msgstr ""
 
-#: lib/util.php:1723
+#: lib/util.php:1714
 msgid "Error getting HTML from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/util.php:1756
+#: lib/util.php:1741
 msgid "Webpage retrieved from <a href=\"%1$s\">%1$s</a> is empty."
 msgstr ""
 
 #. translators: %1$s is the class name.
-#: lib/util.php:1867
+#: lib/util.php:1852
 msgid ""
 "The PHP %s class is missing &ndash; contact your hosting provider to have "
 "the missing class installed."
 msgstr ""
 
 #. translators: %1$s is the function name.
-#: lib/util.php:1881
+#: lib/util.php:1866
 msgid ""
 "The PHP %s function is missing &ndash; contact your hosting provider to have "
 "the missing function installed."
 msgstr ""
 
-#: lib/util.php:3594
+#: lib/util.php:3579
 msgid "https://developer.wordpress.org/reference/hooks/%s/"
 msgstr ""
 
-#: lib/util.php:3598
+#: lib/util.php:3583
 msgid ""
 "Slow filter hook(s) detected - WordPress took %1$.3f secs to execute the "
 "\"%2$s\" filter (%3$s)."
 msgstr ""
 
-#: lib/util.php:3626
+#: lib/util.php:3611
 msgid ""
 "Slow filter hook(s) detected - the WordPress %1$s filter took %2$.3f seconds "
 "to execute."
 msgstr ""
 
-#: lib/util.php:3628
+#: lib/util.php:3613
 msgid ""
 "This is longer than the recommended maximum of %1$.3f seconds and may affect "
 "page load time."
 msgstr ""
 
-#: lib/util.php:3630
+#: lib/util.php:3615
 msgid ""
 "You should consider reviewing active plugin and theme functions hooked into "
 "the WordPress %1$s filter for slow and/or sub-optimal PHP code."
 msgstr ""
 
-#: lib/util.php:3632
+#: lib/util.php:3617
 msgid ""
 "Activating the %1$s plugin and enabling the the %2$s option (to apply the "
 "filter consistently) may provide more information on the specific hooks or "
 "PHP code affecting performance."
 msgstr ""
 
-#: lib/util.php:4023
+#: lib/util.php:4008
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr ""
 
-#: lib/util.php:4024
+#: lib/util.php:4009
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr ""
 
-#: lib/util.php:4028
+#: lib/util.php:4013
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
-#: lib/util.php:4029
+#: lib/util.php:4014
 msgctxt "validator type"
 msgid "Microdata"
 msgstr ""
 
-#: lib/util.php:4033
+#: lib/util.php:4018
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr ""
 
-#: lib/util.php:4034
+#: lib/util.php:4019
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr ""
 
-#: lib/util.php:4038
+#: lib/util.php:4023
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr ""
 
-#: lib/util.php:4039
+#: lib/util.php:4024
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr ""
 
-#: lib/util.php:4043
+#: lib/util.php:4028
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr ""
 
-#: lib/util.php:4044
+#: lib/util.php:4029
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr ""
 
-#: lib/util.php:4048
+#: lib/util.php:4033
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr ""
 
-#: lib/util.php:4049
+#: lib/util.php:4034
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr ""
 
-#: lib/util.php:4053
+#: lib/util.php:4038
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
-#: lib/util.php:4054
+#: lib/util.php:4039
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr ""
 
-#: lib/util.php:4058
+#: lib/util.php:4043
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr ""
 
-#: lib/util.php:4059
+#: lib/util.php:4044
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr ""
 
-#: lib/util.php:4063
+#: lib/util.php:4048
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr ""
 
-#: lib/util.php:4064
+#: lib/util.php:4049
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr ""
 
-#: lib/util.php:4069
+#: lib/util.php:4054
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4070
+#: lib/util.php:4055
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4140
+#: lib/util.php:4125
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4150
+#: lib/util.php:4135
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 
