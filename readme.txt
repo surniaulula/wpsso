@@ -279,6 +279,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* None.
 * **Bugfixes**
 	* Fixed validation of uploaded image ID strings as numbers.
+	* Fixed XSS vulnerability in `SucomUtil::get_url()` (props KAIS0ps).
 * **Developer Notes**
 	* Replaced `Number.isInteger()` by `!isNaN()`.
 	* Added extra sanitation to the `SucomUtil::get_url()` method.
