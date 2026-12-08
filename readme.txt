@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.8.2-dev.1 (2026/12/08)**
+**Version 22.8.2-rc.1 (2026/12/08)**
 
 * **New Features**
 	* None.
@@ -628,7 +628,7 @@ WPSSO Core can reduce its use of the WordPress transients cache (used by plugins
 
 == Upgrade Notice ==
 
-= 22.8.2-dev.1 =
+= 22.8.2-rc.1 =
 
 (2026/12/08) Fixed validation of uploaded image ID strings as numbers.
 
