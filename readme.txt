@@ -271,6 +271,22 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.8.2-dev.1 (2026/12/08)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Added extra sanitation to the `SucomUtil::get_url()` method.
+	* Added `JSON_HEX_TAG` flag by default to `WpssoUtil->json_format()` method.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.8.1 (2026/11/28)**
 
 * **New Features**
@@ -610,6 +626,10 @@ WPSSO Core can reduce its use of the WordPress transients cache (used by plugins
 	* WPSSO Update Manager v7.2.0 (for Premium edition).
 
 == Upgrade Notice ==
+
+= 22.8.2-dev.1 =
+
+(2026/12/08) None.
 
 = 22.8.1 =
 
