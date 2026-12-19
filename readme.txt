@@ -276,11 +276,12 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **New Features**
 	* None.
 * **Improvements**
-	* None.
+	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
+	* Removed the "Basic Options" and "All Options" toggle on setting pages. 
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* None.
+	* Replaced jQuery `.change()` by `.trigger( 'change' )`.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
