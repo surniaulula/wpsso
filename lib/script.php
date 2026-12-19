@@ -485,8 +485,7 @@ EOF;
 				'_copy_clipboard_transl'  => __( 'Copied to clipboard.', 'wpsso' ),
 				'_linked_to_transl'       => __( 'Value linked to {0} option', 'wpsso' ),
 				'_count_msgs_transl'      => array(
-					'error' => sprintf( __( 'There are {0} important error messages under the %s notification icon.', 'wpsso' ),
-						$this->p->cf[ 'notice' ][ 'title' ] ),
+					'error' => sprintf( __( '{0} important %s error notifications.', 'wpsso' ), $this->p->cf[ 'notice' ][ 'title' ] ),
 				),
 				'_min_len_transl' => __( '{0} of {1} characters minimum', 'wpsso' ),
 				'_req_len_transl' => __( '{0} of {1} characters recommended', 'wpsso' ),

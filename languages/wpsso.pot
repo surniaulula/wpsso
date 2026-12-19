@@ -15201,22 +15201,22 @@ msgid "Value linked to {0} option"
 msgstr ""
 
 #: lib/script.php:488
-msgid "There are {0} important error messages under the %s notification icon."
+msgid "{0} important %s error notifications."
 msgstr ""
 
-#: lib/script.php:491
+#: lib/script.php:490
 msgid "{0} of {1} characters minimum"
 msgstr ""
 
-#: lib/script.php:492
+#: lib/script.php:491
 msgid "{0} of {1} characters recommended"
 msgstr ""
 
-#: lib/script.php:493
+#: lib/script.php:492
 msgid "{0} of {1} characters maximum"
 msgstr ""
 
-#: lib/script.php:494
+#: lib/script.php:493
 msgid "{0} characters"
 msgstr ""
 
