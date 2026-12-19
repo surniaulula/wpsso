@@ -457,8 +457,8 @@ function sucomPlaceholderDep( container_id, container_dep_id ) {
 function sucomColorChanged( e, ui ) {
 
 	var el    = jQuery( this );
-	var name  = el.attr( 'name' );
-	var value = ui.color.toString();
+	//var name  = el.attr( 'name' );
+	//var value = ui.color.toString();
 
 	sucomMarkChanged( e, el )
 }

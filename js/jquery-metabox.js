@@ -49,7 +49,7 @@ function wpssoInitMetabox( container_id, doing_ajax ) {
  */
 function wpssoOgSchemaType() {
 
-	var pluginId      = 'wpsso';
+	//var pluginId      = 'wpsso';
 	var adminPageL10n = 'wpssoAdminPageL10n';
 	var cfg           = window[ adminPageL10n ];
 

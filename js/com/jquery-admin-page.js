@@ -233,7 +233,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 		var noticeTimeouts   = cfg[ '_toolbar_notice_timeout' ];
 		var noNoticesHtml    = cfg[ '_no_notices_html' ];
 		var copyNoticesHtml  = cfg[ '_copy_notices_html' ];
-		var countMsgsTransl  = cfg[ '_count_msgs_transl' ];
+		//var countMsgsTransl  = cfg[ '_count_msgs_transl' ];
 
 		jQuery.each( data, function( noticeType ) {
 
