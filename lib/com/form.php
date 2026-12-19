@@ -232,7 +232,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * Deprecated on 2026/12/19.
+		 * Deprecated on 2026/12/20.
 		 */
 		public function get_tr_hide( $in_view, $opt_keys = array() ) {
 
@@ -240,7 +240,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * Deprecated on 2026/12/19.
+		 * Deprecated on 2026/12/20.
 		 */
 		public function get_tr_hide_img_dim( $in_view, $opt_name ) {
 
@@ -248,7 +248,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * Deprecated on 2026/12/19.
+		 * Deprecated on 2026/12/20.
 		 */
 		public function get_tr_hide_prefix( $in_view, $op_prefix ) {
 
@@ -256,7 +256,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * Deprecated on 2026/12/19.
+		 * Deprecated on 2026/12/20.
 		 */
 		public function get_tr_hide_vid_dim( $in_view, $opt_name ) {
 
