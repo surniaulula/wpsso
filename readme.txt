@@ -309,7 +309,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.9.0-dev.1 =
 
-(2026/12/19) None.
+(2026/12/19) Updated default notification timeouts. Removed the "Basic Options" and "All Options" toggle on setting pages. 
 
 = 22.8.3 =
 
