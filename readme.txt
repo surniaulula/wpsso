@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.9.0-dev.1 (TBD)**
+**Version 22.9.0-dev.1 (2026/12/19)**
 
 * **New Features**
 	* None.
@@ -309,7 +309,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.9.0-dev.1 =
 
-(TBD) None.
+(2026/12/19) None.
 
 = 22.8.3 =
 
