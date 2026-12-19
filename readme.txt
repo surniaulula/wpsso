@@ -271,6 +271,21 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.9.0-dev.1 (TBD)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.8.3 (2026/12/08)**
 
 * **New Features**
@@ -290,6 +305,10 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.9.0-dev.1 =
+
+(TBD) None.
 
 = 22.8.3 =
 
