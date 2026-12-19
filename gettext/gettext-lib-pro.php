@@ -72,7 +72,6 @@ _x( 'Schema 16:9 (Google Rich Results)', 'option label', 'wpsso' );
 _x( 'Schema Thumbnail', 'option label', 'wpsso' );
 _x( 'X (Twitter) Summary Card', 'option label', 'wpsso' );
 _x( 'X (Twitter) Summary Card Large Image', 'option label', 'wpsso' );
-_x( 'Show Options by Default', 'option label', 'wpsso' );
 _x( 'Open Graph Select', 'option label', 'wpsso' );
 _x( 'Schema Type Select', 'option label', 'wpsso' );
 _x( 'Validators', 'toolbar menu title', 'wpsso' );

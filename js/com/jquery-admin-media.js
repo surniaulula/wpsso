@@ -186,7 +186,7 @@ function sucomSelectLibraryImage( t, e ) {
 		 */
 		if ( img_id_css_id ) {
 
-			jQuery( '#' + img_id_css_id ).val( attachment.id ).change();	// Trigger a change event.
+			jQuery( '#' + img_id_css_id ).val( attachment.id ).trigger( 'change' );	// Trigger a change event.
 		}
 	} );
 

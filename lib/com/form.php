@@ -231,32 +231,36 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $value;
 		}
 
+		/*
+		 * Deprecated on 2026/12/19.
+		 */
 		public function get_tr_hide( $in_view, $opt_keys = array() ) {
 
-			$css_class = $this->get_css_class_hide( $in_view, $opt_keys );
-
-			return empty( $css_class ) ? '' : '<tr class="' . $css_class . '">';
+			return '';
 		}
 
+		/*
+		 * Deprecated on 2026/12/19.
+		 */
 		public function get_tr_hide_img_dim( $in_view, $opt_name ) {
 
-			$css_class = $this->get_css_class_hide_img_dim( $in_view, $opt_name );
-
-			return empty( $css_class ) ? '' : '<tr class="' . $css_class . '">';
+			return '';
 		}
 
+		/*
+		 * Deprecated on 2026/12/19.
+		 */
 		public function get_tr_hide_prefix( $in_view, $op_prefix ) {
 
-			$css_class = $this->get_css_class_hide_prefix( $in_view, $op_prefix );
-
-			return empty( $css_class ) ? '' : '<tr class="' . $css_class . '">';
+			return '';
 		}
 
+		/*
+		 * Deprecated on 2026/12/19.
+		 */
 		public function get_tr_hide_vid_dim( $in_view, $opt_name ) {
 
-			$css_class = $this->get_css_class_hide_vid_dim( $in_view, $opt_name );
-
-			return empty( $css_class ) ? '' : '<tr class="' . $css_class . '">';
+			return '';
 		}
 
 		public function get_tr_on_change( $select_id, $select_values ) {

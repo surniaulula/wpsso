@@ -89,25 +89,25 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 				$form->get_no_td_checkbox( 'plugin_filter_content', _x( '(recommended after reading help text)', 'option comment', 'wpsso' ) ) .
 				WpssoAdmin::get_option_site_use( 'plugin_filter_content', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_filter_excerpt' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_filter_excerpt' ) .
+			$table_rows[ 'plugin_filter_excerpt' ] = '' .
 				$form->get_th_html( _x( 'Use Filtered Excerpt', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_filter_excerpt' ) .
 				$form->get_no_td_checkbox( 'plugin_filter_excerpt', _x( '(recommended - only if using shortcodes in excerpts)', 'option comment', 'wpsso' ) ) .
 				WpssoAdmin::get_option_site_use( 'plugin_filter_excerpt', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_page_excerpt' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_page_excerpt' ) .
+			$table_rows[ 'plugin_page_excerpt' ] = '' .
 				$form->get_th_html( _x( 'Enable Excerpt for Pages', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_page_excerpt' ) .
 				$form->get_no_td_checkbox( 'plugin_page_excerpt' ) .
 				WpssoAdmin::get_option_site_use( 'plugin_page_excerpt', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_page_tags' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_page_tags' ) .
+			$table_rows[ 'plugin_page_tags' ] = '' .
 				$form->get_th_html( _x( 'Enable Tags for Pages', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_page_tags' ) .
 				$form->get_no_td_checkbox( 'plugin_page_tags' ) .
 				WpssoAdmin::get_option_site_use( 'plugin_page_tags', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_new_user_is_person' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_new_user_is_person' ) .
+			$table_rows[ 'plugin_new_user_is_person' ] = '' .
 				$form->get_th_html( _x( 'Add Person Role for New Users', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_new_user_is_person' ) .
 				$form->get_no_td_checkbox( 'plugin_new_user_is_person' ) .
@@ -133,7 +133,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					_x( '(recommended for WooCommerce product gallery images)', 'option comment', 'wpsso' ) ) .
 				WpssoAdmin::get_option_site_use( 'plugin_attached_images', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_content_images' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_content_images' ) .
+			$table_rows[ 'plugin_content_images' ] = '' .
 				$form->get_th_html( _x( 'Consider Content Images', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_content_images' ) .
 				$form->get_no_td_checkbox( 'plugin_content_images' ) .
@@ -177,7 +177,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 				'<td class="blank">' . $form->get_no_input( 'plugin_speakable_css_csv', $css_class = 'wide' ) .
 				WpssoAdmin::get_option_site_use( 'plugin_speakable_css_csv', $form, $args[ 'network' ] );
 
-			$table_rows[ 'plugin_check_head' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_check_head' ) .
+			$table_rows[ 'plugin_check_head' ] = '' .
 				$form->get_th_html( _x( 'Check for Duplicate Meta Tags', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_check_head' ) .
 				$form->get_no_td_checkbox( 'plugin_check_head' ) .
@@ -439,7 +439,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					$css_class = '', $css_id = 'og_img_size' ) .
 				'<td class="blank">' . $form->get_no_input_image_dimensions( 'og_img' ) . '</td>';
 
-			$table_rows[ 'pin_img_size' ] = ( $pin_img_disabled ? $form->get_tr_hide( $in_view = 'basic' ) : '' ) .
+			$table_rows[ 'pin_img_size' ] = '' .
 				$form->get_th_html( _x( 'Pinterest Pin It', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'pin_img_size' ) .
 				'<td class="blank">' . $form->get_no_input_image_dimensions( 'pin_img', $pin_img_disabled ) . $pin_img_msg . '</td>';
@@ -493,18 +493,13 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 
 			$table_rows[] = '<td colspan="2">' . $this->p->msgs->pro_feature( 'wpsso' ) . '</td>';
 
-			$table_rows[ 'plugin_show_opts' ] = '' .
-				$form->get_th_html( _x( 'Show Options by Default', 'option label', 'wpsso' ),
-					$css_class = 'medium', $css_id = 'plugin_show_opts' ) .
-				'<td class="blank">' . $form->get_no_select( 'plugin_show_opts', $this->p->cf[ 'form' ][ 'show_options' ] ) . '</td>';
-
-			$table_rows[ 'plugin_og_types_select_format' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_og_types_select_format' ) .
+			$table_rows[ 'plugin_og_types_select_format' ] = '' .
 				$form->get_th_html( _x( 'Open Graph Select', 'option label', 'wpsso' ),
 					$css_class = 'medium', $css_id = 'plugin_og_types_select_format' ) .
 				'<td class="blank">' . $form->get_no_select( 'plugin_og_types_select_format',
 					$this->p->cf[ 'form' ][ 'og_schema_types_select_format' ] ) . '</td>';
 
-			$table_rows[ 'plugin_schema_types_select_format' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_schema_types_select_format' ) .
+			$table_rows[ 'plugin_schema_types_select_format' ] = '' .
 				$form->get_th_html( _x( 'Schema Type Select', 'option label', 'wpsso' ),
 					$css_class = 'medium', $css_id = 'plugin_schema_types_select_format' ) .
 				'<td class="blank">' . $form->get_no_select( 'plugin_schema_types_select_format',
@@ -538,7 +533,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					$values[ $menu_id ] = $args[ 2 ];
 			}
 
-			$table_rows[ 'plugin_add_submenu' ] = $form->get_tr_hide_prefix( $in_view = 'basic', 'plugin_add_submenu_' ) .
+			$table_rows[ 'plugin_add_submenu' ] = '' .
 				$form->get_th_html( sprintf( _x( 'Show %s Menu Items', 'option label', 'wpsso' ), $menu_title ),
 					$css_class = 'medium', $css_id = 'plugin_add_submenu' ) .
 				'<td class="blank">' . $form->get_no_checklist( $name_prefix = 'plugin_add_submenu', $values ) . '</td>';
@@ -548,7 +543,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 			 */
 			$metabox_title = _x( $this->p->cf[ 'meta' ][ 'title' ], 'metabox title', 'wpsso' );
 
-			$table_rows[ 'plugin_add_to' ] = $form->get_tr_hide_prefix( $in_view = 'basic', 'plugin_add_to_' ) .
+			$table_rows[ 'plugin_add_to' ] = '' .
 				$form->get_th_html( sprintf( _x( 'Show %s Metabox', 'option label', 'wpsso' ), $metabox_title ),
 					$css_class = 'medium', $css_id = 'plugin_add_to' ) .
 				'<td class="blank">' . $form->get_no_checklist_post_tax_user( $name_prefix = 'plugin_add_to' ) . '</td>';
@@ -581,17 +576,17 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 
 			$table_rows[] = '<td colspan="2">' . $this->p->msgs->pro_feature( 'wpsso' ) . '</td>';
 
-			$table_rows[ 'plugin_gravatar_image' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_gravatar_image' ) .
+			$table_rows[ 'plugin_gravatar_image' ] = '' .
 				$form->get_th_html( _x( 'Gravatar is Default Author Image', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_gravatar_image' ) .
 				$form->get_no_td_checkbox( 'plugin_gravatar_image' );
 
-			$table_rows[ 'plugin_gravatar_size' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_gravatar_size' ) .
+			$table_rows[ 'plugin_gravatar_size' ] = '' .
 				$form->get_th_html( _x( 'Gravatar Image Size', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_gravatar_size' ) .
 				'<td class="blank">' . $form->get_no_input( 'plugin_gravatar_size', $css_class = 'short' ) . '</td>';
 
-			$table_rows[ 'og_vid_max' ] = $form->get_tr_hide( $in_view = 'basic', 'og_vid_max' ) .
+			$table_rows[ 'og_vid_max' ] = '' .
 				$form->get_th_html( _x( 'Maximum Videos to Include', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'og_vid_max' ) .
 				'<td class="blank">' . $form->get_no_select( 'og_vid_max', range( 0, $max_media_items ),
@@ -602,7 +597,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					$css_class = '', $css_id = 'og_vid_prev_img' ) .
 				$form->get_no_td_checkbox( 'og_vid_prev_img', $this->p->msgs->preview_images_are_first() );
 
-			$table_rows[ 'og_vid_autoplay' ] = $form->get_tr_hide( $in_view = 'basic', 'og_vid_autoplay' ) .
+			$table_rows[ 'og_vid_autoplay' ] = '' .
 				$form->get_th_html( _x( 'Force Autoplay when Possible', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'og_vid_autoplay' ) .
 				$form->get_no_td_checkbox( 'og_vid_autoplay' );
@@ -634,18 +629,18 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					$css_class = '', $css_id = 'plugin_shortener' ) .
 				'<td class="blank">' . $form->get_no_select_none( 'plugin_shortener' ) . '</td>';
 
-			$table_rows[ 'plugin_min_shorten' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_min_shorten' ) .
+			$table_rows[ 'plugin_min_shorten' ] = '' .
 				$form->get_th_html( _x( 'Minimum URL Length to Shorten', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_min_shorten' ) .
 				'<td class="blank">' . $form->get_no_input( 'plugin_min_shorten', $css_class = 'short' ) . ' ' .
 				_x( 'characters', 'option comment', 'wpsso' ) . '</td>';
 
-			$table_rows[ 'plugin_wp_shortlink' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_wp_shortlink' ) .
+			$table_rows[ 'plugin_wp_shortlink' ] = '' .
 				$form->get_th_html( _x( 'Use Short URL for WP Shortlink', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_wp_shortlink' ) .
 				$form->get_no_td_checkbox( 'plugin_wp_shortlink' );
 
-			$table_rows[ 'plugin_add_link_rel_shortlink' ] = $form->get_tr_hide( $in_view = 'basic', 'add_link_rel_shortlink' ) .
+			$table_rows[ 'plugin_add_link_rel_shortlink' ] = '' .
 				$form->get_th_html( sprintf( _x( 'Add "%s" HTML Tag', 'option label', 'wpsso' ), 'link&nbsp;rel&nbsp;shortlink' ),
 					$css_class = '', $css_id = 'plugin_add_link_rel_shortlink' ) .
 				'<td class="blank">' . $form->get_no_checkbox( 'add_link_rel_shortlink', $css_class = '', $css_id = 'add_link_rel_shortlink_html_tag',
@@ -668,12 +663,12 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 					$css_class = '', $css_id = 'plugin_ratings_reviews_svc' ) .
 				'<td class="blank">' . $form->get_no_select_none( 'plugin_ratings_reviews_svc' ) . '</td>';
 
-			$table_rows[ 'plugin_ratings_reviews_num_max' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_ratings_reviews_num_max' ) .
+			$table_rows[ 'plugin_ratings_reviews_num_max' ] = '' .
 				$form->get_th_html( _x( 'Maximum Number of Reviews', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_ratings_reviews_num_max' ) .
 				'<td class="blank">' . $form->get_no_input( 'plugin_ratings_reviews_num_max', $css_class = 'short' ) . '</td>';
 
-			$table_rows[ 'plugin_ratings_reviews_months_max' ] = $form->get_tr_hide( $in_view = 'basic', 'plugin_ratings_reviews_months_max' ) .
+			$table_rows[ 'plugin_ratings_reviews_months_max' ] = '' .
 				$form->get_th_html( _x( 'Maximum Age of Reviews', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'plugin_ratings_reviews_months_max' ) .
 				'<td class="blank">' . $form->get_no_input( 'plugin_ratings_reviews_months_max', $css_class = 'short' ) . ' ' .
@@ -705,7 +700,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 				'og_type_for_archive_page' => _x( 'Type for Archive Page', 'option label', 'wpsso' ),
 			) as $opt_key => $th_label ) {
 
-				$table_rows[ $opt_key ] = $form->get_tr_hide( $in_view = 'basic', $opt_key ) .
+				$table_rows[ $opt_key ] = '' .
 					$form->get_th_html( $th_label, $css_class = '', $opt_key ) .
 					'<td class="blank">' . $form->get_no_select( $opt_key, $args[ 'select' ][ 'og_types' ],
 						$css_class = 'og_type' ) . '</td>';
@@ -751,7 +746,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 
 			if ( ! empty( $type_select ) ) {
 
-				$table_rows[ 'og_type_for_pta' ] = $form->get_tr_hide( $in_view = 'basic', $type_keys ) .
+				$table_rows[ 'og_type_for_pta' ] = '' .
 					$form->get_th_html( _x( 'Type by Post Type Archive', 'option label', 'wpsso' ),
 						$css_class = '', $css_id = 'og_type_for_pta' ) .
 					'<td class="blank">' . $type_select . '</td>';
@@ -773,7 +768,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 						$obj_label ) . '</p>' . "\n";
 			}
 
-			$table_rows[ 'og_type_for_tax' ] = $form->get_tr_hide( $in_view = 'basic', $type_keys ) .
+			$table_rows[ 'og_type_for_tax' ] = '' .
 				$form->get_th_html( _x( 'Type by Taxonomy', 'option label', 'wpsso' ), $css_class = '', $css_id = 'og_type_for_tax' ) .
 				'<td class="blank">' . $type_select . '</td>';
 
@@ -798,7 +793,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 				'schema_type_for_archive_page' => _x( 'Type for Archive Page', 'option label', 'wpsso' ),
 			) as $opt_key => $th_label ) {
 
-				$table_rows[ $opt_key ] = $form->get_tr_hide( $in_view = 'basic', $opt_key ) .
+				$table_rows[ $opt_key ] = '' .
 					$form->get_th_html( $th_label, $css_class = '', $opt_key ) .
 					'<td class="blank">' . $form->get_no_select( $opt_key, $args[ 'select' ][ 'schema_types' ],
 						$css_class = 'schema_type' ) . '</td>';
@@ -845,7 +840,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 
 			if ( ! empty( $type_select ) ) {
 
-				$table_rows[ 'schema_type_for_pta' ] = $form->get_tr_hide( $in_view = 'basic', $type_keys ) .
+				$table_rows[ 'schema_type_for_pta' ] = '' .
 					$form->get_th_html( _x( 'Type by Post Type Archive', 'option label', 'wpsso' ),
 						$css_class = '', $css_id = 'schema_type_for_pta' ) .
 					'<td class="blank">' . $type_select . '</td>';
@@ -867,7 +862,7 @@ if ( ! class_exists( 'WpssoStdAdminAdvanced' ) ) {
 						$obj_label ) . '</p>' . "\n";
 			}
 
-			$table_rows[ 'schema_type_for_tax' ] = $form->get_tr_hide( $in_view = 'basic', $type_keys ) .
+			$table_rows[ 'schema_type_for_tax' ] = '' .
 				$form->get_th_html( _x( 'Type by Taxonomy', 'option label', 'wpsso' ),
 					$css_class = '', $css_id = 'schema_type_for_tax' ) .
 				'<td class="blank">' . $type_select . '</td>';

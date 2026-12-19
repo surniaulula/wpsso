@@ -151,8 +151,6 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 
 			$total_rows     = count( $table_rows );
 			$count_rows     = 0;
-			$hidden_opts    = 0;
-			$hidden_rows    = 0;
 			$user_show_opts = WpssoUser::show_opts();
 
 			foreach ( $table_rows as $key => $row ) {
@@ -194,24 +192,6 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 						if ( empty( $tr[ $att ] ) ) {
 
 							continue;
-						}
-
-						/*
-						 * If we're here, then we have a table row tag already.
-						 *
-						 * Count the number of rows and options that are hidden.
-						 */
-						if ( $att === 'class' && ! empty( $user_show_opts ) ) {
-
-							if ( $matched = preg_match( '/<tr [^>]*class="[^"]*hide(_row)?_in_' . $user_show_opts . '[" ]/', $row, $m ) > 0 ) {
-
-								if ( ! isset( $m[ 1 ] ) ) {
-
-									$hidden_opts += preg_match_all( '/(<th|<tr[^>]*><td)/', $row, $all_matches );
-								}
-
-								$hidden_rows += $matched;
-							}
 						}
 
 						/*
@@ -261,9 +241,7 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 				( empty( $tabset_mb_class ) ? '' : ' ' . $tabset_mb_class ) .
 				( empty( $href_key_class ) ? '' : ' ' . $href_key_class );
 
-			$table_class = 'sucom-settings ' . $this->p->id .
-				( empty( $href_key_class ) ? '' : ' ' . $href_key_class ) .
-				( $hidden_rows > 0 && $hidden_rows === $count_rows ? ' hide_in_' . $user_show_opts : '' );
+			$table_class = 'sucom-settings ' . $this->p->id . ( empty( $href_key_class ) ? '' : ' ' . $href_key_class );
 
 			$metabox_html .= '<div class="' . $div_class . '">' . "\n";
 			$metabox_html .= $title_transl ? '<h3 class="sucom-metabox-tab_title">' . $title_transl . '</h3>' . "\n" : '';
@@ -276,25 +254,6 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 
 			$metabox_html .= '</table><!-- .' . $table_class . ' --> ' . "\n";
 			$metabox_html .= '</div><!-- .' . $div_class . ' -->' . "\n\n";
-
-			$user_show_opts_label = $this->p->cf[ 'form' ][ 'show_options' ][ $user_show_opts ];
-
-			if ( $hidden_opts > 0 ) {
-
-				$metabox_html .= '<div class="hidden_opts_msg ' . $tabset_class . '-msg ' . $tabset_mb_class . '-msg ' . $href_key_class . '-msg">' .
-					sprintf( _x( '%1$d additional options not shown in "%2$s" view', 'option comment', 'wpsso' ),
-						$hidden_opts, _x( $user_show_opts_label, 'option value', 'wpsso' ) ) .
-					' (<a href="javascript:void(0);" onClick="sucomViewUnhideRows( \'' . $href_key_class . '\', \'' . $user_show_opts .
-						'\' );">' . _x( 'show these options now', 'option comment', 'wpsso' ) . '</a>)</div>' . "\n";
-
-			} elseif ( $hidden_rows > 0 ) {
-
-				$metabox_html .= '<div class="hidden_opts_msg ' . $tabset_class . '-msg ' . $tabset_mb_class . '-msg ' . $href_key_class . '-msg">' .
-					sprintf( _x( '%1$d additional rows not shown in "%2$s" view', 'option comment', 'wpsso' ),
-						$hidden_rows, _x( $user_show_opts_label, 'option value', 'wpsso' ) ) .
-					' (<a href="javascript:void(0);" onClick="sucomViewUnhideRows( \'' . $href_key_class . '\', \'' . $user_show_opts .
-						'\', \'hide_row_in\' );">' . _x( 'show these rows now', 'option comment', 'wpsso' ) . '</a>)</div>' . "\n";
-			}
 
 			return $metabox_html;
 		}

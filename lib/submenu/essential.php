@@ -42,11 +42,5 @@ if ( ! class_exists( 'WpssoSubmenuEssential' ) && class_exists( 'WpssoSubmenuGen
 				'settings' => _x( 'Essential Settings', 'metabox title', 'wpsso' ),
 			);
 		}
-
-		/*
-		 * Remove the "Change to View" button from this settings page.
-		 */
-		protected function add_form_buttons_change_show_options( &$form_button_rows ) {
-		}
 	}
 }

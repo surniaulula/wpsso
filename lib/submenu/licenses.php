@@ -38,12 +38,6 @@ if ( ! class_exists( 'WpssoSubmenuLicenses' ) && class_exists( 'WpssoAdmin' ) ) 
 		}
 
 		/*
-		 * Remove the "Change to View" button from this settings page.
-		 */
-		protected function add_form_buttons_change_show_options( &$form_button_rows ) {
-		}
-
-		/*
 		 * Callback method must be public for add_meta_box() hook.
 		 *
 		 * See WpssoAdmin->add_settings_page_metaboxes().

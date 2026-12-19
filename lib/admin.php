@@ -1075,27 +1075,6 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 							break;
 
-						case 'change_show_options':
-
-							$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( 'show-opts' ) );
-
-							$show_opts_key = isset( $_GET[ 'show-opts' ] ) ? SucomUtil::sanitize_key( $_GET[ 'show-opts' ] ) : null;
-
-							if ( isset( $this->p->cf[ 'form' ][ 'show_options' ][ $show_opts_key ] ) ) {
-
-								$show_name_transl  = _x( $this->p->cf[ 'form' ][ 'show_options' ][ $show_opts_key ], 'option value', 'wpsso' );
-
-								WpssoUser::save_pref( array( 'show_opts' => $show_opts_key ) );
-
-								$notice_msg = '<strong>' . __( 'Option preference has been saved.', 'wpsso' ) . '</strong>';
-
-								$notice_msg .= sprintf( __( 'Now viewing "%s" by default.', 'wpsso' ), $show_name_transl );
-
-								$this->p->notice->upd( $notice_msg, $user_id );
-							}
-
-							break;
-
 						case 'reload_default_image_sizes':
 
 							$defs = $this->p->opt->get_defaults();
@@ -1485,7 +1464,6 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 		protected function get_form_buttons() {
 
 			$this->add_form_buttons_submit( $form_button_rows );
-			$this->add_form_buttons_change_show_options( $form_button_rows );
 			$this->add_form_buttons( $form_button_rows );
 
 			$filter_name = 'wpsso_form_button_rows';
@@ -1564,15 +1542,6 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 					'submit' => $submit_label_transl,
 				),
 			);
-		}
-
-		protected function add_form_buttons_change_show_options( &$form_button_rows ) {
-
-			$change_show_next_key     = SucomUtil::next_key( WpssoUser::show_opts(), $this->p->cf[ 'form' ][ 'show_options' ] );
-			$change_show_name_transl  = _x( $this->p->cf[ 'form' ][ 'show_options' ][ $change_show_next_key ], 'option value', 'wpsso' );
-			$change_show_label_transl = sprintf( _x( 'Change to "%s" View', 'submit button', 'wpsso' ), $change_show_name_transl );
-
-			$form_button_rows[ 0 ][ 'change_show_options&show-opts=' . $change_show_next_key ] = $change_show_label_transl;
 		}
 
 		protected function add_form_buttons( &$form_button_rows ) {
