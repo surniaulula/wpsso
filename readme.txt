@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.9.0-dev.1 (2026/12/19)**
+**Version 22.9.0-rc.1 (2026/12/19)**
 
 * **New Features**
 	* None.
@@ -307,7 +307,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.9.0-dev.1 =
+= 22.9.0-rc.1 =
 
 (2026/12/19) Updated default notification timeouts. Removed the "Basic Options" and "All Options" toggle on setting pages. 
 
