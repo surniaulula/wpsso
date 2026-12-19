@@ -14,7 +14,7 @@
  * Requires PHP: 7.4.33
  * Requires At Least: 6.0
  * Tested Up To: 7.2
- * WC Tested Up To: 11.3
+ * WC Tested Up To: 11.4.1
  * Version: 22.8.3
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
