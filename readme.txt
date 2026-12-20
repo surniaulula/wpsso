@@ -276,7 +276,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **New Features**
 	* None.
 * **Improvements**
-	* Updated some code syntax for PHP 7/8+.
+	* Improvements to code syntax for PHP 7/8+.
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -324,7 +324,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.0-dev.2 =
 
-(2026/12/20) Updated some code syntax for PHP 7/8+.
+(2026/12/20) Improvements to code syntax for PHP 7/8+.
 
 = 22.9.0 =
 
