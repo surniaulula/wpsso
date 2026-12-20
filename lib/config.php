@@ -2838,7 +2838,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					6000 => 'Auto Show for 6s',
 					7000 => 'Auto Show for 7s',
 					8000 => 'Auto Show for 8s',
-					5000 => 'Auto Show for 9s',
+					9000 => 'Auto Show for 9s',
 				),
 				'qualifiers' => array(
 					'(default)',
@@ -3485,7 +3485,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 				 *
 				 * Used by WpssoSchema->filter_sanitize_md_options().
 				 *
-				 * Not supposed by Google:
+				 * Not supported by Google:
 				 *
 				 *	https://schema.org/WearableSizeSystemContinental
 				 *	https://schema.org/WearableSizeSystemEN13402
@@ -3789,7 +3789,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 						'business:contact_data:postal_code'    => '',
 						'business:contact_data:country_name'   => '',
 						'business:contact_data:email'          => '',
-						'business:contact_data:phone_number'   => '',
 						'business:contact_data:phone_number'   => '',
 						'business:contact_data:website'        => '',
 						'business:hours:day'                   => '',
@@ -4394,8 +4393,8 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 								'service.period'                  => 'https://schema.org/ServicePeriod',
 								'shipping.conditions'             => 'https://schema.org/ShippingConditions',
 								'shipping.delivery.time'          => 'https://schema.org/ShippingDeliveryTime',
-								'Shipping.rate.settings'          => 'https://schema.org/ShippingRateSettings',
-								'Shipping.service'                => 'https://schema.org/ShippingService',
+								'shipping.rate.settings'          => 'https://schema.org/ShippingRateSettings',
+								'shipping.service'                => 'https://schema.org/ShippingService',
 								'structured.value'                => 'https://schema.org/StructuredValue',
 								'type.and.quantity.node'          => 'https://schema.org/TypeAndQuantityNode',
 								'warranty.promise'                => 'https://schema.org/WarrantyPromise',
@@ -4520,7 +4519,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 								'bus.station'             => 'https://schema.org/BusStation',
 								'bus.stop'                => 'https://schema.org/BusStop',
 								'campground'              => 'https://schema.org/Campground',
-								'cemetary'                => 'https://schema.org/Cemetery',
+								'cemetery'                => 'https://schema.org/Cemetery',
 								'civic.structure'         => 'https://schema.org/CivicStructure',
 								'crematorium'             => 'https://schema.org/Crematorium',
 								'educational.organization' => array(

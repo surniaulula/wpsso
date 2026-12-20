@@ -110,9 +110,9 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 					switch_to_blog( $blog_id );
 
 					call_user_func_array( $method, array( $args ) );
+				
+					restore_current_blog();
 				}
-
-				restore_current_blog();
 
 			} else {
 
@@ -184,19 +184,22 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 			$blog_id = get_current_blog_id();
 			$opts    = get_option( WPSSO_OPTIONS_NAME, array() );
 
-			if ( $dh = @opendir( WPSSO_CACHE_DIR ) ) {
+			if ( defined( 'WPSSO_CACHE_DIR' ) && is_dir( WPSSO_CACHE_DIR ) && is_readable( WPSSO_CACHE_DIR ) ) {	// Just in case.
 
-				while ( $file_name = @readdir( $dh ) ) {
+				if ( $dh = @opendir( WPSSO_CACHE_DIR ) ) {	// Not false.
 
-					$cache_file = WPSSO_CACHE_DIR . $file_name;
+					while ( $file_name = @readdir( $dh ) ) {
 
-					if ( ! preg_match( '/^(\..*|index\.php)$/', $file_name ) && is_file( $cache_file ) ) {
+						$cache_file = WPSSO_CACHE_DIR . $file_name;
 
-						@unlink( $cache_file );
+						if ( ! preg_match( '/^(\..*|index\.php)$/', $file_name ) && is_file( $cache_file ) ) {
+
+							@unlink( $cache_file );
+						}
 					}
-				}
 
-				closedir( $dh );
+					closedir( $dh );
+				}
 			}
 
 			if ( ! empty( $opts[ 'plugin_clean_on_uninstall' ] ) ) {
@@ -272,9 +275,9 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 
 			foreach ( array( 'wp', 'php' ) as $key ) {
 
-				if ( empty( $cf[ $key ][ 'min_version' ] ) ) {
+				if ( empty( $cf[ $key ][ 'min_version' ] ) ) {	// Required for check.
 
-					return;
+					continue;	// Check next key.
 				}
 
 				switch ( $key ) {
