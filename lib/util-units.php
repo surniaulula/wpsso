@@ -164,7 +164,7 @@ if ( ! class_exists( 'WpssoUtilUnits' ) ) {
 		 */
 		public static function get_dimension_text() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			return isset( $wpsso->options[ 'og_def_dimension_units' ] ) ? $wpsso->options[ 'og_def_dimension_units' ] : 'cm';
 		}
@@ -261,7 +261,7 @@ if ( ! class_exists( 'WpssoUtilUnits' ) ) {
 		 */
 		public static function get_fluid_volume_text() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			return isset( $wpsso->options[ 'og_def_fluid_volume_units' ] ) ? $wpsso->options[ 'og_def_fluid_volume_units' ] : 'cm';
 		}
@@ -367,7 +367,7 @@ if ( ! class_exists( 'WpssoUtilUnits' ) ) {
 		 */
 		public static function get_weight_text() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$key = isset( $wpsso->options[ 'og_def_weight_units' ] ) ? $wpsso->options[ 'og_def_weight_units' ] : 'cm';
 

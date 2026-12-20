@@ -15,7 +15,7 @@
  * Requires At Least: 6.0
  * Tested Up To: 7.2
  * WC Tested Up To: 11.4.1
- * Version: 22.9.0
+ * Version: 22.10.0-dev.1
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
  *
@@ -109,12 +109,12 @@ if ( ! class_exists( 'Wpsso' ) ) {
 			 * the 'init' hook (e.g. widgets), and many plugins instantiate themselves on it for all sorts of reasons
 			 * (e.g. they need a user, a taxonomy, etc.).
 			 */
-			add_action( 'init', array( $this, 'set_config' ), WPSSO_INIT_CONFIG_PRIORITY );			// Runs at init -10.
-			add_action( 'widgets_init', array( $this, 'register_widgets' ), 10 );				// Runs at init 1.
-			add_action( 'init', array( $this, 'set_options' ), WPSSO_INIT_OPTIONS_PRIORITY );		// Runs at init 9.
-			add_action( 'init', array( $this, 'set_objects' ), WPSSO_INIT_OBJECTS_PRIORITY );		// Runs at init 10.
-			add_action( 'init', array( $this, 'init_shortcodes' ), WPSSO_INIT_SHORTCODES_PRIORITY );	// Runs at init 11.
-			add_action( 'init', array( $this, 'init_plugin' ), WPSSO_INIT_PLUGIN_PRIORITY );		// Runs at init 12.
+			add_action( 'init', array( $this, 'set_config' ), WPSSO_INIT_CONFIG_PRIORITY );			// Runs at WP init -10.
+			add_action( 'widgets_init', array( $this, 'register_widgets' ), 10 );				// Runs at WP init 1 by wp_widgets_init().
+			add_action( 'init', array( $this, 'set_options' ), WPSSO_INIT_OPTIONS_PRIORITY );		// Runs at WP init 9.
+			add_action( 'init', array( $this, 'set_objects' ), WPSSO_INIT_OBJECTS_PRIORITY );		// Runs at WP init 10.
+			add_action( 'init', array( $this, 'init_shortcodes' ), WPSSO_INIT_SHORTCODES_PRIORITY );	// Runs at WP init 11.
+			add_action( 'init', array( $this, 'init_plugin' ), WPSSO_INIT_PLUGIN_PRIORITY );		// Runs at WP init 12.
 
 			/*
 			 * The 'wpsso_init_textdomain' action is run after the $check, $avail, and $debug properties have been instantiated.
@@ -156,7 +156,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 
 		}
 
-		public static function &get_instance() {
+		public static function get_instance() {
 
 			if ( null === self::$instance ) {
 
@@ -177,7 +177,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 		}
 
 		/*
-		 * Runs at init 1.
+		 * Runs at WP init 1 by wp_widgets_init().
 		 */
 		public function register_widgets() {
 
@@ -212,7 +212,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 				/*
 				 * The set_options() action is run before the set_objects() action, where the WpssoOptions class is
 				 * instantiated, so the WpssoOptions->get_defaults() method is not available yet. Load the defaults
-				 * directly from the config array and trigget a defaults reload in set_objects().
+				 * directly from the config array and trigger a defaults reload in set_objects().
 				 */
 				$this->options = $this->cf[ 'opt' ][ 'defaults' ];
 
@@ -233,8 +233,6 @@ if ( ! class_exists( 'Wpsso' ) ) {
 				if ( is_array( $this->options ) && is_array( $this->site_options ) ) {
 
 					$blog_id = get_current_blog_id();
-
-					$defined_constants = get_defined_constants( $categorize = true );
 
 					foreach ( $this->site_options as $key => $val ) {
 
@@ -266,9 +264,9 @@ if ( ! class_exists( 'Wpsso' ) ) {
 
 						$constant_name = 'WPSSO_ID_' . $blog_id . '_OPT_' . strtoupper( $key );
 
-						if ( isset( $defined_constants[ 'user' ][ $constant_name ] ) ) {
+						if ( defined( $constant_name ) ) {
 
-							$this->options[ $key ] = $defined_constants[ 'user' ][ $constant_name ];
+							$this->options[ $key ] = constant( $constant_name );
 
 							$this->options[ $key . ':disabled' ] = true;
 						}
@@ -420,7 +418,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 			}
 
 			/*
-			 * Setup classe for meta tags and Schema markup:
+			 * Setup classes for meta tags and Schema markup:
 			 *
 			 *	$head
 			 *	$link_rel
@@ -766,6 +764,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 			 * Show constants.
 			 */
 			$defined_constants = get_defined_constants( $categorize = true );
+
 			$defined_constants[ 'user' ][ 'WPSSO_NONCE_NAME' ] = '********';
 
 			if ( is_multisite() ) {
@@ -877,5 +876,5 @@ if ( ! class_exists( 'Wpsso' ) ) {
 
 	global $wpsso;
 
-	$wpsso =& Wpsso::get_instance();
+	$wpsso = Wpsso::get_instance();
 }

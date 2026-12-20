@@ -110,7 +110,7 @@ if ( ! function_exists( 'wpsso_get_canonical_url' ) ) {
 
 	function wpsso_get_canonical_url( $mod = false, $add_page = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->util->get_canonical_url( $mod, $add_page );
 	}
@@ -123,7 +123,7 @@ if ( ! function_exists( 'wpsso_get_canonical_short_url' ) ) {
 
 	function wpsso_get_canonical_short_url( $mod = false, $add_page = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->util->get_canonical_short_url( $mod, $add_page );
 	}
@@ -136,7 +136,7 @@ if ( ! function_exists( 'wpsso_get_comment_mod' ) ) {
 
 	function wpsso_get_comment_mod( $comment_id ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->comment->get_mod( $comment_id );
 	}
@@ -149,7 +149,7 @@ if ( ! function_exists( 'wpsso_get_is_functions' ) ) {
 
 	function wpsso_get_is_functions() {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->util->get_is_functions();
 	}
@@ -177,7 +177,7 @@ if ( ! function_exists( 'wpsso_get_mod_og_image' ) ) {
 
 	function wpsso_get_mod_og_image( array $mod, $size_name = 'thumbnail' ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		$og_image = $wpsso->media->get_all_images( $num = 1, $size_name, $mod, $md_pre = 'og' );
 
@@ -213,7 +213,7 @@ if ( ! function_exists( 'wpsso_get_page_mod' ) ) {
 
 	function wpsso_get_page_mod( $use_post = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->page->get_mod( $use_post );
 	}
@@ -277,7 +277,7 @@ if ( ! function_exists( 'wpsso_get_post_mod' ) ) {
 
 	function wpsso_get_post_mod( $post_id ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->post->get_mod( $post_id );
 	}
@@ -316,7 +316,7 @@ if ( ! function_exists( 'wpsso_get_post_options_full' ) ) {
 
 	function wpsso_get_post_options_full( $post_id, $md_key = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->post->get_options( $post_id, $md_key, $filter_opts = true, $merge_defs = true );
 	}
@@ -396,7 +396,7 @@ if ( ! function_exists( 'wpsso_get_post_primary_category' ) ) {
 			return false;
 		}
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		$mod = wpsso_get_post_mod( $post_id );
 
@@ -422,7 +422,7 @@ if ( ! function_exists( 'wpsso_get_sharing_short_url' ) ) {
 
 	function wpsso_get_sharing_short_url( $mod = false, $add_page = false, $atts = array() ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->util->get_sharing_short_url( $mod, $add_page, $atts );
 	}
@@ -435,7 +435,7 @@ if ( ! function_exists( 'wpsso_get_term_mod' ) ) {
 
 	function wpsso_get_term_mod( $term_id ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->term->get_mod( $term_id );
 	}
@@ -474,7 +474,7 @@ if ( ! function_exists( 'wpsso_get_term_options_full' ) ) {
 
 	function wpsso_get_term_options_full( $term_id, $md_key = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->term->get_options( $term_id, $md_key, $filter_opts = true, $merge_defs = true );
 	}
@@ -487,7 +487,7 @@ if ( ! function_exists( 'wpsso_get_user_mod' ) ) {
 
 	function wpsso_get_user_mod( $user_id ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->user->get_mod( $user_id );
 	}
@@ -526,7 +526,7 @@ if ( ! function_exists( 'wpsso_get_user_options_full' ) ) {
 
 	function wpsso_get_user_options_full( $user_id, $md_key = false ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->user->get_options( $user_id, $md_key, $filter_opts = true, $merge_defs = true );
 	}
@@ -539,7 +539,7 @@ if ( ! function_exists( 'wpsso_refresh_cache' ) ) {
 
 	function wpsso_refresh_cache() {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		$user_id = get_current_user_id();
 
@@ -554,7 +554,7 @@ if ( ! function_exists( 'wpsso_refresh_post_cache' ) ) {
 
 	function wpsso_refresh_post_cache( $post_id ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		/*
 		 * Mimic the post save process by clearing the cache first.
@@ -574,7 +574,7 @@ if ( ! function_exists( 'wpsso_shorten_url' ) ) {
 
 	function wpsso_shorten_url( $url ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		return $wpsso->util->shorten_url( $url );
 	}
@@ -587,7 +587,7 @@ if ( ! function_exists( 'wpsso_show_head' ) ) {
 
 	function wpsso_show_head( $attr = '' ) {
 
-		$wpsso =& Wpsso::get_instance();
+		$wpsso = Wpsso::get_instance();
 
 		$wpsso->head->show_head();
 	}

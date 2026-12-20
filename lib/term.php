@@ -533,7 +533,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 */
 		public static function get_public_ids( array $terms_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 

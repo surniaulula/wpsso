@@ -837,7 +837,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 */
 		public static function get_public_ids( array $posts_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			/*
 			 * The WPML integration module returns true so WPML can filter posts for the current language.
@@ -2898,7 +2898,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 		public static function update_meta( $post_id, $meta_key, $value ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 

@@ -95,7 +95,7 @@ if ( ! class_exists( 'WpssoIntegJobSimpleJobBoard' ) ) {
 
 		private static function get_schema_job_options( $post_id ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -111,7 +111,7 @@ if ( ! class_exists( 'WpssoIntegJobSimpleJobBoard' ) ) {
 
 		private static function add_schema_job_defaults( array &$job_opts, $post_id ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 

@@ -13,7 +13,7 @@ if ( ! class_exists( 'SuextParseReadme' ) ) {
 
 		function __construct() {}
 
-		public static function &get_instance() {
+		public static function get_instance() {
 
 			if ( null === self::$instance ) {
 

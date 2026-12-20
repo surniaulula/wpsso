@@ -542,7 +542,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public static function get_public_ids( array $users_args = array() ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$mtime_start = microtime( $get_float = true );
 
@@ -1603,7 +1603,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			if ( ! isset( self::$cache_user_prefs[ $user_id ][ 'prefs_filtered' ] ) || ! self::$cache_user_prefs[ $user_id ][ 'prefs_filtered' ] ) {
 
-				$wpsso =& Wpsso::get_instance();
+				$wpsso = Wpsso::get_instance();
 
 				self::$cache_user_prefs[ $user_id ] = self::get_meta( $user_id, WPSSO_PREF_NAME, $single = true );
 
@@ -2060,7 +2060,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public static function get_persons_names( $add_none = true, $roles_id = 'person' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$users = array();
 

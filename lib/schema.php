@@ -1029,7 +1029,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function get_schema_product_price_valid_date() {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			static $valid_date = null;
 
@@ -1557,7 +1557,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 			} else $local_cache = array();
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$cache_md5_pre  = 'wpsso_t_';
 			$cache_exp_secs = $wpsso->util->get_cache_exp_secs( $cache_md5_pre, $cache_type = 'transient' );
@@ -1915,7 +1915,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_data_type_id( $json_data, $default_id = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$type_url = self::get_data_type_url( $json_data );
 
@@ -1967,7 +1967,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_data_context( $json_data ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2009,7 +2009,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_site_organization( $mixed = 'current' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2078,7 +2078,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function add_author_coauthors_data( &$json_data, $mod, $user_id = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2127,7 +2127,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_comments_data( &$json_data, $post_mod ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2193,7 +2193,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_howto_steps_data( &$json_data, $mod, $md_opts, $opt_pre = 'schema_howto_step', $prop_name = 'step' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2347,7 +2347,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_images_data_mt( &$json_data, $mt_images, $media_pre = 'og:image', $resize = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2402,7 +2402,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function add_item_reviewed_data( &$json_data, $mod, $md_opts ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2684,7 +2684,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_itemlist_data( &$json_data, array $mod, array $mt_og, $page_type_id, $is_main ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2800,7 +2800,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_media_data( &$json_data, $mod, $mt_og, $size_names = 'schema', $add_video = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2916,7 +2916,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function add_offer_catalogs_data( &$json_data, $mod, $md_opts, $opt_pre = 'schema_offer_catalog', $prop_name = 'hasOfferCatalog' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2979,7 +2979,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function add_offers_aggregate_data_mt( &$json_data, array $mt_offers ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3126,7 +3126,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function add_offers_data_mt( &$json_data, array $mt_offers ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3191,7 +3191,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 			static $added_page_type_ids = array();
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3429,7 +3429,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_variants_data_mt( &$json_data, array $mt_variants ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3510,7 +3510,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_post_type_options( $post_id, $type, $type_id = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3593,7 +3593,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_type_data_areaserved( &$json_data, array $mod, $type_opts, $type_id, $opt_pre ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3628,7 +3628,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_type_data_offers( &$json_data, array $mod, $type_opts, $type_id, $opt_pre ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3667,7 +3667,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_type_data_sameas( &$json_data, array $mod, $type_opts, $type_id, $opt_pre ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3693,7 +3693,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_type_opts_offers( &$type_opts, array $mod, $type_id, $type ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3779,7 +3779,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_mod_opts_date_iso( array $mod, &$opts, array $opts_md_pre ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3804,7 +3804,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_mod_date_iso( array $mod, $md_pre, $def_date = null ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3832,7 +3832,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function get_opts_date_iso( array $opts, $md_pre ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4008,7 +4008,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_data_unit_from_assoc( array &$json_data, array $assoc, array $key_map ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4090,7 +4090,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function add_data_itemprop_from_assoc( &$json_data, array $assoc, array $key_map, $overwrite = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4235,7 +4235,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function get_data_itemprop_from_assoc( array $assoc, array $key_map, $exclude = array( '' ) ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4266,7 +4266,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 
 		public static function get_enumeration_examples( $enum_key, $val_prefix = '', $val_suffix = '' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$values = array();
 
@@ -4350,7 +4350,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 			/*
 			 * The post, term, or user has an ID, is public, and (in the case of a post) the post status is published.
 			 */
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$ref_url = $wpsso->util->maybe_set_ref( $canonical_url = null, $mod, __( 'checking schema properties', 'wpsso' ) );
 
@@ -4390,7 +4390,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function check_prop_value_category( &$json_data ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4424,7 +4424,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function check_prop_value_enumeration( &$json_data, $prop_name, $enum_key, $val_prefix = '', $val_suffix = '' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4515,7 +4515,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function check_prop_value_gtin( &$json_data ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$gtin_props = array(
 				'gtin'   => 0,
@@ -4592,7 +4592,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function check_prop_value_sameas( &$json_data ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -4659,7 +4659,7 @@ if ( ! class_exists( 'WpssoSchema' ) ) {
 		 */
 		public static function update_data_id( &$json_data, $id_suffix, $data_url = null, $hash_url = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 

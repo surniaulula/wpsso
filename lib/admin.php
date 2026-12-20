@@ -1813,7 +1813,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( $network ) {
 
-				$wpsso      =& Wpsso::get_instance();
+				$wpsso      = Wpsso::get_instance();
 				$pkg_info   = $wpsso->util->get_pkg_info();	// Uses a local cache.
 				$is_enabled = $is_enabled || $pkg_info[ 'wpsso' ][ 'pp' ] ? true : false;
 
@@ -2400,7 +2400,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 					require_once WPSSO_PLUGINDIR . 'lib/ext/parse-readme.php';
 				}
 
-				$readme_parser =& SuextParseReadme::get_instance();
+				$readme_parser = SuextParseReadme::get_instance();
 
 				$readme_info = $readme_parser->parse_content( $file_content );
 			}

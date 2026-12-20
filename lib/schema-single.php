@@ -24,7 +24,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_book_data( &$json_data, array $mod, $book_id = false, $def_type_id = 'book', $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -174,7 +174,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_comment_data( &$json_data, array $post_mod, $comment_id, $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( empty( $comment_id ) ) {	// Just in case.
 
@@ -246,7 +246,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_comment_reply_data( &$json_data, array $post_mod, $comment_id ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$replies_added = 0;
 
@@ -276,7 +276,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 
 		public static function add_contact_data( &$json_data, array $mod, $contact_id, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -374,7 +374,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_event_data( &$json_data, array $mod, $event_id = false, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -552,7 +552,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_image_data_mt( &$json_data, array $mt_single, $mt_pre = 'og:image', $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -696,7 +696,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 
 		public static function add_job_data( &$json_data, array $mod, $job_id = false, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -863,7 +863,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_merchant_return_policy_data( &$json_data, array $mod, $mrp_id, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -1041,7 +1041,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 
 		public static function add_organization_data( &$json_data, array $mod, $org_id, $org_logo_key = 'org_logo_url', $list_el = false, $called_by = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -1419,7 +1419,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_person_data( &$json_data, array $mod, $person_id, $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -1604,7 +1604,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_place_data( &$json_data, array $mod, $place_id, $list_el = false, $called_by = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -1855,7 +1855,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_offer_data_mt( &$json_data, array $mod, array $mt_single, $def_type_id = 'offer', $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2155,7 +2155,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_product_group_data_mt( &$json_data, array $mod, array $mt_single, $def_type_id = 'product.group', $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2307,7 +2307,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_product_data_mt( &$json_data, array $mod, array $mt_single, $def_type_id = 'product', $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2577,7 +2577,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 
 		public static function add_service_data( &$json_data, array $mod, $service_id, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2732,7 +2732,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function add_video_data_mt( &$json_data, array $mt_single, $mt_pre = 'og:video', $list_el = true ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2831,7 +2831,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function get_offer_data_mt( array $mod, array $mt_single, $def_type_id = 'offer' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2850,7 +2850,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function get_product_data_mt( array $mod, $mt_single, $def_type_id = 'product' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -2871,7 +2871,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function get_shipping_offer_data( array $mod, array $ship_offer, $offer_url = '' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			if ( $wpsso->debug->enabled ) {
 
@@ -3203,7 +3203,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		public static function get_opening_hours_data( array $opts, $opt_prefix = 'place' ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$hours_rel          = isset( $opts[ $opt_prefix . '_rel' ] ) ? $opts[ $opt_prefix . '_rel' ] : '';
 			$opening_hours_spec = array();
@@ -3344,7 +3344,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 		 */
 		private static function get_data_types( $json_data, $type_opts, $opt_key, $def_type_id, $list_el = false ) {
 
-			$wpsso =& Wpsso::get_instance();
+			$wpsso = Wpsso::get_instance();
 
 			$single_type_id   = false;
 			$single_type_url  = false;
