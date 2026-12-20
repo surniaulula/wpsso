@@ -417,7 +417,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		}
 
 		/*
-		 * Convert a multi-dimentional array to a single dimension array.
+		 * Convert a multi-dimensional array to a single dimension array.
 		 */
 		public static function array_flatten( array $arr ) {
 
@@ -436,7 +436,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		}
 
 		/*
-		 * Implode multi-dimentional array.
+		 * Implode multi-dimensional array.
 		 */
 		public static function array_implode( array $arr, $glue = ' ' ) {
 
@@ -618,7 +618,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 				/*
 				 * The union operator (+) gives priority to values in the first array, while
-				 * array_replace() gives priority to values in the the second array.
+				 * array_replace() gives priority to values in the second array.
 				 */
 				$arr = array( 'none' => 'none' ) + $arr;	// Maintains numeric index.
 			}

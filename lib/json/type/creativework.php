@@ -206,7 +206,7 @@ if ( ! class_exists( 'WpssoJsonTypeCreativeWork' ) ) {
 			 * See https://schema.org/citation.
 			 *
 			 * There is very little information available from Google about the expected JSON markup structure for
-			 * citations - the only information available is from the the Google's Dataset type documentation.
+			 * citations - the only information available is from the Google's Dataset type documentation.
 			 *
 			 * See https://developers.google.com/search/docs/appearance/structured-data/dataset.
 			 */

@@ -1515,7 +1515,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 					/*
 					 * The union operator (+) gives priority to values in the first array, while
-					 * array_replace() gives priority to values in the the second array.
+					 * array_replace() gives priority to values in the second array.
 					 */
 					$users_names = $users_names + $role_users;	// Maintains numeric index.
 				}
@@ -1552,7 +1552,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 				/*
 				 * The union operator (+) gives priority to values in the first array, while array_replace() gives
-				 * priority to values in the the second array.
+				 * priority to values in the second array.
 				 */
 				$user_select = array( 'none' => 'none' ) + $user_select;	// Maintains numeric index.
 			}

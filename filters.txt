@@ -61,7 +61,7 @@
 
 'wpsso_cache_refreshed_notice' ( $notice_msg, $user_id )
 
-'wpsso_canonical_url' ( $url, $mod, $add_page )
+'wpsso_canonical_url' ( $url, $mod, $add_page, $md_key, $is_custom )
 
 'wpsso_caption' ( $caption, $mod, $num_hashtags, $md_key )
 

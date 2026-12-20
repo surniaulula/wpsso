@@ -1221,7 +1221,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$default_text     = '';
 
 			/*
-			 * Check for two-dimentional arrays and maybe use option groups.
+			 * Check for two-dimensional arrays and maybe use option groups.
 			 */
 			$values = self::maybe_transl_sort_values( $name, $values, $is_assoc, $event_args );
 

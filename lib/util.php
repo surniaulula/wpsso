@@ -183,7 +183,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			$this->reg = new WpssoUtilReg( $this->p );
 
 			/*
-			 * Instantiate WpssoUtilReg.
+			 * Instantiate WpssoUtilRobots.
 			 */
 			if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 
@@ -464,7 +464,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				/*
 				 * Maybe limit the number of array elements.
 				 */
-				$local_fifo[ $size_name ] = SucomUtil::array_slice_fifo( $local_fifo[ $size_name ], WPSSO_CACHE_ARRAY_FIFO_MAX );
+				$fifo_max = self::get_const( 'WPSSO_CACHE_ARRAY_FIFO_MAX', 8 );
+
+				$local_fifo[ $size_name ] = SucomUtil::array_slice_fifo( $local_fifo[ $size_name ], $fifo_max );
 
 			} else $local_fifo[ $size_name ] = array();
 
@@ -709,7 +711,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			/*
 			 * Remove any old values from the options array.
 			 */
-			$md_opts = SucomUtil::preg_grep_keys( '/^' . $md_key . '_[0-9]+$/', $md_opts, $invert = true );
+			$md_opts = SucomUtil::preg_grep_keys( '/^' . preg_quote( $md_key, '/' ) . '_[0-9]+$/', $md_opts, $invert = true );
 
 			/*
 			 * Renumber the options starting from 0.
@@ -810,7 +812,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			/*
 			 * Maybe limit the number of array elements.
 			 */
-			$local_fifo = SucomUtil::array_slice_fifo( $local_fifo, WPSSO_CACHE_ARRAY_FIFO_MAX );
+			$fifo_max = self::get_const( 'WPSSO_CACHE_ARRAY_FIFO_MAX', 8 );
+
+			$local_fifo = SucomUtil::array_slice_fifo( $local_fifo, $fifo_max );
 
 			$def_image_info = array( WPSSO_UNDEF, WPSSO_UNDEF, '', '' );
 
@@ -886,7 +890,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			 */
 			$image_info  = $this->p->cache->get_image_size( $image_url, $exp_secs = 300, $curl_opts = array(), $error_handler = 'wpsso_error_handler' );
 			$mtime_total = microtime( $get_float = true ) - $mtime_start;
-			$mtime_max   = WPSSO_PHP_GETIMGSIZE_MAX_TIME;
+			$mtime_max   = self::get_const( 'WPSSO_PHP_GETIMGSIZE_MAX_TIME', 3.00 );
 
 			if ( $mtime_total > $mtime_max ) {
 
@@ -1043,7 +1047,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						$error_pre = sprintf( __( '%s warning:', 'wpsso' ), __METHOD__ );
 
-						self::safe_error_log( $error_pre . ' ' . $method_name . ' method ' . $type . ' for ' . $hook_name . ' is not callable' );
+						self::safe_error_log( $error_pre . ' ' . $function_name . ' function ' . $type . ' for ' . $hook_name . ' is not callable' );
 
 						if ( $this->p->debug->enabled ) {
 
@@ -1183,7 +1187,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 					$local_cache[ $ext ][ 'pkg' ]       = $ext_pp ? $pkg_pro_transl : $pkg_std_transl;
 					$local_cache[ $ext ][ 'pp' ]        = $ext_pp;
 					$local_cache[ $ext ][ 'short' ]     = $info[ 'short' ];
-					$local_cache[ $ext ][ 'short_pkg' ] = $info[ 'short' ] . ' ' . $ext_pp ? $pkg_pro_transl : $pkg_std_transl;
+					$local_cache[ $ext ][ 'short_pkg' ] = $info[ 'short' ] . ' ' . ( $ext_pp ? $pkg_pro_transl : $pkg_std_transl );
 					$local_cache[ $ext ][ 'short_pro' ] = $info[ 'short' ] . ' ' . $pkg_pro_transl;
 					$local_cache[ $ext ][ 'short_std' ] = $info[ 'short' ] . ' ' . $pkg_std_transl;
 					$local_cache[ $ext ][ 'slug' ]      = $info[ 'slug' ];
@@ -1197,10 +1201,10 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			if ( false !== strpos( $name, $pkg ) ) {
 
-				$name = preg_replace( '/^(.*) ' . $pkg . '( [\[\(].+[\)\]])?$/U', '$1$2', $name );
+				$name = preg_replace( '/^(.*) ' . preg_quote( $pkg, '/' ) . '( [\[\(].+[\)\]])?$/U', '$1$2', $name );
 			}
 
-			return preg_replace( '/^(.*)( [\[\(].+[\)\]])?$/U', '$1 ' . $pkg . '$2', $name );
+			return preg_replace( '/^(.*)( [\[\(].+[\)\]])?$/U', '$1 ' . preg_quote( $pkg, '/' ) . '$2', $name );
 		}
 
 		public function get_form_cache( $name, $add_none = false, $excl_keys = array() ) {
@@ -1224,7 +1228,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 				switch ( $filter_key ) {
 
-					case 'contact_types':	// Returns a multi-dimentional array.
+					case 'contact_types':	// Returns a multi-dimensional array.
 
 						$this->get_form_cache( 'schema_types' );
 
@@ -1258,7 +1262,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						break;
 
-					case 'org_types':	// Returns a multi-dimentional array.
+					case 'org_types':	// Returns a multi-dimensional array.
 
 						$this->get_form_cache( 'schema_types' );
 
@@ -1292,7 +1296,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						break;
 
-					case 'place_types':	// Returns a multi-dimentional array.
+					case 'place_types':	// Returns a multi-dimensional array.
 
 						$this->get_form_cache( 'schema_types' );
 
@@ -1320,7 +1324,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						break;
 
-					case 'schema_types':	// Returns a multi-dimentional array.
+					case 'schema_types':	// Returns a multi-dimensional array.
 
 						$local_cache[ $filter_key ] = $this->p->schema->get_schema_types( $flatten = false );
 
@@ -1451,7 +1455,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'error reading %s article sections list file' );
+					$this->p->debug->log( sprintf( 'error reading %s article sections list file', $text_list_file ) );
 				}
 
 				return array();
@@ -2163,6 +2167,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$this->p->debug->log_args( array(
 					'mod'      => $mod,
 					'add_page' => $add_page,
+					'md_key'   => $md_key,
 				) );
 			}
 
@@ -2194,7 +2199,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				 * Note that the sort order, page number, locale, amp and embed checks are provided by
 				 * WpssoHead->get_head_cache_index() and not SucomUtil::get_mod_salt().
 				 */
-				$cache_salt = self::get_mod_salt( $mod ) . '_add_page:' . (string) $add_page;
+				$cache_salt = self::get_mod_salt( $mod ) . '_add_page:' . (string) $add_page . '_md_key:' . (string) $md_key;
 
 				if ( $this->p->debug->enabled ) {
 
@@ -2472,7 +2477,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = $this->get_url_paged( $url, $mod, $add_page );
 
-			$url = apply_filters( 'wpsso_canonical_url', $url, $mod, $add_page, $is_custom );
+			$url = apply_filters( 'wpsso_canonical_url', $url, $mod, $add_page, $md_key, $is_custom );
 
 			if ( ! empty( $cache_salt ) ) {
 
@@ -3384,7 +3389,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				/*
 				 * Quick sanitation of returned value.
 				 */
-				if ( $max_val !== null & is_numeric( $max_val ) && $max_val >= 0 ) {
+				if ( $max_val !== null && is_numeric( $max_val ) && $max_val >= 0 ) {
 
 					$max_nums[ $opt_key ] = $max_val;
 
@@ -3614,7 +3619,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						$notice_msg .= sprintf( __( 'You should consider reviewing active plugin and theme functions hooked into the WordPress %1$s filter for slow and/or sub-optimal PHP code.', 'wpsso' ), $wp_ref_link ) . ' ';
 
-						$notice_msg .= sprintf( __( 'Activating the %1$s plugin and enabling the the %2$s option (to apply the filter consistently) may provide more information on the specific hooks or PHP code affecting performance.', 'wpsso' ), $qm_plugin_link, $option_link );
+						$notice_msg .= sprintf( __( 'Activating the %1$s plugin and enabling the %2$s option (to apply the filter consistently) may provide more information on the specific hooks or PHP code affecting performance.', 'wpsso' ), $qm_plugin_link, $option_link );
 					}
 
 					$notice_key = 'slow-filter-hooks-detected-' . $filter_name;
@@ -3711,7 +3716,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			if ( empty( $menu_lib ) || empty( $this->p->cf[ 'wp' ][ 'admin' ][ $menu_lib ][ 'page' ] ) ) {
 
-				return;
+				return '';	// Not found.
 			}
 
 			$parent_slug = $this->p->cf[ 'wp' ][ 'admin' ][ $menu_lib ][ 'page' ] . '?page=wpsso-' . $menu_id;
@@ -3866,7 +3871,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 					$text = mb_substr( $text, 0, $adj_max_len );
 					$text = trim( preg_replace( '/[^ ]*$/', '', $text ) );	// Remove trailing bits of words.
-					$text = preg_replace( '/[,\.]*$/', '', $text );		// Remove trailing puntuation.
+					$text = preg_replace( '/[,\.]*$/', '', $text );		// Remove trailing punctuation.
 
 				} else {
 
@@ -4069,13 +4074,13 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 		}
 
 		/*
-		 * Maybe set the notice reference URL and translated message.
+		 * Maybe set reference values for admin notices.
 		 *
 		 * Example messages, depending on the $mod array:
 		 *
-		 *	adding schema organization
-		 *	adding schema organization for this page
-		 *	adding schema organization for page ID 123
+		 *	'adding schema organization'
+		 *	'adding schema organization for this page'
+		 *	'adding schema organization for page ID 123'
 		 */
 		public function maybe_set_ref( $canonical_url = null, $mod = false, $msg_transl = '' ) {
 
@@ -4125,6 +4130,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$msg_transl = sprintf( __( '%1$s for this %2$s', 'wpsso' ), $msg_transl, $name_transl );
 
 				/*
+				 * Set reference values for admin notices.
+				 *
 				 * Exclude the $mod array to avoid adding an 'Edit' link to the notice message.
 				 */
 				return $this->p->notice->set_ref( $canonical_url, false, $msg_transl );
@@ -4137,6 +4144,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $this->p->notice->set_ref( $canonical_url, $mod, $msg_transl );
 		}
 
+		/*
+		 * Maybe restore previous reference values for admin notices.
+		 */
 		public function maybe_unset_ref( $canonical_url ) {
 
 			static $is_admin = null;
@@ -4151,6 +4161,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				return false;
 			}
 
+			/*
+			 * Restore previous reference values for admin notices.
+			 */
 			return $this->p->notice->unset_ref( $canonical_url );
 		}
 

@@ -217,7 +217,7 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 
 				/*
 				 * The union operator (+) gives priority to values in the first array, while array_replace() gives
-				 * priority to values in the the second array.
+				 * priority to values in the second array.
 				 */
 				$results = array( 'none' => 'none' ) + $results;	// Maintains numeric index.
 			}

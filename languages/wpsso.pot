@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.0-dev.1\n"
+"Project-Id-Version: WPSSO Core 22.10.0-dev.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -176,8 +176,8 @@ msgid ""
 "on shortcodes for its text</em>, then you may find that WPSSO cannot create "
 "accurate descriptions for its meta tags and Schema markup. WPSSO looks for "
 "custom descriptions and excerpts before falling back to using the content "
-"text. If the the \"Use Filtered Content\" option is disabled, and the "
-"content relies on shortcodes for its text, then you may have to enter custom "
+"text. If the \"Use Filtered Content\" option is disabled, and the content "
+"relies on shortcodes for its text, then you may have to enter custom "
 "descriptions and excerpts for those Posts / Pages."
 msgstr ""
 
@@ -3114,8 +3114,8 @@ msgctxt "option comment"
 msgid "crop"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:52 lib/com/form.php:971 lib/edit-schema.php:967
-#: lib/edit-schema.php:1949
+#: gettext/gettext-lib-com.php:52 lib/com/form.php:971 lib/edit-schema.php:966
+#: lib/edit-schema.php:1948
 msgctxt "option comment"
 msgid "from"
 msgstr ""
@@ -3896,7 +3896,7 @@ msgctxt "metabox title"
 msgid "Document SSO"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:160 lib/edit-schema.php:1697
+#: gettext/gettext-lib-config.php:160 lib/edit-schema.php:1696
 msgctxt "option label"
 msgid "Job Title"
 msgstr ""
@@ -6709,8 +6709,8 @@ msgctxt "option label"
 msgid "Default Product Energy Rating Range"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:179 lib/edit-schema.php:969
-#: lib/edit-schema.php:1952 lib/pro/admin/advanced.php:1314
+#: gettext/gettext-lib-pro.php:179 lib/edit-schema.php:968
+#: lib/edit-schema.php:1951 lib/pro/admin/advanced.php:1314
 #: lib/std/admin/advanced.php:1198
 msgctxt "option comment"
 msgid "to"
@@ -6973,60 +6973,60 @@ msgctxt "metadata title"
 msgid "%s Metadata"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1524
+#: lib/abstract/wp-meta.php:1523
 msgid "checking meta tags"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1595
+#: lib/abstract/wp-meta.php:1594
 msgctxt "metabox tab"
 msgid "Edit General"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1599
+#: lib/abstract/wp-meta.php:1598
 msgctxt "metabox tab"
 msgid "Edit Schema"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1602 lib/messages.php:290
+#: lib/abstract/wp-meta.php:1601 lib/messages.php:290
 msgctxt "metabox tab"
 msgid "Edit Media"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1606
+#: lib/abstract/wp-meta.php:1605
 msgctxt "metabox tab"
 msgid "Edit Visibility"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1607
+#: lib/abstract/wp-meta.php:1606
 msgctxt "metabox tab"
 msgid "Preview Social"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1608
+#: lib/abstract/wp-meta.php:1607
 msgctxt "metabox tab"
 msgid "Preview oEmbed"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1609
+#: lib/abstract/wp-meta.php:1608
 msgctxt "metabox tab"
 msgid "Validators"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1982
+#: lib/abstract/wp-meta.php:1981
 msgid "Nonce token validation failed for the submitted form (update ignored)."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2291
+#: lib/abstract/wp-meta.php:2290
 msgid "Another review cannot be the subject of a review."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2293 lib/abstract/wp-meta.php:2306
+#: lib/abstract/wp-meta.php:2292 lib/abstract/wp-meta.php:2305
 msgid ""
 "Please select a Schema type for the review subject that describes the "
 "subject being reviewed."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2304
+#: lib/abstract/wp-meta.php:2303
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr ""
 
@@ -8179,13 +8179,13 @@ msgid "Priority Image Information"
 msgstr ""
 
 #: lib/edit-media.php:122 lib/edit-media.php:180 lib/edit-media.php:239
-#: lib/edit-media.php:291 lib/edit-schema.php:630 lib/edit-schema.php:739
+#: lib/edit-media.php:291 lib/edit-schema.php:629 lib/edit-schema.php:738
 msgctxt "option label"
 msgid "Image ID"
 msgstr ""
 
 #: lib/edit-media.php:128 lib/edit-media.php:187 lib/edit-media.php:245
-#: lib/edit-media.php:298 lib/edit-schema.php:1028
+#: lib/edit-media.php:298 lib/edit-schema.php:1027
 msgctxt "option label"
 msgid "or an Image URL"
 msgstr ""
@@ -8270,7 +8270,7 @@ msgctxt "option label"
 msgid "Language"
 msgstr ""
 
-#: lib/edit-schema.php:142 lib/edit-schema.php:615 lib/edit-schema.php:724
+#: lib/edit-schema.php:142 lib/edit-schema.php:614 lib/edit-schema.php:723
 msgctxt "option label"
 msgid "Name"
 msgstr ""
@@ -8280,7 +8280,7 @@ msgctxt "option label"
 msgid "Alternate Name"
 msgstr ""
 
-#: lib/edit-schema.php:156 lib/edit-schema.php:620 lib/edit-schema.php:729
+#: lib/edit-schema.php:156 lib/edit-schema.php:619 lib/edit-schema.php:728
 msgctxt "option label"
 msgid "Description"
 msgstr ""
@@ -8340,22 +8340,22 @@ msgctxt "option label"
 msgid "Publisher Person"
 msgstr ""
 
-#: lib/edit-schema.php:296 lib/edit-schema.php:2203
+#: lib/edit-schema.php:296 lib/edit-schema.php:2202
 msgctxt "option label"
 msgid "Provider Organization"
 msgstr ""
 
-#: lib/edit-schema.php:306 lib/edit-schema.php:2213
+#: lib/edit-schema.php:306 lib/edit-schema.php:2212
 msgctxt "option label"
 msgid "Provider Person"
 msgstr ""
 
-#: lib/edit-schema.php:316 lib/edit-schema.php:1579
+#: lib/edit-schema.php:316 lib/edit-schema.php:1578
 msgctxt "option label"
 msgid "Funder Organization"
 msgstr ""
 
-#: lib/edit-schema.php:326 lib/edit-schema.php:1589
+#: lib/edit-schema.php:326 lib/edit-schema.php:1588
 msgctxt "option label"
 msgid "Funder Person"
 msgstr ""
@@ -8370,1076 +8370,1076 @@ msgctxt "option label"
 msgid "Creative Work Awards"
 msgstr ""
 
-#: lib/edit-schema.php:362
+#: lib/edit-schema.php:361
 msgctxt "option label"
 msgid "Reference Citations"
 msgstr ""
 
-#: lib/edit-schema.php:385
+#: lib/edit-schema.php:384
 msgctxt "metabox title"
 msgid "Article Information"
 msgstr ""
 
-#: lib/edit-schema.php:390 lib/messages.php:731
+#: lib/edit-schema.php:389 lib/messages.php:731
 msgctxt "option label"
 msgid "Article Section"
 msgstr ""
 
-#: lib/edit-schema.php:406
+#: lib/edit-schema.php:405
 msgctxt "option label"
 msgid "Est. Reading Time"
 msgstr ""
 
-#: lib/edit-schema.php:409
+#: lib/edit-schema.php:408
 msgid "minute(s)"
 msgstr ""
 
-#: lib/edit-schema.php:429
+#: lib/edit-schema.php:428
 msgctxt "metabox title"
 msgid "Book Information"
 msgstr ""
 
-#: lib/edit-schema.php:434
+#: lib/edit-schema.php:433
 msgctxt "option label"
 msgid "Book Author Type"
 msgstr ""
 
-#: lib/edit-schema.php:441 lib/messages.php:738
+#: lib/edit-schema.php:440 lib/messages.php:738
 msgctxt "option label"
 msgid "Book Author Name"
 msgstr ""
 
-#: lib/edit-schema.php:448
+#: lib/edit-schema.php:447
 msgctxt "option label"
 msgid "Book Author URL"
 msgstr ""
 
-#: lib/edit-schema.php:455
+#: lib/edit-schema.php:454
 msgctxt "option label"
 msgid "Book Published Date"
 msgstr ""
 
-#: lib/edit-schema.php:462
+#: lib/edit-schema.php:461
 msgctxt "option label"
 msgid "Book Created Date"
 msgstr ""
 
-#: lib/edit-schema.php:469
+#: lib/edit-schema.php:468
 msgctxt "option label"
 msgid "Book Edition"
 msgstr ""
 
-#: lib/edit-schema.php:476
+#: lib/edit-schema.php:475
 msgctxt "option label"
 msgid "Book Format"
 msgstr ""
 
-#: lib/edit-schema.php:484
+#: lib/edit-schema.php:483
 msgctxt "option label"
 msgid "Book Pages"
 msgstr ""
 
-#: lib/edit-schema.php:491 lib/messages.php:743
+#: lib/edit-schema.php:490 lib/messages.php:743
 msgctxt "option label"
 msgid "Book ISBN"
 msgstr ""
 
-#: lib/edit-schema.php:499
+#: lib/edit-schema.php:498
 msgctxt "option label"
 msgid "Book Offers"
 msgstr ""
 
-#: lib/edit-schema.php:503
+#: lib/edit-schema.php:502
 msgctxt "option label"
 msgid "Book Offer Name"
 msgstr ""
 
-#: lib/edit-schema.php:508
+#: lib/edit-schema.php:507
 msgctxt "option label"
 msgid "Book Offer Price"
 msgstr ""
 
-#: lib/edit-schema.php:513
+#: lib/edit-schema.php:512
 msgctxt "option label"
 msgid "Book Offer Currency"
 msgstr ""
 
-#: lib/edit-schema.php:522
+#: lib/edit-schema.php:521
 msgctxt "option label"
 msgid "Book Offer Availability"
 msgstr ""
 
-#: lib/edit-schema.php:538
+#: lib/edit-schema.php:537
 msgctxt "metabox title"
 msgid "Audiobook Information"
 msgstr ""
 
-#: lib/edit-schema.php:543
+#: lib/edit-schema.php:542
 msgctxt "option label"
 msgid "Audiobook Duration"
 msgstr ""
 
-#: lib/edit-schema.php:562
+#: lib/edit-schema.php:561
 msgctxt "metabox title"
 msgid "How-To Information"
 msgstr ""
 
-#: lib/edit-schema.php:567
+#: lib/edit-schema.php:566
 msgctxt "option label"
 msgid "How-To Makes"
 msgstr ""
 
-#: lib/edit-schema.php:574 lib/edit-schema.php:684
+#: lib/edit-schema.php:573 lib/edit-schema.php:683
 msgctxt "option label"
 msgid "Preparation Time"
 msgstr ""
 
-#: lib/edit-schema.php:581 lib/edit-schema.php:698
+#: lib/edit-schema.php:580 lib/edit-schema.php:697
 msgctxt "option label"
 msgid "Total Time"
 msgstr ""
 
-#: lib/edit-schema.php:588 lib/messages.php:754
+#: lib/edit-schema.php:587 lib/messages.php:754
 msgctxt "option label"
 msgid "How-To Supplies"
 msgstr ""
 
-#: lib/edit-schema.php:596 lib/messages.php:759
+#: lib/edit-schema.php:595 lib/messages.php:759
 msgctxt "option label"
 msgid "How-To Tools"
 msgstr ""
 
-#: lib/edit-schema.php:604 lib/messages.php:749
+#: lib/edit-schema.php:603 lib/messages.php:749
 msgctxt "option label"
 msgid "How-To Steps"
 msgstr ""
 
-#: lib/edit-schema.php:610
+#: lib/edit-schema.php:609
 msgctxt "option label"
 msgid "How-To %1$s step or %2$s section of steps:"
 msgstr ""
 
-#: lib/edit-schema.php:625 lib/edit-schema.php:734
+#: lib/edit-schema.php:624 lib/edit-schema.php:733
 msgctxt "option label"
 msgid "Anchor ID"
 msgstr ""
 
-#: lib/edit-schema.php:651
+#: lib/edit-schema.php:650
 msgctxt "metabox title"
 msgid "Recipe Information"
 msgstr ""
 
-#: lib/edit-schema.php:656
+#: lib/edit-schema.php:655
 msgctxt "option label"
 msgid "Recipe Cuisine"
 msgstr ""
 
-#: lib/edit-schema.php:663
+#: lib/edit-schema.php:662
 msgctxt "option label"
 msgid "Recipe Course"
 msgstr ""
 
-#: lib/edit-schema.php:670
+#: lib/edit-schema.php:669
 msgctxt "option label"
 msgid "Recipe Makes"
 msgstr ""
 
-#: lib/edit-schema.php:677
+#: lib/edit-schema.php:676
 msgctxt "option label"
 msgid "Cooking Method"
 msgstr ""
 
-#: lib/edit-schema.php:691
+#: lib/edit-schema.php:690
 msgctxt "option label"
 msgid "Cooking Time"
 msgstr ""
 
-#: lib/edit-schema.php:705 lib/messages.php:1033
+#: lib/edit-schema.php:704 lib/messages.php:1033
 msgctxt "option label"
 msgid "Recipe Ingredients"
 msgstr ""
 
-#: lib/edit-schema.php:713 lib/messages.php:1038
+#: lib/edit-schema.php:712 lib/messages.php:1038
 msgctxt "option label"
 msgid "Recipe Instructions"
 msgstr ""
 
-#: lib/edit-schema.php:719
+#: lib/edit-schema.php:718
 msgctxt "option label"
 msgid "Recipe %1$s instruction or %2$s section of instructions:"
 msgstr ""
 
-#: lib/edit-schema.php:753
+#: lib/edit-schema.php:752
 msgctxt "metabox title"
 msgid "Recipe Nutrition Information"
 msgstr ""
 
-#: lib/edit-schema.php:758
+#: lib/edit-schema.php:757
 msgctxt "option label"
 msgid "Serving Size"
 msgstr ""
 
-#: lib/edit-schema.php:765
+#: lib/edit-schema.php:764
 msgctxt "option label"
 msgid "Calories"
 msgstr ""
 
-#: lib/edit-schema.php:768
+#: lib/edit-schema.php:767
 msgctxt "option comment"
 msgid "calories"
 msgstr ""
 
-#: lib/edit-schema.php:773
+#: lib/edit-schema.php:772
 msgctxt "option label"
 msgid "Protein"
 msgstr ""
 
-#: lib/edit-schema.php:776
+#: lib/edit-schema.php:775
 msgctxt "option comment"
 msgid "grams of protein"
 msgstr ""
 
-#: lib/edit-schema.php:781
+#: lib/edit-schema.php:780
 msgctxt "option label"
 msgid "Fiber"
 msgstr ""
 
-#: lib/edit-schema.php:784
+#: lib/edit-schema.php:783
 msgctxt "option comment"
 msgid "grams of fiber"
 msgstr ""
 
-#: lib/edit-schema.php:789
+#: lib/edit-schema.php:788
 msgctxt "option label"
 msgid "Carbohydrates"
 msgstr ""
 
-#: lib/edit-schema.php:792
+#: lib/edit-schema.php:791
 msgctxt "option comment"
 msgid "grams of carbohydrates"
 msgstr ""
 
-#: lib/edit-schema.php:797
+#: lib/edit-schema.php:796
 msgctxt "option label"
 msgid "Sugar"
 msgstr ""
 
-#: lib/edit-schema.php:800
+#: lib/edit-schema.php:799
 msgctxt "option comment"
 msgid "grams of sugar"
 msgstr ""
 
-#: lib/edit-schema.php:805
+#: lib/edit-schema.php:804
 msgctxt "option label"
 msgid "Sodium"
 msgstr ""
 
-#: lib/edit-schema.php:808
+#: lib/edit-schema.php:807
 msgctxt "option comment"
 msgid "milligrams of sodium"
 msgstr ""
 
-#: lib/edit-schema.php:813
+#: lib/edit-schema.php:812
 msgctxt "option label"
 msgid "Fat"
 msgstr ""
 
-#: lib/edit-schema.php:816
+#: lib/edit-schema.php:815
 msgctxt "option comment"
 msgid "grams of fat"
 msgstr ""
 
-#: lib/edit-schema.php:821
+#: lib/edit-schema.php:820
 msgctxt "option label"
 msgid "Saturated Fat"
 msgstr ""
 
-#: lib/edit-schema.php:824
+#: lib/edit-schema.php:823
 msgctxt "option comment"
 msgid "grams of saturated fat"
 msgstr ""
 
-#: lib/edit-schema.php:829
+#: lib/edit-schema.php:828
 msgctxt "option label"
 msgid "Unsaturated Fat"
 msgstr ""
 
-#: lib/edit-schema.php:832
+#: lib/edit-schema.php:831
 msgctxt "option comment"
 msgid "grams of unsaturated fat"
 msgstr ""
 
-#: lib/edit-schema.php:837
+#: lib/edit-schema.php:836
 msgctxt "option label"
 msgid "Trans Fat"
 msgstr ""
 
-#: lib/edit-schema.php:840
+#: lib/edit-schema.php:839
 msgctxt "option comment"
 msgid "grams of trans fat"
 msgstr ""
 
-#: lib/edit-schema.php:845
+#: lib/edit-schema.php:844
 msgctxt "option label"
 msgid "Cholesterol"
 msgstr ""
 
-#: lib/edit-schema.php:848
+#: lib/edit-schema.php:847
 msgctxt "option comment"
 msgid "milligrams of cholesterol"
 msgstr ""
 
-#: lib/edit-schema.php:867
+#: lib/edit-schema.php:866
 msgctxt "metabox title"
 msgid "Learning Resource Information"
 msgstr ""
 
-#: lib/edit-schema.php:872
+#: lib/edit-schema.php:871
 msgctxt "option label"
 msgid "Educational Level"
 msgstr ""
 
-#: lib/edit-schema.php:879
+#: lib/edit-schema.php:878
 msgctxt "option label"
 msgid "Resource Type"
 msgstr ""
 
-#: lib/edit-schema.php:898
+#: lib/edit-schema.php:897
 msgctxt "metabox title"
 msgid "Movie Information"
 msgstr ""
 
-#: lib/edit-schema.php:903 lib/edit-schema.php:1120
+#: lib/edit-schema.php:902 lib/edit-schema.php:1119
 msgctxt "option label"
 msgid "Movie Cast Names"
 msgstr ""
 
-#: lib/edit-schema.php:911 lib/edit-schema.php:1128
+#: lib/edit-schema.php:910 lib/edit-schema.php:1127
 msgctxt "option label"
 msgid "Movie Director Names"
 msgstr ""
 
-#: lib/edit-schema.php:919
+#: lib/edit-schema.php:918
 msgctxt "option label"
 msgid "Production Company"
 msgstr ""
 
-#: lib/edit-schema.php:929
+#: lib/edit-schema.php:928
 msgctxt "option label"
 msgid "Movie Release Date"
 msgstr ""
 
-#: lib/edit-schema.php:936
+#: lib/edit-schema.php:935
 msgctxt "option label"
 msgid "Movie Runtime"
 msgstr ""
 
-#: lib/edit-schema.php:958
+#: lib/edit-schema.php:957
 msgctxt "metabox title"
 msgid "Review Information"
 msgstr ""
 
-#: lib/edit-schema.php:963 lib/messages.php:1021
+#: lib/edit-schema.php:962 lib/messages.php:1021
 msgctxt "option label"
 msgid "Review Rating"
 msgstr ""
 
-#: lib/edit-schema.php:975 lib/messages.php:1027
+#: lib/edit-schema.php:974 lib/messages.php:1027
 msgctxt "option label"
 msgid "Rating Alt Name"
 msgstr ""
 
-#: lib/edit-schema.php:1002
+#: lib/edit-schema.php:1001
 msgctxt "metabox title"
 msgid "Review Subject (aka Item Reviewed) Information"
 msgstr ""
 
-#: lib/edit-schema.php:1007
+#: lib/edit-schema.php:1006
 msgctxt "option label"
 msgid "Subject Name"
 msgstr ""
 
-#: lib/edit-schema.php:1014
+#: lib/edit-schema.php:1013
 msgctxt "option label"
 msgid "Subject Description"
 msgstr ""
 
-#: lib/edit-schema.php:1021
+#: lib/edit-schema.php:1020
 msgctxt "option label"
 msgid "Subject Image ID"
 msgstr ""
 
-#: lib/edit-schema.php:1035
+#: lib/edit-schema.php:1034
 msgctxt "option label"
 msgid "Subject Webpage URL"
 msgstr ""
 
-#: lib/edit-schema.php:1042
+#: lib/edit-schema.php:1041
 msgctxt "option label"
 msgid "Subject Same-As URLs"
 msgstr ""
 
-#: lib/edit-schema.php:1050
+#: lib/edit-schema.php:1049
 msgctxt "option label"
 msgid "Subject Schema Type"
 msgstr ""
 
-#: lib/edit-schema.php:1069
+#: lib/edit-schema.php:1068
 msgctxt "option label"
 msgid "Subject Author Type"
 msgstr ""
 
-#: lib/edit-schema.php:1076
+#: lib/edit-schema.php:1075
 msgctxt "option label"
 msgid "Subject Author Name"
 msgstr ""
 
-#: lib/edit-schema.php:1083
+#: lib/edit-schema.php:1082
 msgctxt "option label"
 msgid "Subject Author URL"
 msgstr ""
 
-#: lib/edit-schema.php:1090
+#: lib/edit-schema.php:1089
 msgctxt "option label"
 msgid "Subject Published Date"
 msgstr ""
 
-#: lib/edit-schema.php:1097
+#: lib/edit-schema.php:1096
 msgctxt "option label"
 msgid "Subject Created Date"
 msgstr ""
 
-#: lib/edit-schema.php:1108
+#: lib/edit-schema.php:1107
 msgctxt "option label"
 msgid "Subject Book ISBN"
 msgstr ""
 
-#: lib/edit-schema.php:1140 lib/edit-schema.php:1372
+#: lib/edit-schema.php:1139 lib/edit-schema.php:1371
 msgctxt "option label"
 msgid "Application Category"
 msgstr ""
 
-#: lib/edit-schema.php:1147 lib/edit-schema.php:1379
+#: lib/edit-schema.php:1146 lib/edit-schema.php:1378
 msgctxt "option label"
 msgid "Operating System"
 msgstr ""
 
-#: lib/edit-schema.php:1154 lib/edit-schema.php:1386
+#: lib/edit-schema.php:1153 lib/edit-schema.php:1385
 msgctxt "option label"
 msgid "Download URL"
 msgstr ""
 
-#: lib/edit-schema.php:1161
+#: lib/edit-schema.php:1160
 msgctxt "option label"
 msgid "Software App Offers"
 msgstr ""
 
-#: lib/edit-schema.php:1165
+#: lib/edit-schema.php:1164
 msgctxt "option label"
 msgid "Software App Offer Name"
 msgstr ""
 
-#: lib/edit-schema.php:1170
+#: lib/edit-schema.php:1169
 msgctxt "option label"
 msgid "Software App Offer Price"
 msgstr ""
 
-#: lib/edit-schema.php:1175
+#: lib/edit-schema.php:1174
 msgctxt "option label"
 msgid "Software App Offer Currency"
 msgstr ""
 
-#: lib/edit-schema.php:1184
+#: lib/edit-schema.php:1183
 msgctxt "option label"
 msgid "Software App Offer Availability"
 msgstr ""
 
-#: lib/edit-schema.php:1200
+#: lib/edit-schema.php:1199
 msgctxt "option label"
 msgid "Subject Telephone"
 msgstr ""
 
-#: lib/edit-schema.php:1207
+#: lib/edit-schema.php:1206
 msgctxt "option label"
 msgid "Subject Street Address"
 msgstr ""
 
-#: lib/edit-schema.php:1214
+#: lib/edit-schema.php:1213
 msgctxt "option label"
 msgid "Subject P.O. Box Number"
 msgstr ""
 
-#: lib/edit-schema.php:1221
+#: lib/edit-schema.php:1220
 msgctxt "option label"
 msgid "Subject City / Locality"
 msgstr ""
 
-#: lib/edit-schema.php:1228
+#: lib/edit-schema.php:1227
 msgctxt "option label"
 msgid "Subject State / Province"
 msgstr ""
 
-#: lib/edit-schema.php:1235
+#: lib/edit-schema.php:1234
 msgctxt "option label"
 msgid "Subject Zip / Postal Code"
 msgstr ""
 
-#: lib/edit-schema.php:1242
+#: lib/edit-schema.php:1241
 msgctxt "option label"
 msgid "Subject Country"
 msgstr ""
 
-#: lib/edit-schema.php:1253
+#: lib/edit-schema.php:1252
 msgctxt "option label"
 msgid "Subject Price Range"
 msgstr ""
 
-#: lib/edit-schema.php:1264
+#: lib/edit-schema.php:1263
 msgctxt "option label"
 msgid "Subject Serves Cuisine"
 msgstr ""
 
-#: lib/edit-schema.php:1275
+#: lib/edit-schema.php:1274
 msgctxt "option label"
 msgid "Subject Product Brand"
 msgstr ""
 
-#: lib/edit-schema.php:1282
+#: lib/edit-schema.php:1281
 msgctxt "option label"
 msgid "Subject Product Offers"
 msgstr ""
 
-#: lib/edit-schema.php:1286
+#: lib/edit-schema.php:1285
 msgctxt "option label"
 msgid "Product Offer Name"
 msgstr ""
 
-#: lib/edit-schema.php:1291
+#: lib/edit-schema.php:1290
 msgctxt "option label"
 msgid "Product Offer Price"
 msgstr ""
 
-#: lib/edit-schema.php:1296
+#: lib/edit-schema.php:1295
 msgctxt "option label"
 msgid "Product Offer Currency"
 msgstr ""
 
-#: lib/edit-schema.php:1305
+#: lib/edit-schema.php:1304
 msgctxt "option label"
 msgid "Product Offer Availability"
 msgstr ""
 
-#: lib/edit-schema.php:1317
+#: lib/edit-schema.php:1316
 msgctxt "option label"
 msgid "Subject Product SKU"
 msgstr ""
 
-#: lib/edit-schema.php:1324
+#: lib/edit-schema.php:1323
 msgctxt "option label"
 msgid "Subject Product MPN"
 msgstr ""
 
-#: lib/edit-schema.php:1336
+#: lib/edit-schema.php:1335
 msgctxt "metabox title"
 msgid "Claim Review Information"
 msgstr ""
 
-#: lib/edit-schema.php:1341
+#: lib/edit-schema.php:1340
 msgctxt "option label"
 msgid "Short Summary of Claim"
 msgstr ""
 
-#: lib/edit-schema.php:1348
+#: lib/edit-schema.php:1347
 msgctxt "option label"
 msgid "First Appearance URL"
 msgstr ""
 
-#: lib/edit-schema.php:1367
+#: lib/edit-schema.php:1366
 msgctxt "metabox title"
 msgid "Software App Information"
 msgstr ""
 
-#: lib/edit-schema.php:1405
+#: lib/edit-schema.php:1404
 msgctxt "metabox title"
 msgid "WebPage Information"
 msgstr ""
 
-#: lib/edit-schema.php:1410
+#: lib/edit-schema.php:1409
 msgctxt "option label"
 msgid "Reviewed By Org."
 msgstr ""
 
-#: lib/edit-schema.php:1420
+#: lib/edit-schema.php:1419
 msgctxt "option label"
 msgid "Reviewed By Person"
 msgstr ""
 
-#: lib/edit-schema.php:1430
+#: lib/edit-schema.php:1429
 msgctxt "option label"
 msgid "Reviewed Last"
 msgstr ""
 
-#: lib/edit-schema.php:1449 lib/edit-schema.php:1476
+#: lib/edit-schema.php:1448 lib/edit-schema.php:1475
 msgctxt "metabox title"
 msgid "QA Page Information"
 msgstr ""
 
-#: lib/edit-schema.php:1454 lib/edit-schema.php:1802
+#: lib/edit-schema.php:1453 lib/edit-schema.php:1801
 msgctxt "option label"
 msgid "Select a Person"
 msgstr ""
 
-#: lib/edit-schema.php:1481
+#: lib/edit-schema.php:1480
 msgctxt "option label"
 msgid "QA Heading"
 msgstr ""
 
-#: lib/edit-schema.php:1502
+#: lib/edit-schema.php:1501
 msgctxt "metabox title"
 msgid "Event Information"
 msgstr ""
 
-#: lib/edit-schema.php:1507
+#: lib/edit-schema.php:1506
 msgctxt "option label"
 msgid "Event Language"
 msgstr ""
 
-#: lib/edit-schema.php:1514
+#: lib/edit-schema.php:1513
 msgctxt "option label"
 msgid "Event Attendance"
 msgstr ""
 
-#: lib/edit-schema.php:1522
+#: lib/edit-schema.php:1521
 msgctxt "option label"
 msgid "Event Online URL"
 msgstr ""
 
-#: lib/edit-schema.php:1529
+#: lib/edit-schema.php:1528
 msgctxt "option label"
 msgid "Event Venue"
 msgstr ""
 
-#: lib/edit-schema.php:1539
+#: lib/edit-schema.php:1538
 msgctxt "option label"
 msgid "Performer Organization"
 msgstr ""
 
-#: lib/edit-schema.php:1549
+#: lib/edit-schema.php:1548
 msgctxt "option label"
 msgid "Performer Person"
 msgstr ""
 
-#: lib/edit-schema.php:1559
+#: lib/edit-schema.php:1558
 msgctxt "option label"
 msgid "Organizer Organization"
 msgstr ""
 
-#: lib/edit-schema.php:1569
+#: lib/edit-schema.php:1568
 msgctxt "option label"
 msgid "Organizer Person"
 msgstr ""
 
-#: lib/edit-schema.php:1599
+#: lib/edit-schema.php:1598
 msgctxt "option label"
 msgid "Event Status"
 msgstr ""
 
-#: lib/edit-schema.php:1607
+#: lib/edit-schema.php:1606
 msgctxt "option label"
 msgid "Event Start"
 msgstr ""
 
-#: lib/edit-schema.php:1614
+#: lib/edit-schema.php:1613
 msgctxt "option label"
 msgid "Event End"
 msgstr ""
 
-#: lib/edit-schema.php:1621
+#: lib/edit-schema.php:1620
 msgctxt "option label"
 msgid "Event Previous Start"
 msgstr ""
 
-#: lib/edit-schema.php:1628
+#: lib/edit-schema.php:1627
 msgctxt "option label"
 msgid "Event Offers"
 msgstr ""
 
-#: lib/edit-schema.php:1632
+#: lib/edit-schema.php:1631
 msgctxt "option label"
 msgid "Event Offer Name"
 msgstr ""
 
-#: lib/edit-schema.php:1637
+#: lib/edit-schema.php:1636
 msgctxt "option label"
 msgid "Event Offer Price"
 msgstr ""
 
-#: lib/edit-schema.php:1642
+#: lib/edit-schema.php:1641
 msgctxt "option label"
 msgid "Event Offer Currency"
 msgstr ""
 
-#: lib/edit-schema.php:1651
+#: lib/edit-schema.php:1650
 msgctxt "option label"
 msgid "Event Offer Availability"
 msgstr ""
 
-#: lib/edit-schema.php:1663
+#: lib/edit-schema.php:1662
 msgctxt "option label"
 msgid "Event Offers Start"
 msgstr ""
 
-#: lib/edit-schema.php:1670
+#: lib/edit-schema.php:1669
 msgctxt "option label"
 msgid "Event Offers End"
 msgstr ""
 
-#: lib/edit-schema.php:1692
+#: lib/edit-schema.php:1691
 msgctxt "metabox title"
 msgid "Job Posting Information"
 msgstr ""
 
-#: lib/edit-schema.php:1705
+#: lib/edit-schema.php:1704
 msgctxt "option label"
 msgid "Hiring Organization"
 msgstr ""
 
-#: lib/edit-schema.php:1715
+#: lib/edit-schema.php:1714
 msgctxt "option label"
 msgid "Job Location"
 msgstr ""
 
-#: lib/edit-schema.php:1725
+#: lib/edit-schema.php:1724
 msgctxt "option label"
 msgid "Job Location Type"
 msgstr ""
 
-#: lib/edit-schema.php:1733
+#: lib/edit-schema.php:1732
 msgctxt "option label"
 msgid "Base Salary"
 msgstr ""
 
-#: lib/edit-schema.php:1740
+#: lib/edit-schema.php:1739
 msgctxt "option comment"
 msgid "per"
 msgstr ""
 
-#: lib/edit-schema.php:1746
+#: lib/edit-schema.php:1745
 msgctxt "option label"
 msgid "Employment Type"
 msgstr ""
 
-#: lib/edit-schema.php:1753
+#: lib/edit-schema.php:1752
 msgctxt "option label"
 msgid "Job Posting Expires"
 msgstr ""
 
-#: lib/edit-schema.php:1772
+#: lib/edit-schema.php:1771
 msgctxt "metabox title"
 msgid "Organization Information"
 msgstr ""
 
-#: lib/edit-schema.php:1777
+#: lib/edit-schema.php:1776
 msgctxt "option label"
 msgid "Select an Organization"
 msgstr ""
 
-#: lib/edit-schema.php:1797
+#: lib/edit-schema.php:1796
 msgctxt "metabox title"
 msgid "Person Information"
 msgstr ""
 
-#: lib/edit-schema.php:1824
+#: lib/edit-schema.php:1823
 msgctxt "metabox title"
 msgid "Place Information"
 msgstr ""
 
-#: lib/edit-schema.php:1829
+#: lib/edit-schema.php:1828
 msgctxt "option label"
 msgid "Select a Place"
 msgstr ""
 
-#: lib/edit-schema.php:1858
+#: lib/edit-schema.php:1857
 msgctxt "metabox title"
 msgid "Product Information (Main Product)"
 msgstr ""
 
-#: lib/edit-schema.php:1872 lib/messages.php:913
+#: lib/edit-schema.php:1871 lib/messages.php:913
 msgctxt "option label"
 msgid "Product Return Policy"
 msgstr ""
 
-#: lib/edit-schema.php:1880 lib/messages.php:799
+#: lib/edit-schema.php:1879 lib/messages.php:799
 msgctxt "option label"
 msgid "Product Google Category"
 msgstr ""
 
-#: lib/edit-schema.php:1895 lib/messages.php:792
+#: lib/edit-schema.php:1894 lib/messages.php:792
 msgctxt "option label"
 msgid "Product Brand"
 msgstr ""
 
-#: lib/edit-schema.php:1902 lib/messages.php:927
+#: lib/edit-schema.php:1901 lib/messages.php:927
 msgctxt "option label"
 msgid "Product Price"
 msgstr ""
 
-#: lib/edit-schema.php:1912 lib/messages.php:932
+#: lib/edit-schema.php:1911 lib/messages.php:932
 msgctxt "option label"
 msgid "Product Price Type"
 msgstr ""
 
-#: lib/edit-schema.php:1920 lib/messages.php:907
+#: lib/edit-schema.php:1919 lib/messages.php:907
 msgctxt "option label"
 msgid "Product Min Advert Price"
 msgstr ""
 
-#: lib/edit-schema.php:1928 lib/messages.php:785
+#: lib/edit-schema.php:1927 lib/messages.php:785
 msgctxt "option label"
 msgid "Product Availability"
 msgstr ""
 
-#: lib/edit-schema.php:1936 lib/messages.php:814
+#: lib/edit-schema.php:1935 lib/messages.php:814
 msgctxt "option label"
 msgid "Product Condition"
 msgstr ""
 
-#: lib/edit-schema.php:1944 lib/messages.php:826
+#: lib/edit-schema.php:1943 lib/messages.php:826
 msgctxt "option label"
 msgid "Product Energy Rating"
 msgstr ""
 
-#: lib/edit-schema.php:1959 lib/messages.php:895
+#: lib/edit-schema.php:1958 lib/messages.php:895
 msgctxt "option label"
 msgid "Product Material"
 msgstr ""
 
-#: lib/edit-schema.php:1966 lib/messages.php:921
+#: lib/edit-schema.php:1965 lib/messages.php:921
 msgctxt "option label"
 msgid "Product Pattern"
 msgstr ""
 
-#: lib/edit-schema.php:1973 lib/messages.php:808
+#: lib/edit-schema.php:1972 lib/messages.php:808
 msgctxt "option label"
 msgid "Product Color"
 msgstr ""
 
-#: lib/edit-schema.php:1980 lib/messages.php:990
+#: lib/edit-schema.php:1979 lib/messages.php:990
 msgctxt "option label"
 msgid "Product Target Gender"
 msgstr ""
 
-#: lib/edit-schema.php:1988 lib/messages.php:968
+#: lib/edit-schema.php:1987 lib/messages.php:968
 msgctxt "option label"
 msgid "Product Size"
 msgstr ""
 
-#: lib/edit-schema.php:1995 lib/messages.php:974
+#: lib/edit-schema.php:1994 lib/messages.php:974
 msgctxt "option label"
 msgid "Product Size Group"
 msgstr ""
 
-#: lib/edit-schema.php:2006 lib/messages.php:982
+#: lib/edit-schema.php:2005 lib/messages.php:982
 msgctxt "option label"
 msgid "Product Size System"
 msgstr ""
 
-#: lib/edit-schema.php:2013 lib/messages.php:777
+#: lib/edit-schema.php:2012 lib/messages.php:777
 msgctxt "option label"
 msgid "Product Age Group"
 msgstr ""
 
-#: lib/edit-schema.php:2020 lib/messages.php:769
+#: lib/edit-schema.php:2019 lib/messages.php:769
 msgctxt "option label"
 msgid "Product Adult Type"
 msgstr ""
 
-#: lib/edit-schema.php:2027 lib/messages.php:889
+#: lib/edit-schema.php:2026 lib/messages.php:889
 msgctxt "option label"
 msgid "Product Net Len. / Depth"
 msgstr ""
 
-#: lib/edit-schema.php:2037 lib/messages.php:1004
+#: lib/edit-schema.php:2036 lib/messages.php:1004
 msgctxt "option label"
 msgid "Product Net Width"
 msgstr ""
 
-#: lib/edit-schema.php:2047 lib/messages.php:877
+#: lib/edit-schema.php:2046 lib/messages.php:877
 msgctxt "option label"
 msgid "Product Net Height"
 msgstr ""
 
-#: lib/edit-schema.php:2057 lib/messages.php:998
+#: lib/edit-schema.php:2056 lib/messages.php:998
 msgctxt "option label"
 msgid "Product Net Weight"
 msgstr ""
 
-#: lib/edit-schema.php:2067 lib/messages.php:842
+#: lib/edit-schema.php:2066 lib/messages.php:842
 msgctxt "option label"
 msgid "Product Fluid Volume"
 msgstr ""
 
-#: lib/edit-schema.php:2077 lib/messages.php:950
+#: lib/edit-schema.php:2076 lib/messages.php:950
 msgctxt "option label"
 msgid "Product Shipping Length"
 msgstr ""
 
-#: lib/edit-schema.php:2087 lib/messages.php:962
+#: lib/edit-schema.php:2086 lib/messages.php:962
 msgctxt "option label"
 msgid "Product Shipping Width"
 msgstr ""
 
-#: lib/edit-schema.php:2097 lib/messages.php:944
+#: lib/edit-schema.php:2096 lib/messages.php:944
 msgctxt "option label"
 msgid "Product Shipping Height"
 msgstr ""
 
-#: lib/edit-schema.php:2107 lib/messages.php:956
+#: lib/edit-schema.php:2106 lib/messages.php:956
 msgctxt "option label"
 msgid "Product Shipping Weight"
 msgstr ""
 
-#: lib/edit-schema.php:2117 lib/messages.php:939
+#: lib/edit-schema.php:2116 lib/messages.php:939
 msgctxt "option label"
 msgid "Product SKU"
 msgstr ""
 
-#: lib/edit-schema.php:2125 lib/messages.php:901
+#: lib/edit-schema.php:2124 lib/messages.php:901
 msgctxt "option label"
 msgid "Product MPN"
 msgstr ""
 
-#: lib/edit-schema.php:2133 lib/messages.php:847
+#: lib/edit-schema.php:2132 lib/messages.php:847
 msgctxt "option label"
 msgid "Product GTIN-14"
 msgstr ""
 
-#: lib/edit-schema.php:2141 lib/messages.php:853
+#: lib/edit-schema.php:2140 lib/messages.php:853
 msgctxt "option label"
 msgid "Product GTIN-13 (EAN)"
 msgstr ""
 
-#: lib/edit-schema.php:2149 lib/messages.php:859
+#: lib/edit-schema.php:2148 lib/messages.php:859
 msgctxt "option label"
 msgid "Product GTIN-12 (UPC)"
 msgstr ""
 
-#: lib/edit-schema.php:2157 lib/messages.php:865
+#: lib/edit-schema.php:2156 lib/messages.php:865
 msgctxt "option label"
 msgid "Product GTIN-8"
 msgstr ""
 
-#: lib/edit-schema.php:2165 lib/messages.php:871
+#: lib/edit-schema.php:2164 lib/messages.php:871
 msgctxt "option label"
 msgid "Product GTIN"
 msgstr ""
 
-#: lib/edit-schema.php:2173 lib/messages.php:883
+#: lib/edit-schema.php:2172 lib/messages.php:883
 msgctxt "option label"
 msgid "Product ISBN"
 msgstr ""
 
-#: lib/edit-schema.php:2181
+#: lib/edit-schema.php:2180
 msgctxt "option label"
 msgid "Product Awards"
 msgstr ""
 
-#: lib/edit-schema.php:2223
+#: lib/edit-schema.php:2222
 msgctxt "option label"
 msgid "Service Awards"
 msgstr ""
 
-#: lib/edit-schema.php:2232
+#: lib/edit-schema.php:2231
 msgctxt "metabox title"
 msgid "Service Offers Information"
 msgstr ""
 
-#: lib/edit-schema.php:2237
+#: lib/edit-schema.php:2236
 msgctxt "option label"
 msgid "Service Offers"
 msgstr ""
 
-#: lib/edit-schema.php:2241
+#: lib/edit-schema.php:2240
 msgctxt "option label"
 msgid "Service Offer Name"
 msgstr ""
 
-#: lib/edit-schema.php:2246
+#: lib/edit-schema.php:2245
 msgctxt "option label"
 msgid "Service Offer Price"
 msgstr ""
 
-#: lib/edit-schema.php:2251
+#: lib/edit-schema.php:2250
 msgctxt "option label"
 msgid "Service Offer Currency"
 msgstr ""
 
-#: lib/edit-schema.php:2260
+#: lib/edit-schema.php:2259
 msgctxt "option label"
 msgid "Service Offer Availability"
 msgstr ""
 
-#: lib/edit-schema.php:2272
+#: lib/edit-schema.php:2271
 msgctxt "option label"
 msgid "Service Offers Start"
 msgstr ""
 
-#: lib/edit-schema.php:2279
+#: lib/edit-schema.php:2278
 msgctxt "option label"
 msgid "Service Offers End"
 msgstr ""
 
-#: lib/edit-schema.php:2286
+#: lib/edit-schema.php:2285
 msgctxt "option label"
 msgid "Offer Catalogs"
 msgstr ""
 
-#: lib/edit-schema.php:2290
+#: lib/edit-schema.php:2289
 msgctxt "option label"
 msgid "Offer Catalog Name"
 msgstr ""
 
-#: lib/edit-schema.php:2295
+#: lib/edit-schema.php:2294
 msgctxt "option label"
 msgid "Offer Catalog Description"
 msgstr ""
 
-#: lib/edit-schema.php:2300
+#: lib/edit-schema.php:2299
 msgctxt "option label"
 msgid "Offer Catalog URL"
 msgstr ""
 
-#: lib/edit-schema.php:2311
+#: lib/edit-schema.php:2310
 msgctxt "metabox title"
 msgid "Service Area Information"
 msgstr ""
 
-#: lib/edit-schema.php:2316
+#: lib/edit-schema.php:2315
 msgctxt "option label"
 msgid "Service Latitude"
 msgstr ""
 
-#: lib/edit-schema.php:2319 lib/edit-schema.php:2327
+#: lib/edit-schema.php:2318 lib/edit-schema.php:2326
 msgctxt "option comment"
 msgid "decimal degrees"
 msgstr ""
 
-#: lib/edit-schema.php:2324
+#: lib/edit-schema.php:2323
 msgctxt "option label"
 msgid "Service Longitude"
 msgstr ""
 
-#: lib/edit-schema.php:2332
+#: lib/edit-schema.php:2331
 msgctxt "option label"
 msgid "Service Radius"
 msgstr ""
 
-#: lib/edit-schema.php:2335
+#: lib/edit-schema.php:2334
 msgctxt "option comment"
 msgid "meters from coordinates"
 msgstr ""
 
-#: lib/edit-schema.php:2340
+#: lib/edit-schema.php:2339
 msgctxt "option label"
 msgid "Service Areas"
 msgstr ""
@@ -9862,12 +9862,12 @@ msgid ""
 msgstr ""
 
 #: lib/media.php:1803 lib/register.php:318 lib/util-cache.php:481
-#: lib/util.php:897 lib/util.php:1012 lib/util.php:1044 lib/util.php:1082
-#: lib/util.php:3581
+#: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
+#: lib/util.php:3586
 msgid "%s warning:"
 msgstr ""
 
-#: lib/media.php:1804 lib/util.php:898 lib/util.php:3582
+#: lib/media.php:1804 lib/util.php:902 lib/util.php:3587
 msgid "longer than recommended max of %1$.3f secs"
 msgstr ""
 
@@ -15458,7 +15458,7 @@ msgctxt "option label"
 msgid "Use Plugin MO Translations"
 msgstr ""
 
-#: lib/submenu/advanced.php:288 lib/util.php:3605
+#: lib/submenu/advanced.php:288 lib/util.php:3610
 msgctxt "option label"
 msgid "Disable Cache for Debugging"
 msgstr ""
@@ -16332,208 +16332,208 @@ msgctxt "option value"
 msgid "st"
 msgstr ""
 
-#: lib/util.php:540
+#: lib/util.php:542
 msgid "cropped"
 msgstr ""
 
-#: lib/util.php:540
+#: lib/util.php:542
 msgid "uncropped"
 msgstr ""
 
-#: lib/util.php:895
+#: lib/util.php:899
 msgid "https://www.php.net/manual/en/function.%s.php"
 msgstr ""
 
-#: lib/util.php:899
+#: lib/util.php:903
 msgid "Slow PHP function detected - %1$s took %2$.3f secs for %3$s (%4$s)."
 msgstr ""
 
-#: lib/util.php:910 lib/util.php:3586
+#: lib/util.php:914 lib/util.php:3591
 msgid "See %s for more information."
 msgstr ""
 
-#: lib/util.php:911 lib/util.php:3587
+#: lib/util.php:915 lib/util.php:3592
 msgid "Server request URI = %s"
 msgstr ""
 
-#: lib/util.php:1443
+#: lib/util.php:1447
 msgid "Error reading the %s file for the article sections list."
 msgstr ""
 
-#: lib/util.php:1545
+#: lib/util.php:1549
 msgid "Error reading the %s file for the product categories list."
 msgstr ""
 
-#: lib/util.php:1686
+#: lib/util.php:1690
 msgid "The <code>%1$s</code> request argument is not HTML or a valid URL."
 msgstr ""
 
-#: lib/util.php:1714
+#: lib/util.php:1718
 msgid "Error getting HTML from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/util.php:1741
+#: lib/util.php:1745
 msgid "Webpage retrieved from <a href=\"%1$s\">%1$s</a> is empty."
 msgstr ""
 
 #. translators: %1$s is the class name.
-#: lib/util.php:1852
+#: lib/util.php:1856
 msgid ""
 "The PHP %s class is missing &ndash; contact your hosting provider to have "
 "the missing class installed."
 msgstr ""
 
 #. translators: %1$s is the function name.
-#: lib/util.php:1866
+#: lib/util.php:1870
 msgid ""
 "The PHP %s function is missing &ndash; contact your hosting provider to have "
 "the missing function installed."
 msgstr ""
 
-#: lib/util.php:3579
+#: lib/util.php:3584
 msgid "https://developer.wordpress.org/reference/hooks/%s/"
 msgstr ""
 
-#: lib/util.php:3583
+#: lib/util.php:3588
 msgid ""
 "Slow filter hook(s) detected - WordPress took %1$.3f secs to execute the "
 "\"%2$s\" filter (%3$s)."
 msgstr ""
 
-#: lib/util.php:3611
+#: lib/util.php:3616
 msgid ""
 "Slow filter hook(s) detected - the WordPress %1$s filter took %2$.3f seconds "
 "to execute."
 msgstr ""
 
-#: lib/util.php:3613
+#: lib/util.php:3618
 msgid ""
 "This is longer than the recommended maximum of %1$.3f seconds and may affect "
 "page load time."
 msgstr ""
 
-#: lib/util.php:3615
+#: lib/util.php:3620
 msgid ""
 "You should consider reviewing active plugin and theme functions hooked into "
 "the WordPress %1$s filter for slow and/or sub-optimal PHP code."
 msgstr ""
 
-#: lib/util.php:3617
+#: lib/util.php:3622
 msgid ""
-"Activating the %1$s plugin and enabling the the %2$s option (to apply the "
-"filter consistently) may provide more information on the specific hooks or "
-"PHP code affecting performance."
-msgstr ""
-
-#: lib/util.php:4008
-msgctxt "option label"
-msgid "Facebook Sharing Debugger"
-msgstr ""
-
-#: lib/util.php:4009
-msgctxt "validator type"
-msgid "Open Graph"
+"Activating the %1$s plugin and enabling the %2$s option (to apply the filter "
+"consistently) may provide more information on the specific hooks or PHP code "
+"affecting performance."
 msgstr ""
 
 #: lib/util.php:4013
 msgctxt "option label"
-msgid "Facebook Microdata Debug Tool"
+msgid "Facebook Sharing Debugger"
 msgstr ""
 
 #: lib/util.php:4014
 msgctxt "validator type"
-msgid "Microdata"
+msgid "Open Graph"
 msgstr ""
 
 #: lib/util.php:4018
 msgctxt "option label"
-msgid "Google AMP Test"
+msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
 #: lib/util.php:4019
 msgctxt "validator type"
-msgid "AMP Markup"
+msgid "Microdata"
 msgstr ""
 
 #: lib/util.php:4023
 msgctxt "option label"
-msgid "Google PageSpeed Insights"
+msgid "Google AMP Test"
 msgstr ""
 
 #: lib/util.php:4024
 msgctxt "validator type"
-msgid "PageSpeed"
+msgid "AMP Markup"
 msgstr ""
 
 #: lib/util.php:4028
 msgctxt "option label"
-msgid "Google Rich Results Test"
+msgid "Google PageSpeed Insights"
 msgstr ""
 
 #: lib/util.php:4029
 msgctxt "validator type"
-msgid "Rich Results"
+msgid "PageSpeed"
 msgstr ""
 
 #: lib/util.php:4033
 msgctxt "option label"
-msgid "LinkedIn Post Inspector"
+msgid "Google Rich Results Test"
 msgstr ""
 
 #: lib/util.php:4034
 msgctxt "validator type"
-msgid "oEmbed Data"
+msgid "Rich Results"
 msgstr ""
 
 #: lib/util.php:4038
 msgctxt "option label"
-msgid "Pinterest Rich Pins Validator"
+msgid "LinkedIn Post Inspector"
 msgstr ""
 
 #: lib/util.php:4039
 msgctxt "validator type"
-msgid "Rich Pins"
+msgid "oEmbed Data"
 msgstr ""
 
 #: lib/util.php:4043
 msgctxt "option label"
-msgid "Schema Markup Validator"
+msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
 #: lib/util.php:4044
 msgctxt "validator type"
-msgid "Schema Markup"
+msgid "Rich Pins"
 msgstr ""
 
 #: lib/util.php:4048
 msgctxt "option label"
-msgid "X (Twitter) Card Validator"
+msgid "Schema Markup Validator"
 msgstr ""
 
 #: lib/util.php:4049
 msgctxt "validator type"
-msgid "X (Twitter) Card"
+msgid "Schema Markup"
+msgstr ""
+
+#: lib/util.php:4053
+msgctxt "option label"
+msgid "X (Twitter) Card Validator"
 msgstr ""
 
 #: lib/util.php:4054
+msgctxt "validator type"
+msgid "X (Twitter) Card"
+msgstr ""
+
+#: lib/util.php:4059
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4055
+#: lib/util.php:4060
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4125
+#: lib/util.php:4130
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4135
+#: lib/util.php:4142
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 
