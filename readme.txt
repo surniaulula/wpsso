@@ -271,12 +271,12 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.0-dev.1 (TBD)**
+**Version 22.10.0-dev.1 (2026/12/20)**
 
 * **New Features**
 	* None.
 * **Improvements**
-	* None.
+	* Updated some code syntax for PHP 7/8+.
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -324,7 +324,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.0-dev.1 =
 
-(TBD) None.
+(2026/12/20) Updated some code syntax for PHP 7/8+.
 
 = 22.9.0 =
 
