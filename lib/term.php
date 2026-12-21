@@ -498,9 +498,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			$this->md_cache_disable();	// Disable the local cache.
 
 			$term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
-
-			$mod = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $mod = $this->get_mod( $term_id );
-
+			$mod      = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $this->get_mod( $term_id );
 			$md_opts  = $this->get_submit_opts( $mod );	// Merge previous + submitted options and then sanitize.
 
 			$this->md_cache_enable();	// Re-enable the local cache.
@@ -969,7 +967,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: no term object for term taxonomy id ' . $term_id );
+					$this->p->debug->log( 'exiting early: no term object for term taxonomy id ' . $term_tax_id );
 				}
 
 				return false;

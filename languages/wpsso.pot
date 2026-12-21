@@ -7401,7 +7401,7 @@ msgstr ""
 msgid "Network plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:928 lib/post.php:1209 lib/term.php:767 lib/user.php:778
+#: lib/admin.php:928 lib/post.php:1209 lib/term.php:765 lib/user.php:778
 msgid "Nonce token validation failed for %1$s action \"%2$s\"."
 msgstr ""
 
@@ -15877,7 +15877,7 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:1016
+#: lib/term.php:1014
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
