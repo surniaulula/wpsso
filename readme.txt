@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.0 (2026/12/21)**
+**Version 22.10.1 (2026/12/21)**
 
 * **New Features**
 	* None.
@@ -282,6 +282,20 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Developer Notes**
 	* Updated 'wpsso_canonical_url' filter arguments to include `$md_key` and `$is_custom`.
 	* Refactored the `WpssoPost->user_can_edit()` and `WpssoTerm->user_can_edit()` methods to replace `current_user_can()`.
+	* Deprecated jQuery `sucomViewUnhideRows()` function.
+	* Deprecated `SucomForm->get_tr_hide()` method.
+	* Deprecated `SucomForm->get_tr_hide_img_dim()` method.
+	* Deprecated `SucomForm->get_tr_hide_prefix()` method.
+	* Deprecated `SucomForm->get_tr_hide_vid_dim()` method.
+	* Deprecated `SucomForm->get_css_class_hide()` method.
+	* Deprecated `SucomForm->get_css_class_hide_img_dim()` method.
+	* Deprecated `SucomForm->get_css_class_hide_prefix()` method.
+	* Deprecated `SucomForm->get_css_class_hide_vid_dim()` method.
+	* Deprecated `WpssoUser::is_show_all()` method.
+	* Deprecated `WpssoUser::get_show_val()` method.
+	* Deprecated `WpssoUser::show_opts()` method.
+	* Deprecated `WpssoUser::get_pref()` method.
+	* Deprecated `WpssoUser::save_pref()` method.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
@@ -323,7 +337,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.0 =
+= 22.10.1 =
 
 (2026/12/21) Updated instantiation syntax for PHP 7/8+.
 
