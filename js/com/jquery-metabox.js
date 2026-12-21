@@ -320,34 +320,6 @@ function sucomScrollIntoView( container_id ) {
 }
 
 /*
- * Example: sucomViewUnhideRows( 'sucom-tabset_doc_types-tab_schema_types', 'basic' )
- */
-function sucomViewUnhideRows( container_id, show_opts_key, hide_in_pre ) {
-
-	hide_in_pre = hide_in_pre ? hide_in_pre : 'hide_in';
-
-	if ( ! container_id ) {	// A container id string is required.
-
-		return false;
-	}
-
-	var message = jQuery( 'div.' + container_id + '-msg' );
-
-	if ( ! message.length ) {	// Just in case.
-
-		return false;
-	}
-
-	message.hide();
-
-	jQuery( 'div.' + container_id ).find( '.' + hide_in_pre + '_' + show_opts_key ).show();
-
-	var parent_id = message.parent( 'div' ).attr( 'id' );
-
-	sucomScrollIntoView( 'div#' + parent_id );
-}
-
-/*
  * Example: sucomChangeHideUnhideRows( "hide_schema_type", "hide_schema_type_article" );
  */
 function sucomChangeHideUnhideRows( row_hide_class, row_show_class ) {

@@ -113,7 +113,6 @@ if ( ! class_exists( 'WpssoEditGeneral' ) ) {
 					'content'  => $form->get_select( 'primary_term_id', $primary_terms, $css_class = 'primary_term_id', $css_id = '', $is_assoc = true ),
 				) : '',
 				'seo_title' => $mod[ 'is_public' ] ? array(
-					'tr_class' => $seo_title_disabled ? 'hide_in_basic' : '',
 					'th_class' => 'medium',
 					'label'    => _x( 'SEO Title Tag', 'option label', 'wpsso' ),
 					'tooltip'  => 'meta-seo_title',
@@ -121,7 +120,6 @@ if ( ! class_exists( 'WpssoEditGeneral' ) ) {
 						$input_limits[ 'seo_title' ], $def_seo_title, $seo_title_disabled ) . ' ' . $seo_title_msg,
 				) : '',
 				'seo_desc' => $mod[ 'is_public' ] ? array(
-					'tr_class' => $seo_desc_disabled ? 'hide_in_basic' : '',
 					'th_class' => 'medium',
 					'label'    => _x( 'SEO Meta Description', 'option label', 'wpsso' ),
 					'tooltip'  => 'meta-seo_desc',
@@ -143,7 +141,6 @@ if ( ! class_exists( 'WpssoEditGeneral' ) ) {
 						$input_limits[ 'og_desc' ], $def_og_desc, $is_disabled = false, $dep_id = 'seo_desc' ),
 				) : '',
 				'pin_img_desc' => $mod[ 'is_public' ] ? array(
-					'tr_class' => $pin_img_disabled ? 'hide_in_basic' : '',
 					'th_class' => 'medium',
 					'label'    => _x( 'Pinterest Description', 'option label', 'wpsso' ),
 					'tooltip'  => 'meta-pin_img_desc',

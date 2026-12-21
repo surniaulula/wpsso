@@ -35,12 +35,6 @@
 	background:none;
 }
 
-.sucom-show_basic table.sucom-settings .hide_in_basic,
-.sucom-show_basic table.sucom-settings .hide_opt_in_basic,
-.sucom-show_basic table.sucom-settings .hide_row_in_basic {
-	display:none;
-}
-
 table.sucom-settings {
 	width:100%;
 	padding:15px 10px 20px 10px;	/* Use padding to prevent horizontal bar from showing. */

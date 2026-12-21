@@ -591,18 +591,6 @@ if ( ! class_exists( 'WpssoMessagesTooltipPlugin' ) ) {
 				/*
 				 * SSO > Advanced Settings > Plugin Settings > Interface tab.
 				 */
-				case 'tooltip-plugin_show_opts': 		// Options to Show by Default.
-
-					$mb_title_transl = _x( $this->p->cf[ 'meta' ][ 'title' ], 'metabox title', 'wpsso' );
-
-					$text = sprintf( __( 'You can select the default set of options to display in settings pages and the %s metabox.', 'wpsso' ), $mb_title_transl ) . ' ';
-
-					$text .= __( 'The basic view shows the most commonly used options, and includes a link to temporarily show all options when desired.', 'wpsso' ) . ' ';
-
-					$text .= __( 'Note that showing all options by default could be a bit overwhelming for new users.', 'wpsso' );
-
-					break;
-
 				case 'tooltip-plugin_og_types_select_format':	// Open Graph Type Select Format.
 
 					$text = __( 'Select a preferred format for the Open Graph Type drop-down options.', 'wpsso' );

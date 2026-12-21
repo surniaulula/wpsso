@@ -149,9 +149,8 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 				return $metabox_html;
 			}
 
-			$total_rows     = count( $table_rows );
-			$count_rows     = 0;
-			$user_show_opts = WpssoUser::show_opts();
+			$total_rows = count( $table_rows );
+			$count_rows = 0;
 
 			foreach ( $table_rows as $key => $row ) {
 
@@ -236,8 +235,7 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 				$count_rows++;
 			}
 
-			$div_class = ( empty( $user_show_opts ) ? '' : 'sucom-show_' . $user_show_opts ) .
-				( empty( $tabset_class ) ? '' : ' ' . $tabset_class ) .
+			$div_class = ( empty( $tabset_class ) ? '' : ' ' . $tabset_class ) .
 				( empty( $tabset_mb_class ) ? '' : ' ' . $tabset_mb_class ) .
 				( empty( $href_key_class ) ? '' : ' ' . $href_key_class );
 

@@ -280,20 +280,17 @@ if ( ! class_exists( 'WpssoEditMedia' ) ) {
 
 			$form_rows = array(
 				'subsection_pinterest' => array(
-					'tr_class' => $pin_img_disabled ? 'hide_in_basic' : '',
 					'td_class' => 'subsection',
 					'header'   => 'h4',
 					'label'    => _x( 'Pinterest Pin It', 'metabox title', 'wpsso' ),
 				),
 				'pin_img_id' => array(
-					'tr_class' => $pin_img_disabled ? 'hide_in_basic' : '',
 					'th_class' => 'medium',
 					'label'    => _x( 'Image ID', 'option label', 'wpsso' ),
 					'tooltip'  => 'meta-pin_img_id',
 					'content'  => $form->get_input_image_upload( 'pin_img', $media_info[ 'pid' ], $pin_img_disabled ),
 				),
 				'pin_img_url' => array(
-					'tr_class' => $pin_img_disabled ? 'hide_in_basic' : '',
 					'th_class' => 'medium',
 					'label'    => _x( 'or an Image URL', 'option label', 'wpsso' ),
 					'tooltip'  => 'meta-pin_img_url',

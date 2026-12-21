@@ -231,42 +231,31 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $value;
 		}
 
-		/*
-		 * Deprecated on 2026/12/20.
-		 */
-		public function get_tr_hide( $in_view, $opt_keys = array() ) {
+		public function get_css_class_on_change( $select_id, $select_values ) {
 
-			return '';
+			if ( ! is_array( $select_values ) ) {
+
+				$select_values = array( $select_values );
+			}
+
+			$select_id = SucomUtil::sanitize_css_id( $select_id );
+
+			$css_class = 'hide_' . $select_id;
+
+			foreach ( $select_values as $select_value ) {
+
+				$select_value = SucomUtil::sanitize_css_id( $select_value );
+
+				$css_class .= ' hide_' . $select_id . '_' . $select_value;
+			}
+
+			return $css_class;
 		}
 
-		/*
-		 * Deprecated on 2026/12/20.
-		 */
-		public function get_tr_hide_img_dim( $in_view, $opt_name ) {
-
-			return '';
-		}
-
-		/*
-		 * Deprecated on 2026/12/20.
-		 */
-		public function get_tr_hide_prefix( $in_view, $op_prefix ) {
-
-			return '';
-		}
-
-		/*
-		 * Deprecated on 2026/12/20.
-		 */
-		public function get_tr_hide_vid_dim( $in_view, $opt_name ) {
-
-			return '';
-		}
-
-		public function get_tr_on_change( $select_id, $select_values ) {
-
-			$css_class = $this->get_css_class_on_change( $select_id, $select_values );
-
+                public function get_tr_on_change( $select_id, $select_values ) {
+		
+			$css_class = $this->get_css_class_on_change( $select_id, $select_values ); 
+			
 			return empty( $css_class ) ? '' : '<tr class="' . $css_class . '">';
 		}
 
@@ -297,139 +286,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$html .= '>' . $label . $tooltip_text . '</th>';
 
 			return $html;
-		}
-
-		public function get_css_class_hide_img_dim( $in_view, $opt_name ) {
-
-			foreach ( array( 'width', 'height', 'crop', 'crop_x', 'crop_y' ) as $opt_name_suffix ) {
-
-				$opt_keys[] = $opt_name . '_' . $opt_name_suffix;
-			}
-
-			return $this->get_css_class_hide( $in_view, $opt_keys );
-		}
-
-		public function get_css_class_hide_prefix( $in_view, $opt_prefix ) {
-
-			$opt_keys = SucomUtilOptions::get_opts_begin( $this->options, $opt_prefix );
-
-			return $this->get_css_class_hide( $in_view, $opt_keys );
-		}
-
-		public function get_css_class_hide_vid_dim( $in_view, $opt_name ) {
-
-			foreach ( array( 'width', 'height' ) as $opt_name_suffix ) {
-
-				$opt_keys[] = $opt_name . '_' . $opt_name_suffix;
-			}
-
-			return $this->get_css_class_hide( $in_view, $opt_keys );
-		}
-
-		public function get_css_class_hide( $in_view, $opt_keys = array() ) {
-
-			$css_class = 'hide_in_' . $in_view;
-
-			if ( empty( $opt_keys ) ) {
-
-				return $css_class;
-
-			} elseif ( ! is_array( $opt_keys ) ) {
-
-				$opt_keys = array( $opt_keys );
-
-			} elseif ( SucomUtil::is_assoc( $opt_keys ) ) {
-
-				$opt_keys = array_keys( $opt_keys );
-			}
-
-			$checked_keys = array();
-
-			foreach ( $opt_keys as $opt_key ) {
-
-				$opt_key = preg_replace( '/[#:].*$/', '', $opt_key );	// Just in case.
-
-				if ( empty( $opt_key ) || ! empty( $checked_keys[ $opt_key ] ) ) {
-
-					continue;
-				}
-
-				$checked_keys[ $opt_key ] = true;
-
-				/*
-				 * Example:
-				 *
-				 *	$opt_key_locale = 'site_name#fr_FR'
-				 *	$opt_key        = 'site_name'
-				 */
-				$opt_key_locale = SucomUtilOptions::get_key_locale( $opt_key, $this->options );
-
-				if ( isset( $this->defaults[ $opt_key_locale ] ) ) {
-
-					if ( isset( $this->options[ $opt_key_locale ] ) ) {
-
-						/*
-						 * Allow comparing strings and integers.
-						 */
-						if ( $this->options[ $opt_key_locale ] != $this->defaults[ $opt_key_locale ] ) {
-
-							return '';	// Show option.
-						}
-					}
-				}
-
-				if ( $opt_key_locale !== $opt_key ) {
-
-					if ( isset( $this->defaults[ $opt_key ] ) ) {
-
-						if ( isset( $this->options[ $opt_key_locale ] ) ) {
-
-							/*
-							 * Allow comparing strings and integers.
-							 */
-							if ( '' !== $this->options[ $opt_key_locale ] &&
-								$this->options[ $opt_key_locale ] != $this->defaults[ $opt_key ] ) {
-
-								return '';	// Show option.
-							}
-						}
-
-						if ( isset( $this->options[ $opt_key ] ) ) {
-
-							/*
-							 * Allow comparing strings and integers.
-							 */
-							if ( $this->options[ $opt_key ] != $this->defaults[ $opt_key ] ) {
-
-								return '';	// Show option.
-							}
-						}
-					}
-				}
-			}
-
-			return $css_class;	// Hide option.
-		}
-
-		public function get_css_class_on_change( $select_id, $select_values ) {
-
-			if ( ! is_array( $select_values ) ) {
-
-				$select_values = array( $select_values );
-			}
-
-			$select_id = SucomUtil::sanitize_css_id( $select_id );
-
-			$css_class = 'hide_' . $select_id;
-
-			foreach ( $select_values as $select_value ) {
-
-				$select_value = SucomUtil::sanitize_css_id( $select_value );
-
-				$css_class .= ' hide_' . $select_id . '_' . $select_value;
-			}
-
-			return $css_class;
 		}
 
 		public function get_md_form_rows( array $table_rows, array $form_rows, array $head = array(), array $mod = array() ) {

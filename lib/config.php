@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.10.0',	// Plugin version.
+					'version'     => '22.10.1',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -1765,7 +1765,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					 *
 					 * Advanced Settings > Interface.
 					 */
-					'plugin_show_opts'                     => 'basic',	// Options to Show by Default.
 					'plugin_og_types_select_format'        => 'name',	// Open Graph Type Select Format.
 					'plugin_schema_types_select_format'    => 'name',	// Schema Type Select Format.
 					'plugin_add_toolbar_validate'          => 1,		// Show Validators Toolbar Menu.

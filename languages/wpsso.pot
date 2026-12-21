@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.0\n"
+"Project-Id-Version: WPSSO Core 22.10.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -3086,49 +3086,49 @@ msgid "Failed writing data to cache file %s."
 msgstr ""
 
 #: gettext/gettext-lib-com.php:47 gettext/gettext-lib-com.php:57
-#: lib/com/form.php:930 lib/com/form.php:2612
+#: lib/com/form.php:786 lib/com/form.php:2468
 msgctxt "option comment"
 msgid "days"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:48 gettext/gettext-lib-com.php:58
-#: lib/com/form.php:931 lib/com/form.php:2613
+#: lib/com/form.php:787 lib/com/form.php:2469
 msgctxt "option comment"
 msgid "hours"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:49 gettext/gettext-lib-com.php:59
-#: lib/com/form.php:932 lib/com/form.php:2614
+#: lib/com/form.php:788 lib/com/form.php:2470
 msgctxt "option comment"
 msgid "mins"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:50 gettext/gettext-lib-com.php:60
-#: lib/com/form.php:933 lib/com/form.php:2615
+#: lib/com/form.php:789 lib/com/form.php:2471
 msgctxt "option comment"
 msgid "secs"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:51 lib/com/form.php:968
+#: gettext/gettext-lib-com.php:51 lib/com/form.php:824
 msgctxt "option comment"
 msgid "crop"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:52 lib/com/form.php:971 lib/edit-schema.php:966
+#: gettext/gettext-lib-com.php:52 lib/com/form.php:827 lib/edit-schema.php:966
 #: lib/edit-schema.php:1948
 msgctxt "option comment"
 msgid "from"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:54 lib/com/form.php:981
+#: gettext/gettext-lib-com.php:54 lib/com/form.php:837
 #: lib/media-filters.php:117 lib/media.php:1614 lib/media.php:1765
 #: lib/media.php:3829
 msgid "Media Library"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:56 lib/com/form.php:1064 lib/script.php:365
+#: gettext/gettext-lib-com.php:56 lib/com/form.php:920 lib/script.php:365
 msgid "Select Image"
 msgstr ""
 
@@ -4378,7 +4378,7 @@ msgstr ""
 #: gettext/gettext-lib-config.php:519 gettext/gettext-lib-config.php:525
 #: gettext/gettext-lib-config.php:536 gettext/gettext-lib-config.php:555
 #: gettext/gettext-lib-config.php:563 gettext/gettext-lib-config.php:576
-#: lib/messages-tooltip-plugin.php:705 lib/users/add-person.php:101
+#: lib/messages-tooltip-plugin.php:693 lib/users/add-person.php:101
 msgctxt "option value"
 msgid "[None]"
 msgstr ""
@@ -6170,7 +6170,7 @@ msgctxt "option label"
 msgid "Schema Type Select"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:620
+#: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:608
 #: lib/page.php:179 lib/pro/admin/advanced.php:528
 #: lib/std/admin/advanced.php:511
 msgctxt "toolbar menu title"
@@ -7613,12 +7613,12 @@ msgstr ""
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
-#: lib/config.php:5502
+#: lib/config.php:5501
 msgctxt "plugin type"
 msgid "plugin"
 msgstr ""
 
-#: lib/config.php:5502
+#: lib/config.php:5501
 msgctxt "plugin type"
 msgid "add-on"
 msgstr ""
@@ -8114,37 +8114,37 @@ msgctxt "option label"
 msgid "Primary Category"
 msgstr ""
 
-#: lib/edit-general.php:118
+#: lib/edit-general.php:117
 msgctxt "option label"
 msgid "SEO Title Tag"
 msgstr ""
 
-#: lib/edit-general.php:126
+#: lib/edit-general.php:124
 msgctxt "option label"
 msgid "SEO Meta Description"
 msgstr ""
 
-#: lib/edit-general.php:133
+#: lib/edit-general.php:131
 msgctxt "option label"
 msgid "Social Title"
 msgstr ""
 
-#: lib/edit-general.php:140
+#: lib/edit-general.php:138
 msgctxt "option label"
 msgid "Social Description"
 msgstr ""
 
-#: lib/edit-general.php:148
+#: lib/edit-general.php:145
 msgctxt "option label"
 msgid "Pinterest Description"
 msgstr ""
 
-#: lib/edit-general.php:155
+#: lib/edit-general.php:152
 msgctxt "option label"
 msgid "X (Twitter) Card Title"
 msgstr ""
 
-#: lib/edit-general.php:162
+#: lib/edit-general.php:159
 msgctxt "option label"
 msgid "X (Twitter) Card Description"
 msgstr ""
@@ -8179,13 +8179,13 @@ msgid "Priority Image Information"
 msgstr ""
 
 #: lib/edit-media.php:122 lib/edit-media.php:180 lib/edit-media.php:239
-#: lib/edit-media.php:291 lib/edit-schema.php:629 lib/edit-schema.php:738
+#: lib/edit-media.php:289 lib/edit-schema.php:629 lib/edit-schema.php:738
 msgctxt "option label"
 msgid "Image ID"
 msgstr ""
 
 #: lib/edit-media.php:128 lib/edit-media.php:187 lib/edit-media.php:245
-#: lib/edit-media.php:298 lib/edit-schema.php:1027
+#: lib/edit-media.php:295 lib/edit-schema.php:1027
 msgctxt "option label"
 msgid "or an Image URL"
 msgstr ""
@@ -8211,7 +8211,7 @@ msgstr ""
 msgid "getting pinterest image"
 msgstr ""
 
-#: lib/edit-media.php:286
+#: lib/edit-media.php:285
 msgctxt "metabox title"
 msgid "Pinterest Pin It"
 msgstr ""
@@ -10922,8 +10922,8 @@ msgstr ""
 #. for example 'a product Google category'.
 #: lib/messages-tooltip-meta-product.php:77
 #: lib/messages-tooltip-meta-schema.php:217
-#: lib/messages-tooltip-meta-schema.php:792 lib/messages-tooltip-plugin.php:847
-#: lib/messages-tooltip-plugin.php:887 lib/messages-tooltip-schema.php:179
+#: lib/messages-tooltip-meta-schema.php:792 lib/messages-tooltip-plugin.php:835
+#: lib/messages-tooltip-plugin.php:875 lib/messages-tooltip-schema.php:179
 #: lib/messages-tooltip-schema.php:381
 msgid ""
 "<a href=\"%1$s\">See this webpage for more information about choosing %2$s "
@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1869 lib/user.php:1960
-#: lib/user.php:2074
+#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1764 lib/user.php:1855
+#: lib/user.php:1969
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -12519,286 +12519,268 @@ msgid ""
 "The daily archive page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:598
-msgid ""
-"You can select the default set of options to display in settings pages and "
-"the %s metabox."
-msgstr ""
-
-#: lib/messages-tooltip-plugin.php:600
-msgid ""
-"The basic view shows the most commonly used options, and includes a link to "
-"temporarily show all options when desired."
-msgstr ""
-
-#: lib/messages-tooltip-plugin.php:602
-msgid ""
-"Note that showing all options by default could be a bit overwhelming for new "
-"users."
-msgstr ""
-
-#: lib/messages-tooltip-plugin.php:608
+#: lib/messages-tooltip-plugin.php:596
 msgid "Select a preferred format for the Open Graph Type drop-down options."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:614
+#: lib/messages-tooltip-plugin.php:602
 msgid "Select a preferred format for the Schema Type drop-down options."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:622
+#: lib/messages-tooltip-plugin.php:610
 msgid "Show a \"%s\" menu in the admin toolbar."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:630
+#: lib/messages-tooltip-plugin.php:618
 msgid "Optionally remove settings pages from the %s menu."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:638
+#: lib/messages-tooltip-plugin.php:626
 msgid ""
 "Add or remove the %s metabox from editing pages for posts, pages, custom "
 "post types, terms (categories and tags), and user profile pages."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:644
+#: lib/messages-tooltip-plugin.php:632
 msgid ""
 "Additional columns can be included by default in the admin list tables for "
 "posts, pages, custom post types, terms (categories and tags), and user "
 "profile pages."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:646
+#: lib/messages-tooltip-plugin.php:634
 msgid ""
 "Users can also hide columns by using the <em>Screen Options</em> tab when "
 "viewing admin list tables."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:657
+#: lib/messages-tooltip-plugin.php:645
 msgid ""
 "A customized image for each author can be selected in the WordPress user "
 "profile %s metabox."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:660
+#: lib/messages-tooltip-plugin.php:648
 msgid ""
 "If a custom image has not been selected, fallback to using the author's "
 "Gravatar image."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:668
+#: lib/messages-tooltip-plugin.php:656
 msgid ""
 "The requested Gravatar image width and height (a number from 1 to 2048)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:670
+#: lib/messages-tooltip-plugin.php:658
 msgid ""
 "Note that users often upload low resolution images to Gravatar, so choosing "
 "a larger image size may result in pixelation and lower-quality images."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:672
+#: lib/messages-tooltip-plugin.php:660
 msgid "The default Gravatar image size is %d pixels."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:678
+#: lib/messages-tooltip-plugin.php:666
 msgid ""
 "Check the content for embedded media URLs from supported media providers "
 "(Vimeo, Wistia, YouTube, etc.)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:680
+#: lib/messages-tooltip-plugin.php:668
 msgid ""
 "When a supported media URL is found, an API connection to the provider can "
 "be made to retrieve additional information about the media (preview image "
 "URL, oembed player URL, video width and height, etc.)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:689
+#: lib/messages-tooltip-plugin.php:677
 msgid ""
 "A preferred URL shortening service used for the <code>%s</code> HTML tag "
 "value, Schema markup, and social sharing buttons."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:697
+#: lib/messages-tooltip-plugin.php:685
 msgid ""
 "Only shorten URLs that are longer than this length (default is %d "
 "characters)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:703
+#: lib/messages-tooltip-plugin.php:691
 msgid ""
 "Use the selected URL shortening service to replace the WordPress <code>%s</"
 "code> function value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:705
+#: lib/messages-tooltip-plugin.php:693
 msgid ""
 "If the URL shortening service is set to \"%1$s\" then checking or unchecking "
 "option has no effect on the WordPress <code>%2$s</code> function as there is "
 "no URL shortening service available to replace its value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:711
+#: lib/messages-tooltip-plugin.php:699
 msgid ""
 "Use the selected URL shortening service to replace the WordPress <code>%s</"
 "code> HTML tag."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:717
+#: lib/messages-tooltip-plugin.php:705
 msgid "The Bitly shortening service requires an Access Token to shorten URLs."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:719
+#: lib/messages-tooltip-plugin.php:707
 msgid ""
 "<a href=\"%s\">You can create an Access Token in your Bitly profile "
 "settings</a> and enter its value here."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:725
+#: lib/messages-tooltip-plugin.php:713
 msgid ""
 "An optional Bitly short domain to use - either bit.ly, j.mp, bitly.com, or "
 "another custom short domain."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:727
+#: lib/messages-tooltip-plugin.php:715
 msgid ""
 "If no value is entered here, the short domain selected in your Bitly account "
 "settings will be used."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:733
+#: lib/messages-tooltip-plugin.php:721
 msgid ""
 "An optional <a href=\"%s\">Bitly group name to organize your Bitly account "
 "links</a>."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:740
+#: lib/messages-tooltip-plugin.php:728
 msgid ""
 "The DLMY.App secret API Key can be found in the DLMY.App user account &gt; "
 "Tools &gt; Developer API webpage."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:746
+#: lib/messages-tooltip-plugin.php:734
 msgid ""
 "To use Ow.ly as your preferred shortening service, you must provide the Ow."
 "ly API Key for this website (complete this form to <a href=\"%s\">Request Ow."
 "ly API Access</a>)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:752
+#: lib/messages-tooltip-plugin.php:740
 msgid ""
 "The URL to <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening "
 "service."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:757
+#: lib/messages-tooltip-plugin.php:745
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, enter a configured username (see YOURLS Token for an alternative to "
 "the username / password options)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:763
+#: lib/messages-tooltip-plugin.php:751
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, enter a configured user password (see YOURLS Token for an "
 "alternative to the username / password options)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:769
+#: lib/messages-tooltip-plugin.php:757
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, you can use a token string for authentication instead of a "
 "username / password combination."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:778
+#: lib/messages-tooltip-plugin.php:766
 msgid ""
 "An external service API used to retrieve ratings and reviews for meta tags "
 "and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:784
+#: lib/messages-tooltip-plugin.php:772
 msgid "The maximum number of reviews retrieved from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:790
+#: lib/messages-tooltip-plugin.php:778
 msgid "The maximum age (in months) of reviews retrieved from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:796
+#: lib/messages-tooltip-plugin.php:784
 msgid ""
 "Get ratings and reviews for the selected post types from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:803
+#: lib/messages-tooltip-plugin.php:791
 msgid ""
 "Your Judge.me shop domain and token are required to retrieve ratings and "
 "reviews from the Judge.me service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:810
+#: lib/messages-tooltip-plugin.php:798
 msgid ""
 "Your unique Shopper Approved site ID and API token values are required to "
 "retrieve ratings and reviews from the Shopper Approved service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:812
+#: lib/messages-tooltip-plugin.php:800
 msgid ""
 "<a href=\"%s\">Login to your Shopper Approved account and go to the API "
 "Dashboard</a>, then scroll down to find your Site ID and API Token."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:819
+#: lib/messages-tooltip-plugin.php:807
 msgid ""
 "Your unique Stamped.io store hash and API public key values are required to "
 "retrieve ratings and reviews from the Stamped.io service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:836
+#: lib/messages-tooltip-plugin.php:824
 msgid ""
 "The product attribute name allows %s to request a product attribute value "
 "from an e-commerce plugin."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:841
+#: lib/messages-tooltip-plugin.php:829
 msgid "The default attribute name is \"%s\"."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:853
+#: lib/messages-tooltip-plugin.php:841
 msgid ""
 "The product attribute value returned by the e-commerce plugin can be an "
 "empty string or one of these values (case sensitive): %s"
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:858 lib/messages-tooltip-plugin.php:899
+#: lib/messages-tooltip-plugin.php:846 lib/messages-tooltip-plugin.php:887
 msgid "Note that the \"%s\" option supports multiple values."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:860
+#: lib/messages-tooltip-plugin.php:848
 msgid ""
 "The product attribute string will be split using the comma \",\" character."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:879
+#: lib/messages-tooltip-plugin.php:867
 msgid ""
 "If your theme or another plugin provides a custom field (aka metadata) for "
 "%s, you may enter its custom field name here."
 msgstr ""
 
 #. translators: %1$s is the metabox name, %2$s is the option name.
-#: lib/messages-tooltip-plugin.php:882
+#: lib/messages-tooltip-plugin.php:870
 msgid ""
 "If a custom field matching this name is found, its value will be imported "
 "for the %1$s \"%2$s\" option value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:893
+#: lib/messages-tooltip-plugin.php:881
 msgid ""
 "The custom field value can be an empty string or one of these values (case "
 "sensitive): %s"
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:901
+#: lib/messages-tooltip-plugin.php:889
 msgid ""
 "If the custom field value is a string, it will be split on the end of line "
 "character."
@@ -14474,7 +14456,7 @@ msgctxt "option value"
 msgid "cropped"
 msgstr ""
 
-#: lib/messages.php:1123 lib/messages.php:1139 lib/util-metabox.php:233
+#: lib/messages.php:1123 lib/messages.php:1139 lib/util-metabox.php:232
 msgid "No options available."
 msgstr ""
 
@@ -15934,56 +15916,56 @@ msgstr ""
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1746
+#: lib/user.php:1641
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1796 lib/user.php:1871
+#: lib/user.php:1691 lib/user.php:1766
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1804
+#: lib/user.php:1699
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1844
+#: lib/user.php:1739
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1881 lib/user.php:1972 lib/util-cache.php:378
+#: lib/user.php:1776 lib/user.php:1867 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1882
+#: lib/user.php:1777
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1916
+#: lib/user.php:1811
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1917 lib/user.php:2011
+#: lib/user.php:1812 lib/user.php:1906
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1933 lib/user.php:1962
+#: lib/user.php:1828 lib/user.php:1857
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1941
+#: lib/user.php:1836
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1973
+#: lib/user.php:1868
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:2010
+#: lib/user.php:1905
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 
