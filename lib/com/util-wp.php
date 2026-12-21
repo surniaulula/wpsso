@@ -588,7 +588,10 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 
 				return $local_cache[ $term_id ][ $tax_slug ];
 
-			} elseif ( ! isset( $local_cache[ $term_id ] ) ) $local_cache[ $term_id ] = array();
+			} elseif ( ! isset( $local_cache[ $term_id ] ) ) {
+			
+				$local_cache[ $term_id ] = array();
+			}
 
 			$term_obj = get_term_by( 'id', $term_id, $tax_slug, OBJECT, 'raw' );
 

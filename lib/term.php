@@ -317,6 +317,10 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			/*
 			 * Use $term_id and $filter_opts to create the cache ID string, but do not add $merge_defs.
+			 *
+			 * Add `$tax_slug = SucomUtilWP::get_term_object( $term_id, '', 'taxonomy' )` if we choose to add the
+			 * taxonomy slug to the $cache_id value. This should not be necessary as term IDs are unique since
+			 * WordPress 4.3.
 			 */
 			$cache_id = SucomUtil::get_assoc_salt( array( 'id' => $term_id, 'filter' => $filter_opts ) );
 

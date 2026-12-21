@@ -1806,7 +1806,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 			$error_msg = '';
 
-			if ( SucomUtil::get_const( 'DOING_AUTOSAVE' ) ) {
+			if ( SucomUtil::get_const( 'DOING_AUTOSAVE' ) ) {	// Ignore auto-saves.
 
 				die( -1 );
 
