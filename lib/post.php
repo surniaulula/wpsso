@@ -1692,7 +1692,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				return;
 			}
 
-			$post_obj = $this->die_or_get_ajax_post_obj();
+			$post_obj = $this->ajax_get_post_obj_or_die();	// die( -1 ) on error.
 
 			require_once ABSPATH . WPINC . '/class-wp-admin-bar.php';
 
@@ -1777,7 +1777,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				return;
 			}
 
-			$post_obj = $this->die_or_get_ajax_post_obj();
+			$post_obj = $this->ajax_get_post_obj_or_die();	// die( -1 ) on error.
 
 			if ( ! empty( $this->p->options[ 'plugin_add_to_' . $post_obj->post_type ] ) ) {
 
@@ -1802,7 +1802,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			die( $metabox_html );
 		}
 
-		private function die_or_get_ajax_post_obj() {
+		private function ajax_get_post_obj_or_die() {
 
 			$error_msg = '';
 
@@ -1831,9 +1831,6 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				$error_msg = sprintf( __( 'post id %s invalid for metadata', 'wpsso' ), $post_id );
 
-			/*
-			 * Check user capability for the post id.
-			 */
 			} elseif ( ! $this->user_can_edit( $post_id ) ) {
 
 				$error_msg = sprintf( __( 'user id %s cannot edit post id %s', 'wpsso' ), get_current_user_id(), $post_id );
@@ -2065,7 +2062,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
 		 *
 		 * Called by WpssoPost->save_options().
-		 * Called by WpssoPost->die_or_get_ajax_post_obj().
+		 * Called by WpssoPost->ajax_get_post_obj_or_die().
 		 */
 		public function user_can_edit( $post_id, $rel = false ) {
 

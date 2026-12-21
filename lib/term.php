@@ -793,7 +793,6 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			}
 
 			$term_id = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
-			$tax_obj = get_taxonomy( $tax_slug );
 
 			if ( empty( $this->p->options[ 'plugin_add_to_tax_' . $tax_slug ] ) ) {
 
@@ -837,7 +836,6 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		public function show_metaboxes( $term_obj, $tax_slug ) {
 
 			$term_id = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
-			$tax_obj = get_taxonomy( $tax_slug );
 
 			if ( empty( $this->p->options[ 'plugin_add_to_tax_' . $tax_slug ] ) ) {
 
@@ -958,7 +956,16 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			/*
 			 * Prefer the $term_tax_id, if one is given.
 			 */
-			if ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
+			if ( ! $term_tax_id && ! $term_id ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no term taxonomy id or term id.' );
+				}
+
+				return false;
+
+			} elseif ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 

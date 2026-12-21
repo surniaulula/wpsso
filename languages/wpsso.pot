@@ -6940,7 +6940,7 @@ msgid "getting stamp.io ratings and reviews"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:238 gettext/gettext-lib-pro.php:249
-#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1859
+#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1856
 #: lib/pro/util/shorten.php:336 lib/pro/util/shorten.php:531
 #: lib/util-cache.php:669
 msgid "%s error:"
@@ -15011,11 +15011,11 @@ msgstr ""
 msgid "post id %s invalid for metadata"
 msgstr ""
 
-#: lib/post.php:1839
+#: lib/post.php:1836
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2115
+#: lib/post.php:2112
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15877,7 +15877,7 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:1009
+#: lib/term.php:1016
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
