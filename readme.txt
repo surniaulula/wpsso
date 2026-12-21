@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.0-dev.3 (2026/12/20)**
+**Version 22.10.0-dev.3 (2026/12/21)**
 
 * **New Features**
 	* None.
@@ -324,7 +324,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.0-dev.3 =
 
-(2026/12/20) Improvements to code syntax for PHP 7/8+.
+(2026/12/21) Improvements to code syntax for PHP 7/8+.
 
 = 22.9.0 =
 
