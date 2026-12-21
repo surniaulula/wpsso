@@ -15,6 +15,11 @@ if ( ! defined( 'WPSSO_PLUGINDIR' ) ) {
 	die( 'Do. Or do not. There is no try.' );
 }
 
+/*
+ * Note that the term "Page" in WpssoPage refers to the web "Page", not the WordPress page post type.
+ *
+ * The handling of WordPress post objects, and it's post types (post, page, product, etc.), can be found in the WpssoPost class.
+ */
 if ( ! class_exists( 'WpssoPage' ) ) {
 
 	/*
@@ -834,16 +839,16 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 				global $wp_query;
 
-				$saved_wp_query = $wp_query;
+				$saved_wp_query = $wp_query;	// Save the original WP_Query so we can create a new query based on 'query_vars'.
 
-				$wp_query = new WP_Query( $mod[ 'query_vars' ] );
+				$wp_query = new WP_Query( $mod[ 'query_vars' ] );	// Create a new query based on 'query_vars'.
 
 				if ( $mod[ 'is_home_posts' ] ) {	// Static posts page or blog archive page.
 
 					$wp_query->is_home = true;
 				}
 
-				if ( have_posts() ) {
+				if ( have_posts() ) {	// Check the WP_Query for posts.
 
 					if ( $this->p->debug->enabled ) {
 
@@ -880,7 +885,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 					$this->p->debug->log( 'no posts to add' );
 				}
 
-				$wp_query = $saved_wp_query;
+				$wp_query = $saved_wp_query;	// Restore the original WP_Query.
 
 			} elseif ( ! empty( $mod[ 'obj' ] ) ) {
 
@@ -1306,7 +1311,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			/*
 			 * If there's no custom text, then go ahead and generate the text value.
 			 */
-			if ( empty( $title_text ) ) {
+			if ( empty( $text ) ) {
 
 				$text = $this->get_the_text( $mod );
 
@@ -1530,7 +1535,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 					$desc_text = get_comment_excerpt( $mod[ 'wp_obj' ] );
 
-				} elseif ( $mod[ 'id' ] ) {	// Just in case.
+				} elseif ( $mod[ 'id' ] ) {
 
 					$desc_text = get_comment_excerpt( $mod[ 'id' ] );
 				}
@@ -1731,7 +1736,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 						if ( $this->p->debug->enabled ) {
 
-							$this->p->debug->log( 'excerpt_text from "get_the_excerpt" is ' . gettype( $content ) );
+							$this->p->debug->log( 'excerpt_text from "get_the_excerpt" is ' . gettype( $excerpt_text ) );
 						}
 
 						$excerpt_text = '';
@@ -1768,7 +1773,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 				$this->p->debug->log( 'wp cache id = ' . $cache_id );
 			}
 
-			wp_cache_delete( $cache_id );
+			wp_cache_delete( $cache_id, $group = __METHOD__ );
 
 			return;
 		}
@@ -1814,7 +1819,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 			if ( $cache_exp_secs > 0 ) {
 
-				$cache_array = wp_cache_get( $cache_id, __METHOD__ );
+				$cache_array = wp_cache_get( $cache_id, $group = __METHOD__ );
 
 				if ( isset( $cache_array[ $cache_index ] ) ) {
 
@@ -1881,13 +1886,27 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 					$this->p->debug->log( 'content seed = ' . $content );
 				}
 
-			} elseif ( $mod[ 'is_post' ] && $mod[ 'id' ] ) {
+			} elseif ( $mod[ 'is_post' ] ) {
 
-				$content = (string) $mod[ 'wp_obj' ]->post_content;
+				if ( $mod[ 'wp_obj' ] instanceof WP_Post ) {
 
-			} elseif ( $mod[ 'is_comment' ] && $mod[ 'id' ] ) {
+					$content = get_post_field( 'post_content', $mod[ 'wp_obj' ] );
 
-				$content = (string) $mod[ 'wp_obj' ]->comment_content;
+				} elseif ( $mod[ 'id' ] ) {
+
+					$content = get_post_field( 'post_content', $mod[ 'id' ] );
+				}
+
+			} elseif ( $mod[ 'is_comment' ] ) {
+
+				if ( $mod[ 'wp_obj' ] instanceof WP_Comment ) {
+
+					$content = get_comment_text( $mod[ 'wp_obj' ] );
+
+				} elseif ( $mod[ 'id' ] ) {
+
+					$content = get_comment_text( $mod[ 'id' ] );
+				}
 			}
 
 			/*
@@ -2073,7 +2092,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 		}
 
 		/*
-		 * Returns the content text, stripped of all HTML tags.
+		 * Returns the content text (ie. just the prose), with pre-formatted code blocks removed and stripped of all HTML tags.
 		 */
 		public function get_the_text( array $mod ) {
 
@@ -2346,7 +2365,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 				} else $title = $part;	// We have a part, but no title.
 			}
 
-			return trim( $title );
+			return $title = trim( $title );	// Save trimmed value for referenced variable.
 		}
 
 		/*

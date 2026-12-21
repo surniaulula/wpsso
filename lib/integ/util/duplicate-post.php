@@ -24,7 +24,7 @@ if ( ! class_exists( 'WpssoIntegUtilDuplicatePost' ) ) {
 
 				$this->p->debug->mark();
 			}
-			
+
 			/*
 			 * Prevent Yoast Duplicate Post from creating duplicate entries in the metadata table.
 			 */

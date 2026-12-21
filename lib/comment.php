@@ -437,6 +437,8 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 		 * Check user capability for the comment id.
 		 *
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoComment->save_options().
 		 */
 		public function user_can_edit( $comment_id, $rel = false ) {
 

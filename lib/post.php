@@ -682,7 +682,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 					$md_opts = apply_filters( $filter_name, $md_opts, $post_id, $mod );
 
-					$filter_name = 'wpsso_sanitize_md_options';;
+					$filter_name = 'wpsso_sanitize_md_options';
 
 					if ( $this->p->debug->enabled ) {
 
@@ -690,7 +690,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 					}
 
 					$md_opts = apply_filters( $filter_name, $md_opts, $mod );
-			
+
 					if ( $this->p->debug->enabled ) {
 
 						$this->p->debug->log_arr( 'md_opts', $md_opts );
@@ -1285,9 +1285,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return;	// Stop here.
-			}
 
-			if ( empty( $post_obj->post_type ) || SucomUtilWP::is_post_type_public( $post_obj->post_type ) ) {
+			} elseif ( empty( $post_obj->post_type ) || ! SucomUtilWP::is_post_type_public( $post_obj->post_type ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -2071,15 +2070,41 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 * Check user capability for the post id.
 		 *
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoPost->save_options().
+		 * Called by WpssoPost->die_or_get_ajax_post_obj().
 		 */
 		public function user_can_edit( $post_id, $rel = false ) {
 
-			if ( ! $post_type = SucomUtil::get_request_value( 'post_type', 'POST' ) ) {	// Uses sanitize_text_field.
+			if ( ! $post_type = get_post_type( $post_id ) ) {
 
-				$post_type = 'post';
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no post type for post id ' . $post_id );
+				}
+
+				return false;
 			}
 
-			$capability = 'page' === $post_type ? 'edit_page' : 'edit_post';
+			switch ( $post_type ) {
+
+				case 'page':
+				case 'post':
+					$capability = 'edit_' . $post_type;	// Use default singular capability name.
+
+					break;
+
+				case 'product':		// WooCommerce post type.
+				case 'shop_order':	// WooCommerce post type.
+
+					$capability = 'edit_' . $post_type . 's';	// Use plural capability name.
+
+					break;
+
+				default:
+
+					$capability = 'edit_post';
+			}
 
 			if ( ! current_user_can( $capability, $post_id ) ) {
 
@@ -2097,6 +2122,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return false;
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'current user can edit post id ' . $post_id );
 			}
 
 			return true;

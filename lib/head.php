@@ -243,7 +243,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 				$this->p->debug->mark();
 			}
 
-			if ( empty( $mod ) && empty( $canonical_url ) ) {
+			if ( empty( $mod ) && empty( $canonical_url ) ) {	// One or both must be provided.
 
 				return 0;
 
@@ -275,7 +275,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 
 			delete_transient( $cache_id );
 
-			return;
+			return 1;
 		}
 
 		/*
@@ -771,7 +771,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 			/*
 			 * Save meta tag values for later sorting in list tables.
 			 *
-			 * Not that the column 'meta_key' value must begin with '_wpsso_head_info_'.
+			 * Note that the column 'meta_key' value must begin with '_wpsso_head_info_'.
 			 */
 			if ( isset( $_GET[ 'replytocom' ] ) || is_embed() || is_404() || is_search() ) {
 
@@ -976,9 +976,9 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 
 		public function add_mt_singles( &$mt_array, $tag, $type, $name, $value, $cmt = '', $mod = false ) {
 
-			static $last_secure_url = null;
-			static $last_url        = null;
-			static $charset         = null;
+			static $last_url        = null;	// Used to avoid URL duplication for og:*:secure_url vs og:*:url.
+			static $last_secure_url = null;	// Used to avoid URL duplication for og:*:secure_url vs og:*:url.
+			static $charset         = null;	// Get the current website character set once for future htmlentities() calls.
 
 			if ( null === $charset  ) {
 
@@ -1014,7 +1014,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 					/*
 					 * If an "itemprop" contains a url, then make sure it's a "link".
 					 */
-					if ( $tag !== 'link' && is_string( $value ) && false !== filter_var( $value, FILTER_VALIDATE_URL ) ) {
+					if ( is_string( $value ) && false !== filter_var( $value, FILTER_VALIDATE_URL ) ) {
 
 						$tag = 'link';
 					}
@@ -1162,7 +1162,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 			 */
 			foreach ( $singles as $num => $parts ) {
 
-				if ( ! array_key_exists( 6, $parts ) ) {	// Just in case - check for missing $value element.
+				if ( ! array_key_exists( 5, $parts ) ) {	// Just in case - check for missing $value element.
 
 					if ( $this->p->debug->enabled ) {
 

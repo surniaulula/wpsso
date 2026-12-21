@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.0-dev.2\n"
+"Project-Id-Version: WPSSO Core 22.10.0-dev.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -6171,7 +6171,7 @@ msgid "Schema Type Select"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:620
-#: lib/page.php:174 lib/pro/admin/advanced.php:528
+#: lib/page.php:179 lib/pro/admin/advanced.php:528
 #: lib/std/admin/advanced.php:511
 msgctxt "toolbar menu title"
 msgid "Validators"
@@ -6940,7 +6940,7 @@ msgid "getting stamp.io ratings and reviews"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:238 gettext/gettext-lib-pro.php:249
-#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1867
+#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1866
 #: lib/pro/util/shorten.php:336 lib/pro/util/shorten.php:531
 #: lib/util-cache.php:669
 msgid "%s error:"
@@ -7609,7 +7609,7 @@ msgctxt "module name"
 msgid "comment"
 msgstr ""
 
-#: lib/comment.php:457
+#: lib/comment.php:459
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1879 lib/user.php:1970
-#: lib/user.php:2084
+#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1881 lib/user.php:1972
+#: lib/user.php:2086
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -14847,15 +14847,15 @@ msgctxt "option value"
 msgid "Daily archive for %%query_month%% %%query_day%%, %%query_year%%."
 msgstr ""
 
-#: lib/page.php:1087 lib/util-inline.php:469
+#: lib/page.php:1092 lib/util-inline.php:469
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: lib/page.php:1091
+#: lib/page.php:1096
 msgid "Page %1$d"
 msgstr ""
 
-#: lib/page.php:2328
+#: lib/page.php:2347
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] ""
@@ -14882,140 +14882,140 @@ msgid ""
 "string."
 msgstr ""
 
-#: lib/post.php:1343
+#: lib/post.php:1342
 msgid "Checking %1$s for duplicate meta tags..."
 msgstr ""
 
-#: lib/post.php:1376
+#: lib/post.php:1375
 msgid "The webpage HTML retrieved from %1$s is %2$s bytes."
 msgstr ""
 
-#: lib/post.php:1379
+#: lib/post.php:1378
 msgid ""
 "This exceeds the maximum limit of %1$s bytes imposed by the Google crawler."
 msgstr ""
 
-#: lib/post.php:1382
+#: lib/post.php:1381
 msgid ""
 "If you do not reduce the webpage HTML size, Google will refuse to crawl this "
 "webpage."
 msgstr ""
 
-#: lib/post.php:1412
+#: lib/post.php:1411
 msgid "Retrieving the webpage HTML for %1$s took %2$s seconds."
 msgstr ""
 
-#: lib/post.php:1414
+#: lib/post.php:1413
 msgid ""
 "This exceeds the recommended limit of %1$s seconds (crawlers often time-out "
 "after %2$s seconds)."
 msgstr ""
 
-#: lib/post.php:1416
+#: lib/post.php:1415
 msgid "Please consider improving the speed of your site."
 msgstr ""
 
-#: lib/post.php:1417
+#: lib/post.php:1416
 msgid ""
 "As an added benefit, a faster site will also improve ranking in search "
 "results."
 msgstr ""
 
-#: lib/post.php:1431
+#: lib/post.php:1430
 msgid "Error retrieving content from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/post.php:1445
+#: lib/post.php:1444
 msgid "An %1$s tag was not found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1460
+#: lib/post.php:1459
 msgid "No %1$s HTML tags were found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1477
+#: lib/post.php:1476
 msgid ""
 "The %1$s meta tags and Schema markup section was not found in <a href=\"%2$s"
 "\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1480
+#: lib/post.php:1479
 msgid "Does a caching plugin or service need to be refreshed?"
 msgstr ""
 
-#: lib/post.php:1513
+#: lib/post.php:1512
 msgid "The PHP %1$s function failed to remove the %2$s meta tag section."
 msgstr ""
 
-#: lib/post.php:1515
+#: lib/post.php:1514
 msgid ""
 "This could indicate a problem with PHP's PCRE library, or an optimization "
 "plugin / service corrupting the webpage HTML."
 msgstr ""
 
-#: lib/post.php:1517
+#: lib/post.php:1516
 msgid ""
 "You should consider updating or having your hosting provider update your PHP "
 "installation and its PCRE library."
 msgstr ""
 
-#: lib/post.php:1537
+#: lib/post.php:1536
 msgid ""
 "Conflict detected - your theme or another plugin is adding %1$s to the head "
 "section of this webpage."
 msgstr ""
 
-#: lib/post.php:1556
+#: lib/post.php:1555
 msgid ""
 "An error occured parsing the head meta tags from <a href=\"%1$s\">%1$s</a> "
 "(no \"link\" or \"meta\" HTML tags were found)."
 msgstr ""
 
-#: lib/post.php:1558
+#: lib/post.php:1557
 msgid ""
 "The webpage may contain HTML syntax errors preventing PHP from successfully "
 "parsing the HTML document."
 msgstr ""
 
-#: lib/post.php:1561
+#: lib/post.php:1560
 msgid ""
 "Please review the <a href=\"%1$s\">W3C Markup Validator</a> results and "
 "correct any syntax errors."
 msgstr ""
 
-#: lib/post.php:1604
+#: lib/post.php:1603
 msgid "%1$d duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1606
+#: lib/post.php:1605
 msgid "Check %1$d of %2$d failed (will retry)..."
 msgstr ""
 
-#: lib/post.php:1614
+#: lib/post.php:1613
 msgid "Awesome! No duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1618
+#: lib/post.php:1617
 msgid "Debug option is enabled - will keep repeating duplicate check..."
 msgstr ""
 
-#: lib/post.php:1622
+#: lib/post.php:1621
 msgid "Check %1$d of %2$d successful..."
 msgstr ""
 
-#: lib/post.php:1821
+#: lib/post.php:1820
 msgid "ajax request invalid nonce"
 msgstr ""
 
-#: lib/post.php:1838
+#: lib/post.php:1837
 msgid "post id %s invalid for metadata"
 msgstr ""
 
-#: lib/post.php:1847
+#: lib/post.php:1846
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2096
+#: lib/post.php:2121
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15877,7 +15877,7 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:967
+#: lib/term.php:969
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
@@ -15934,56 +15934,56 @@ msgstr ""
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1756
+#: lib/user.php:1758
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1806 lib/user.php:1881
+#: lib/user.php:1808 lib/user.php:1883
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1814
+#: lib/user.php:1816
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1854
+#: lib/user.php:1856
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1891 lib/user.php:1982 lib/util-cache.php:378
+#: lib/user.php:1893 lib/user.php:1984 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1892
+#: lib/user.php:1894
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1926
+#: lib/user.php:1928
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1927 lib/user.php:2021
+#: lib/user.php:1929 lib/user.php:2023
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1943 lib/user.php:1972
+#: lib/user.php:1945 lib/user.php:1974
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1951
+#: lib/user.php:1953
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1983
+#: lib/user.php:1985
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:2020
+#: lib/user.php:2022
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

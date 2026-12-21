@@ -1736,6 +1736,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 * Check user capability for the user id.
 		 *
 		 * Use $rel = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoUser->save_options().
 		 */
 		public function user_can_edit( $user_id, $rel = false ) {
 

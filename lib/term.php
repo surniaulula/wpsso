@@ -64,9 +64,9 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			if ( $is_admin ) {
 
 				/*
-				 * Hook a minimum number of admin actions to maximize performance. The taxonomy and tag_ID
-				 * arguments are always present when we're editing a category and/or tag page, so return
-				 * immediately if they're not present.
+				 * Setup the taxonomy term editing page hooks. The 'query_tax_slug' property value is required for
+				 * all hooks. The taxonomy and tag_ID arguments are always present when we're editing a category
+				 * and/or tag page, so return immediately if they're not present.
 				 */
 				if ( ( $this->query_tax_slug = SucomUtil::get_request_value( 'taxonomy' ) ) === '' ) {	// Uses sanitize_text_field.
 
@@ -945,6 +945,8 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 * Check user capability for the term id.
 		 *
 		 * Use $term_tax_id = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 *
+		 * Called by WpssoTerm->save_options().
 		 */
 		public function user_can_edit( $term_id, $term_tax_id = false ) {
 

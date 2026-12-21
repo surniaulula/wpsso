@@ -1557,7 +1557,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'error reading %s product categories list file' );
+					$this->p->debug->log( sprintf( 'error reading %s product categories list file', $text_list_file ) );
 				}
 
 				return array();
