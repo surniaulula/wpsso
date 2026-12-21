@@ -276,11 +276,12 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **New Features**
 	* None.
 * **Improvements**
-	* Improvements to code syntax for PHP 7/8+.
+	* Updated instantiation syntax for PHP 7/8+.
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* None.
+	* Updated 'wpsso_canonical_url' filter arguments to include `$md_key` and `$is_custom`.
+	* Refactored the `WpssoPost->user_can_edit()` and `WpssoTerm->user_can_edit()` methods to replace `current_user_can()`.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
@@ -324,7 +325,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.0-rc.1 =
 
-(2026/12/21) Improvements to code syntax for PHP 7/8+.
+(2026/12/21) Updated instantiation syntax for PHP 7/8+.
 
 = 22.9.0 =
 
