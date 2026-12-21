@@ -485,9 +485,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit term id ' . $term_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
 				}
 
 				return;
@@ -541,12 +539,9 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			}
 
 			$mtime_start = microtime( $get_float = true );
-
-			$tax_names = empty( $terms_args[ 'taxonomy' ] ) ? SucomUtilWP::get_taxonomies( $output = 'names' ) : array( $terms_args[ 'taxonomy' ] );
-
-			$terms_args = array_merge( $terms_args, array( 'fields' => 'ids' ) );
-
-			$public_ids = array();
+			$tax_names   = empty( $terms_args[ 'taxonomy' ] ) ? SucomUtilWP::get_taxonomies( $output = 'names' ) : array( $terms_args[ 'taxonomy' ] );
+			$terms_args  = array_merge( $terms_args, array( 'fields' => 'ids' ) );
+			$public_ids  = array();
 
 			foreach ( $tax_names as $name ) {
 
@@ -804,15 +799,12 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = $tax_obj->cap->edit_terms;
-
-			if ( ! current_user_can( $capability, $term_id ) ) {
+			} elseif ( ! $this->user_can_edit( $term_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for term id ' . $term_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
 				}
 
 				return;
@@ -840,15 +832,24 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 		public function show_metaboxes( $term_obj, $tax_slug ) {
 
-			$term_id    = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
-			$tax_obj    = get_taxonomy( $tax_slug );
-			$capability = $tax_obj->cap->edit_terms;
+			$term_id = empty( $term_obj->term_id ) ? 0 : $term_obj->term_id;
+			$tax_obj = get_taxonomy( $tax_slug );
 
 			if ( empty( $this->p->options[ 'plugin_add_to_tax_' . $tax_slug ] ) ) {
 
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: cannot add metabox to taxonomy "' . $tax_slug . '"' );
+				}
+
 				return;
 
-			} elseif ( ! current_user_can( $capability, $term_id ) ) {
+			} elseif ( ! $this->user_can_edit( $term_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit term id ' .  $term_id );
+				}
 
 				return;
 			}
@@ -950,11 +951,46 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 */
 		public function user_can_edit( $term_id, $term_tax_id = false ) {
 
-			$term_obj   = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
-			$tax_obj    = get_taxonomy( $term_obj->taxonomy );
-			$capability = $tax_obj->cap->edit_terms;
+			/*
+			 * Prefer the $term_tax_id, if one is given.
+			 */
+			if ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
 
-			if ( ! current_user_can( $capability, $term_id ) ) {
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no term object for term taxonomy id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( $term_id && ! $term_obj = SucomUtilWP::get_term_object( $term_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no term object for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! $tax_obj = get_taxonomy( $term_obj->taxonomy ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no taxonomy object for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! isset( $tax_obj->cap->edit_terms ) || ! $capability = $tax_obj->cap->edit_terms ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: no edit terms capability for term id ' . $term_id );
+				}
+
+				return false;
+
+			} elseif ( ! current_user_can( $capability, $term_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -970,6 +1006,11 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				}
 
 				return false;
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'current user can edit term id ' . $term_id );
 			}
 
 			return true;

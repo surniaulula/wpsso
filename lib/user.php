@@ -489,16 +489,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				return;
 
-			/*
-			 * Check user capability for the user id.
-			 */
 			} elseif ( ! $this->user_can_edit( $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit use id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit use id ' . $user_id );
 				}
 
 				return;
@@ -818,15 +813,12 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = 'edit_user';
-
-			if ( ! current_user_can( $capability, $user_id ) ) {
+			} elseif ( ! $this->user_can_edit( $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for user id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $user_id );
 				}
 
 				return;
@@ -861,18 +853,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			if ( ! isset( $user_obj->ID ) ) {	// Just in case.
 
-				/*
-				 * This is a filter, so return the filter value unchanged.
-				 */
-				return $show_password_fields;
-			}
+				return $show_password_fields;	// This is a filter, so return the filter value unchanged.
 
-			if ( ! current_user_can( 'edit_user', $user_obj->ID ) ) {	// Just in case.
+			} elseif ( ! $this->user_can_edit( $user_obj->ID ) ) {
 
-				/*
-				 * This is a filter, so return the filter value unchanged.
-				 */
-				return $show_password_fields;
+				return $show_password_fields;	// This is a filter, so return the filter value unchanged.
 			}
 
 			$this->show_about_section( $user_obj->ID );	// Echo the additional input fields.
@@ -926,17 +911,15 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public function show_metaboxes( $user_obj ) {
 
-			if ( ! isset( $user_obj->ID ) ) {	// Just in case.
+			if ( ! isset( $user_obj->ID ) ) {
 
 				return;
-			}
 
-			if ( empty( $this->p->options[ 'plugin_add_to_user_page' ] ) ) {
+			} elseif ( empty( $this->p->options[ 'plugin_add_to_user_page' ] ) ) {
 
 				return;
-			}
 
-			if ( ! current_user_can( 'edit_user', $user_obj->ID ) ) {	// Just in case.
+			} elseif ( ! $this->user_can_edit( $user_obj->ID ) ) {
 
 				return;
 			}
@@ -1035,13 +1018,16 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function save_about_section( $user_id ) {
 
-			static $do_once = array();	// Just in case - prevent recursion.
+			static $do_once = array();	// Just in case - prevent recursion or saving more than once.
 
-			if ( isset( $do_once[ $user_id ] ) ) return;	// Stop here.
+			if ( isset( $do_once[ $user_id ] ) ) {
+			
+				return;
+			}
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			if ( ! $this->user_can_edit( $user_id ) ) {
 
 				return;
 			}
@@ -1070,13 +1056,16 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 		public function sanitize_submit_cm( $user_id ) {
 
-			static $do_once = array();	// Just in case - prevent recursion.
+			static $do_once = array();	// Just in case - prevent recursion or saving more than once.
 
-			if ( isset( $do_once[ $user_id ] ) ) return;	// Stop here.
+			if ( isset( $do_once[ $user_id ] ) ) {
+
+				return;
+			}
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			if ( ! $this->user_can_edit( $user_id ) ) {
 
 				return;
 			}
@@ -1645,12 +1634,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_id = empty( $user_id ) ? get_current_user_id() : $user_id;
 
-			if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			if ( ! is_array( $user_prefs ) || empty( $user_prefs ) ) {
 
 				return false;
-			}
 
-			if ( ! is_array( $user_prefs ) || empty( $user_prefs ) ) {
+			} elseif ( ! $this->user_can_edit( $user_id ) ) {
 
 				return false;
 			}

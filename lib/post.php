@@ -770,9 +770,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$user_id = get_current_user_id();
-
-					$this->p->debug->log( 'exiting early: user id ' . $user_id . ' cannot edit post id ' . $post_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $post_id );
 				}
 
 				return;
@@ -1654,15 +1652,12 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				}
 
 				return;
-			}
 
-			$capability = 'page' === $post_type ? 'edit_page' : 'edit_post';
-
-			if ( ! current_user_can( $capability, $post_id ) ) {
+			} elseif ( ! $this->user_can_edit( $post_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for post id ' . $post_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $post_id );
 				}
 
 				return;
@@ -1841,9 +1836,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			 */
 			} elseif ( ! $this->user_can_edit( $post_id ) ) {
 
-				$user_id = get_current_user_id();
-
-				$error_msg = sprintf( __( 'user id %s cannot edit post id %s', 'wpsso' ), $user_id, $post_id );
+				$error_msg = sprintf( __( 'user id %s cannot edit post id %s', 'wpsso' ), get_current_user_id(), $post_id );
 			}
 
 			if ( $error_msg ) {
@@ -2090,6 +2083,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				case 'page':
 				case 'post':
+
 					$capability = 'edit_' . $post_type;	// Use default singular capability name.
 
 					break;
