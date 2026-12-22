@@ -15,7 +15,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 	require_once dirname( __FILE__ ) . '/util.php';
 }
 
-If ( ! class_exists( 'SucomUtilWP' ) ) {
+if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 	class SucomUtilWP extends SucomUtil {
 
