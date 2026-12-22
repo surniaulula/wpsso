@@ -2066,7 +2066,16 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 */
 		public function user_can_edit( $post_id, $rel = false ) {
 
-			if ( ! $post_type = get_post_type( $post_id ) ) {
+			if ( empty( $post_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty post id provided.' );
+				}
+
+				return false;
+
+			} elseif ( ! $post_type = get_post_type( $post_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 

@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1764 lib/user.php:1855
-#: lib/user.php:1974
+#: lib/submenu/tools.php:34 lib/user.php:67 lib/user.php:1773 lib/user.php:1864
+#: lib/user.php:1989
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -14997,7 +14997,7 @@ msgstr ""
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2112
+#: lib/post.php:2121
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15916,56 +15916,56 @@ msgstr ""
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1641
+#: lib/user.php:1650
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1691 lib/user.php:1766
+#: lib/user.php:1700 lib/user.php:1775
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1699
+#: lib/user.php:1708
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1739
+#: lib/user.php:1748
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1776 lib/user.php:1867 lib/util-cache.php:378
+#: lib/user.php:1785 lib/user.php:1876 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1777
+#: lib/user.php:1786
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1811
+#: lib/user.php:1820
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1812 lib/user.php:1911
+#: lib/user.php:1821 lib/user.php:1920
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1828 lib/user.php:1857
+#: lib/user.php:1837 lib/user.php:1866
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1836
+#: lib/user.php:1845
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1868
+#: lib/user.php:1877
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1910
+#: lib/user.php:1919
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

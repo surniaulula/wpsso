@@ -1626,7 +1626,16 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$capability = 'edit_user';
 
-			if ( ! current_user_can( $capability, $user_id ) ) {
+			if ( empty( $user_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: empty user id provided.' );
+				}
+
+				return false;
+
+			} elseif ( ! current_user_can( $capability, $user_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1924,11 +1933,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			if ( ! in_array( $role, $user_obj->roles ) ) {
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
 
-				$user_obj->add_role( $role );	// Method does not return anything - assume it worked.
+				if ( ! in_array( $role, $user_obj->roles ) ) {
 
-				return 1;
+					$user_obj->add_role( $role );	// Method does not return anything - assume it worked.
+
+					return 1;
+				}
 			}
 
 			return 0;
@@ -1938,11 +1950,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			if ( in_array( $role, $user_obj->roles ) ) {
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
+			
+				if ( in_array( $role, $user_obj->roles ) ) {
 
-				$user_obj->remove_role( $role );	// Method does not return anything - assume it worked.
+					$user_obj->remove_role( $role );	// Method does not return anything - assume it worked.
 
-				return 1;
+					return 1;
+				}
 			}
 
 			return 0;

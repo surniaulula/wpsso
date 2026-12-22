@@ -951,18 +951,18 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		 */
 		public function user_can_edit( $term_id, $term_tax_id = false ) {
 
-			/*
-			 * Prefer the $term_tax_id, if one is given.
-			 */
-			if ( ! $term_tax_id && ! $term_id ) {
+			if ( empty( $term_tax_id ) && empty( $term_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: no term taxonomy id or term id.' );
+					$this->p->debug->log( 'exiting early: empty term taxonomy id iand term id provided.' );
 				}
 
 				return false;
 
+			/*
+			 * Prefer the $term_tax_id, if one is given.
+			 */
 			} elseif ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
 
 				if ( $this->p->debug->enabled ) {
