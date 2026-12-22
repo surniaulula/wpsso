@@ -271,6 +271,21 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.2-dev.1 (2026/12/22)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Deprecated the 'WPSSO_PREF_NAME' constant.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.1 (2026/12/22)**
 
 * **New Features**
@@ -336,6 +351,10 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.2-dev.1 =
+
+(2026/12/22) None.
 
 = 22.10.1 =
 
