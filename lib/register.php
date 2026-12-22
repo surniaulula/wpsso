@@ -219,7 +219,6 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 					foreach ( array(
 						'WPSSO_META_NAME'              => '_wpsso_meta',
 						'WPSSO_META_ATTACHED_NAME'     => '_wpsso_meta_attached',
-						'WPSSO_PREF_NAME'              => '_wpsso_pref',
 						'WPSSORAR_META_ALLOW_RATINGS'  => '_wpsso_allow_ratings',
 						'WPSSORAR_META_AVERAGE_RATING' => '_wpsso_average_rating',
 						'WPSSORAR_META_RATING_COUNTS'  => '_wpsso_rating_counts',

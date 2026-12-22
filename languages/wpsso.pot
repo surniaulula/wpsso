@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.1\n"
+"Project-Id-Version: WPSSO Core 22.10.2-dev.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -7613,12 +7613,12 @@ msgstr ""
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
-#: lib/config.php:5501
+#: lib/config.php:5500
 msgctxt "plugin type"
 msgid "plugin"
 msgstr ""
 
-#: lib/config.php:5501
+#: lib/config.php:5500
 msgctxt "plugin type"
 msgid "add-on"
 msgstr ""
@@ -9861,7 +9861,7 @@ msgid ""
 "image_make_intermediate_size/"
 msgstr ""
 
-#: lib/media.php:1803 lib/register.php:318 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:317 lib/util-cache.php:481
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
 #: lib/util.php:3586
 msgid "%s warning:"
@@ -13618,7 +13618,7 @@ msgid ""
 "WooCommerce</a>."
 msgstr ""
 
-#: lib/messages.php:483 lib/register.php:327
+#: lib/messages.php:483 lib/register.php:326
 msgid ""
 "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is "
 "outdated, unsupported, possibly insecure</a>, and may lack important updates "
@@ -15005,93 +15005,93 @@ msgstr ""
 msgid "Invalid user ID."
 msgstr ""
 
-#: lib/register.php:320 lib/register.php:328
+#: lib/register.php:319 lib/register.php:327
 msgid "%1$s requires %2$s version %3$s or higher and has been deactivated."
 msgstr ""
 
-#: lib/register.php:330
+#: lib/register.php:329
 msgid "Please upgrade %1$s before trying to re-activate the %2$s plugin."
 msgstr ""
 
-#: lib/register.php:339
+#: lib/register.php:338
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:340
+#: lib/register.php:339
 msgid "Page Tag"
 msgstr ""
 
-#: lib/register.php:341
+#: lib/register.php:340
 msgctxt "admin menu name"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:342
+#: lib/register.php:341
 msgid "All Page Tags"
 msgstr ""
 
-#: lib/register.php:343
+#: lib/register.php:342
 msgid "Edit Page Tag"
 msgstr ""
 
-#: lib/register.php:344
+#: lib/register.php:343
 msgid "View Page Tag"
 msgstr ""
 
-#: lib/register.php:345
+#: lib/register.php:344
 msgid "Update Page Tag"
 msgstr ""
 
-#: lib/register.php:346
+#: lib/register.php:345
 msgid "Add New Page Tag"
 msgstr ""
 
-#: lib/register.php:347
+#: lib/register.php:346
 msgid "New Page Tag Name"
 msgstr ""
 
-#: lib/register.php:348
+#: lib/register.php:347
 msgid "Parent Page Tag"
 msgstr ""
 
-#: lib/register.php:349
+#: lib/register.php:348
 msgid "Parent Page Tag:"
 msgstr ""
 
-#: lib/register.php:350
+#: lib/register.php:349
 msgid "Search Page Tags"
 msgstr ""
 
-#: lib/register.php:351
+#: lib/register.php:350
 msgid "Popular Page Tags"
 msgstr ""
 
-#: lib/register.php:352
+#: lib/register.php:351
 msgid "Separate page tags with commas"
 msgstr ""
 
-#: lib/register.php:353
+#: lib/register.php:352
 msgid "Add or remove page tags"
 msgstr ""
 
-#: lib/register.php:354
+#: lib/register.php:353
 msgid "Choose from the most used"
 msgstr ""
 
-#: lib/register.php:355
+#: lib/register.php:354
 msgid "No page tags found."
 msgstr ""
 
-#: lib/register.php:356
+#: lib/register.php:355
 msgid "← Back to page tags"
 msgstr ""
 
-#: lib/register.php:360
+#: lib/register.php:359
 msgctxt "taxonomy label"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:371
+#: lib/register.php:370
 msgctxt "taxonomy description"
 msgid "Tags for the page post type."
 msgstr ""

@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.10.1',	// Plugin version.
+					'version'     => '22.10.2-dev.1',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -5220,7 +5220,6 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			$var_const[ 'WPSSO_META_NAME' ]             = '_wpsso_meta';
 			$var_const[ 'WPSSO_META_ATTACHED_NAME' ]    = '_wpsso_meta_attached';
 			$var_const[ 'WPSSO_META_RATING_NAME' ]      = 'rating';
-			$var_const[ 'WPSSO_PREF_NAME' ]             = '_wpsso_pref';
 			$var_const[ 'WPSSO_OPTIONS_NAME' ]          = 'wpsso_options';
 			$var_const[ 'WPSSO_REG_TS_NAME' ]           = 'wpsso_timestamps';
 			$var_const[ 'WPSSO_SITE_OPTIONS_NAME' ]     = 'wpsso_site_options';
