@@ -1984,6 +1984,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			return $users;
 		}
 
+		/*
+		 * Add a 'Person (#)' link and filter to the user list page.
+		 */
 		public function add_person_view( $user_views ) {
 
 			$user_views    = array_reverse( $user_views );
@@ -1993,8 +1996,10 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$role_label_transl = _x( 'Person', 'user role', 'wpsso' );
 			$role_view         = add_query_arg( 'role', 'person', admin_url( 'users.php' ) );
-			$user_query        = new WP_User_Query( array( 'role' => 'person' ) );
+			$user_query        = new WP_User_Query( array( 'role' => 'person', 'fields' => array( 'ID' ) ) );
 			$user_count        = $user_query->get_total();
+
+			unset ( $user_query );
 
 			$user_views[ 'person' ] = '<a href="' . $role_view . '">' .  $role_label_transl . '</a> (' . $user_count . ')';
 			$user_views[ 'all' ]    = $all_view_link;

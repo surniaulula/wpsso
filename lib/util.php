@@ -1204,7 +1204,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$name = preg_replace( '/^(.*) ' . preg_quote( $pkg, '/' ) . '( [\[\(].+[\)\]])?$/U', '$1$2', $name );
 			}
 
-			return preg_replace( '/^(.*)( [\[\(].+[\)\]])?$/U', '$1 ' . preg_quote( $pkg, '/' ) . '$2', $name );
+			return preg_replace( '/^(.*)( [\[\(].+[\)\]])?$/U', '$1 ' . $pkg . '$2', $name );
 		}
 
 		public function get_form_cache( $name, $add_none = false, $excl_keys = array() ) {
@@ -2922,7 +2922,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'self::get_url() returned "' . $url . '"' );
+					$this->p->debug->log( 'self::get_url() returned "' . $base . '"' );
 				}
 
 				if ( false !== strpos( $base, '?' ) ) {

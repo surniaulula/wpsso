@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.2-dev.2\n"
+"Project-Id-Version: WPSSO Core 22.10.2-dev.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -11370,7 +11370,7 @@ msgstr ""
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
 #: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1776 lib/user.php:1867
-#: lib/user.php:1994
+#: lib/user.php:1997
 msgctxt "user role"
 msgid "Person"
 msgstr ""

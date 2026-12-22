@@ -909,7 +909,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		}
 
 		/*
-		 * Get the children for a post.
+		 * Get the direct children of a post ID. This method is called again to check for the direct children of those
+		 * children, so only return one level at a time.
 		 *
 		 * Returns an array of post ids for a given $mod object.
 		 *
@@ -941,8 +942,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				'orderby'      => 'date',
 				'post_status'  => 'publish',		// Only 'publish', not 'auto-draft', 'draft', 'future', 'inherit', 'pending', 'private', or 'trash'.
 				'post_type'    => 'any',		// Return posts, pages, or any custom post type.
-				'post_parent'  => $mod[ 'id' ],
-				'child_of'     => $mod[ 'id' ],		// Only include direct children.
+				'post_parent'  => $mod[ 'id' ],		// Only include direct children.
 			), $mod[ 'posts_args' ], array( 'fields' => 'ids' ) );	// Return an array of post ids.
 
 			if ( $this->p->debug->enabled ) {
