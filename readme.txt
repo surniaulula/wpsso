@@ -280,6 +280,16 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Bugfixes**
 	* None.
 * **Developer Notes**
+	* Added checks for empty IDs when getting options:
+		* `WpssoComment->get_options()`
+		* `WpssoPost->get_options()`
+		* `WpssoTerm->get_options()`
+		* `WpssoUser->get_options()`
+	* Added URL sanitation when returning URLs in the `WpssoUtil` class:
+		* `WpssoUtil->get_canonical_url()`
+		* `WpssoUtil->get_oembed_url()`
+		* `WpssoUtil->get_redirect_url()`
+		* `WpssoUtil->get_sharing_url()`
 	* Deprecated the 'WPSSO_PREF_NAME' constant.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
@@ -354,7 +364,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.2-dev.2 =
 
-(2026/12/22) None.
+(2026/12/22) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class.
 
 = 22.10.1 =
 
