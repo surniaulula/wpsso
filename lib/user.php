@@ -1301,9 +1301,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 						$author_meta = array();
 
-						foreach ( $this->get_user_about_meta_keys( 'award' ) as $meta_key ) {
+						foreach ( $this->get_user_about_meta_keys( 'award' ) as $award_key ) {
 
-							$val = self::get_meta( $user_id, $meta_key, $single = true );
+							$val = self::get_meta( $user_id, $award_key, $single = true );
 
 							if ( SucomUtil::is_valid_option_value( $val ) ) {
 
