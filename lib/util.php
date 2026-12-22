@@ -1937,19 +1937,19 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$mod = $this->p->page->get_mod( $mod );
 			}
 
-			$shortlink = '';
+			$url = '';
 
 			if ( $mod[ 'is_post' ] && $mod[ 'id' ] ) {	// Just in case.
 
-				$shortlink = wp_get_shortlink( $mod[ 'id' ], $context, $allow_slugs );
+				$url = wp_get_shortlink( $mod[ 'id' ], $context, $allow_slugs );
 
-				if ( empty( $shortlink ) || ! is_string( $shortlink) || false === filter_var( $shortlink, FILTER_VALIDATE_URL ) ) {
+				if ( empty( $url ) || ! is_string( $url) || false === filter_var( $url, FILTER_VALIDATE_URL ) ) {
 
-					$shortlink = SucomUtilWP::raw_wp_get_shortlink( $mod[ 'id' ], $context, $allow_slugs );
+					$url = SucomUtilWP::raw_wp_get_shortlink( $mod[ 'id' ], $context, $allow_slugs );
 				}
 			}
 
-			return $shortlink;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		/*
@@ -1962,14 +1962,16 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			if ( ! empty( $shortener ) && 'none' !== $shortener ) {
 
 				$short_url = apply_filters( 'wpsso_get_short_url', $long_url, $shortener, $mod );
+			
+				$short_url = empty( $short_url ) ? $short_url : sanitize_url( $short_url );	// Just in case.
 
 				if ( false !== filter_var( $short_url, FILTER_VALIDATE_URL ) ) {	// Make sure the returned URL is valid.
 
-					return $short_url;
+					return $short_url;	// Already validated.
 				}
 			}
 
-			return $long_url;
+			return $long_url;	// No change.
 		}
 
 		/*
@@ -2523,9 +2525,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = apply_filters( 'wpsso_oembed_url', $url, $mod, $format );
 			
-			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
-
-			return $url;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		public function get_oembed_data( $mod = false, $width = '600' ) {
@@ -2629,9 +2629,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = apply_filters( 'wpsso_redirect_url', $url, $mod, $is_custom );
 
-			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
-
-			return $url;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		public function get_sharing_url( $mod = false, $add_page = false, $atts = array() ) {
@@ -2681,9 +2679,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = apply_filters( 'wpsso_sharing_url', $url, $mod, $add_page );
 			
-			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
-
-			return $url;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		/*
@@ -2795,7 +2791,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$this->p->debug->log( 'get url paged = ' . $url );
 			}
 
-			return $url;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		/*
@@ -2902,7 +2898,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 		 */
 		public function fix_relative_url( $url ) {
 
-			if ( empty( $url ) || false !== strpos( $url, '://' ) ) {
+			if ( empty( $url ) || false !== strpos( $url, '://' ) ) {	// Not a relative URL.
 
 				return $url;
 			}
@@ -2944,7 +2940,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$this->p->debug->log( 'relative url fixed = ' . $url );
 			}
 
-			return $url;
+			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
 		/*
@@ -3773,15 +3769,15 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				$admin_url .= '#' . $hash;
 			}
 
+			$admin_url = empty( $admin_url ) ? $admin_url : sanitize_url( $admin_url );	// Just in case.
+
 			if ( empty( $link_text ) ) {
 
 				return $admin_url;
 
 			}
 
-			$html = '<a href="' . $admin_url . '">' . $link_text . '</a>';
-
-			return $html;
+			return '<a href="' . $admin_url . '">' . $link_text . '</a>';
 		}
 
 		/*

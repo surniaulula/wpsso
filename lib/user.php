@@ -355,7 +355,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 						self::update_meta( $user_exists_id, WPSSO_META_NAME, $md_opts );
 
-					} else apply_filters( 'wpsso_update_other_user_meta', $md_opts, $user_id );
+					} else do_action( 'wpsso_update_other_user_meta', $md_opts, $user_id );
 				}
 			}
 
@@ -1627,7 +1627,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function user_can_edit( $user_id, $rel = false ) {
 
-			$capability = 'edit_user';
+			$capability = 'edit_user';	// Required to edit other users or to edit the current user's own profile.
 
 			if ( empty( $user_id ) ) {
 

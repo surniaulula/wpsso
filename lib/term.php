@@ -323,8 +323,10 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			/*
 			 * Use $term_id and $filter_opts to create the cache ID string, but do not add $merge_defs.
 			 *
+			 * Note that a $term_tax_id value is not available from the method arguments.
+			 *
 			 * Add `$tax_slug = SucomUtilWP::get_term_object( $term_id, '', 'taxonomy' )` if we choose to add the
-			 * taxonomy slug to the $cache_id value. This should not be necessary as term IDs are unique since
+			 * taxonomy slug to the $cache_id for uniqueness. This should not be necessary as term IDs are unique since
 			 * WordPress 4.3.
 			 */
 			$cache_id = SucomUtil::get_assoc_salt( array( 'id' => $term_id, 'filter' => $filter_opts ) );
@@ -502,6 +504,9 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			$this->md_cache_disable();	// Disable the local cache.
 
+			/*
+			 * Prefer using the $term_tax_id, otherwise fallback to the $term_id.
+			 */
 			$term_obj = empty( $term_tax_id ) ? SucomUtilWP::get_term_object( $term_id ) : get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
 			$mod      = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $this->get_mod( $term_id );
 			$md_opts  = $this->get_submit_opts( $mod );	// Merge previous + submitted options and then sanitize.

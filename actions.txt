@@ -29,3 +29,5 @@
 
 'wpsso_after_apply_filters_text' ( $filter_name )
 
+'wpsso_update_other_user_meta' ( $md_opts, $user_id )
+
