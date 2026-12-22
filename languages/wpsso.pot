@@ -11370,7 +11370,7 @@ msgstr ""
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
 #: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1778 lib/user.php:1869
-#: lib/user.php:1994
+#: lib/user.php:1996
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -15948,7 +15948,7 @@ msgstr ""
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1826 lib/user.php:1925
+#: lib/user.php:1826 lib/user.php:1927
 msgid "The total execution time for this task was %s."
 msgstr ""
 
@@ -15965,7 +15965,7 @@ msgstr ""
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1924
+#: lib/user.php:1926
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

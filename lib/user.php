@@ -1906,6 +1906,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			 * Get a maximum of 1000 user ids at a time.
 			 *
 			 * When using the $limit argument, you must keep calling get_users_ids() until it returns false.
+			 * SucomUtilWP::get_users_ids() sets a static $offset value at 0 when $limit is provided, and increments
+			 * $offset by $limit for every call (so $offset will be 0, 1000, 2000, etc).
 			 */
 			while ( $users_ids = SucomUtilWP::get_users_ids( $blog_id, $role = 'person', $limit = 1000 ) ) {
 
