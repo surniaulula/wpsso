@@ -313,6 +313,11 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				) );
 			}
 
+			if ( empty( $term_id ) ) {	// Just in case - maybe merge defaults and return an array or key value.
+
+				return $this->return_options( $term_id, array(), $md_key, $merge_defs );
+			}
+
 			static $local_fifo = array();
 
 			/*
@@ -497,7 +502,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			$this->md_cache_disable();	// Disable the local cache.
 
-			$term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
+			$term_obj = empty( $term_tax_id ) ? SucomUtilWP::get_term_object( $term_id ) : get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' );
 			$mod      = isset( $term_obj->taxonomy ) ? $this->get_mod( $term_id, $term_obj->taxonomy ) : $this->get_mod( $term_id );
 			$md_opts  = $this->get_submit_opts( $mod );	// Merge previous + submitted options and then sanitize.
 
@@ -955,7 +960,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: empty term taxonomy id iand term id provided.' );
+					$this->p->debug->log( 'exiting early: empty term taxonomy id and term id provided.' );
 				}
 
 				return false;

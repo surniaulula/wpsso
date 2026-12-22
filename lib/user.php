@@ -283,16 +283,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				) );
 			}
 
+			/*
+			 * The current user ID can be 0 when the plugin is run by the scheduler.
+			 */
 			$user_id = false === $user_id ? get_current_user_id() : $user_id;
 
-			if ( empty( $user_id ) ) {
+			if ( empty( $user_id ) ) {	// Just in case - maybe merge defaults and return an array or key value.
 
-				if ( false !== $md_key ) {
-
-					return null;
-				}
-
-				return array();
+				return $this->return_options( $user_id, array(), $md_key, $merge_defs );
 			}
 
 			static $local_fifo = array();

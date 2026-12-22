@@ -510,6 +510,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				) );
 			}
 
+			if ( empty( $post_id ) ) {	// Just in case - maybe merge defaults and return an array or key value.
+
+				return $this->return_options( $post_id, array(), $md_key, $merge_defs );
+			}
+
 			static $local_fifo = array();
 
 			/*

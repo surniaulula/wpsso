@@ -2479,6 +2479,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = apply_filters( 'wpsso_canonical_url', $url, $mod, $add_page, $md_key, $is_custom );
 
+			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
+
 			if ( ! empty( $cache_salt ) ) {
 
 				$local_cache[ $cache_salt ] = $url;
@@ -2519,7 +2521,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 			}
 
-			return apply_filters( 'wpsso_oembed_url', $url, $mod, $format );
+			$url = apply_filters( 'wpsso_oembed_url', $url, $mod, $format );
+			
+			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
+
+			return $url;
 		}
 
 		public function get_oembed_data( $mod = false, $width = '600' ) {
@@ -2623,6 +2629,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			$url = apply_filters( 'wpsso_redirect_url', $url, $mod, $is_custom );
 
+			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
+
 			return $url;
 		}
 
@@ -2671,7 +2679,11 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				), $url );
 			}
 
-			return apply_filters( 'wpsso_sharing_url', $url, $mod, $add_page );
+			$url = apply_filters( 'wpsso_sharing_url', $url, $mod, $add_page );
+			
+			$url = empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
+
+			return $url;
 		}
 
 		/*
