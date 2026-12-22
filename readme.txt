@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.2-dev.1 (2026/12/22)**
+**Version 22.10.2-dev.2 (2026/12/22)**
 
 * **New Features**
 	* None.
@@ -352,7 +352,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.2-dev.1 =
+= 22.10.2-dev.2 =
 
 (2026/12/22) None.
 
