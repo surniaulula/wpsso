@@ -291,6 +291,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 		* `WpssoUtil->get_redirect_url()`
 		* `WpssoUtil->get_sharing_url()`
 	* Deprecated the 'WPSSO_PREF_NAME' constant.
+	* Improved performance of `WpssoUser->add_person_view()`.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
