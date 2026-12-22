@@ -1996,8 +1996,12 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$role_label_transl = _x( 'Person', 'user role', 'wpsso' );
 			$role_view         = add_query_arg( 'role', 'person', admin_url( 'users.php' ) );
-			$user_query        = new WP_User_Query( array( 'role' => 'person', 'fields' => array( 'ID' ) ) );
-			$user_count        = $user_query->get_total();
+			
+			/*
+			 * Note that get_total() still works with just 1 returned user ID.
+			 */
+			$user_query = new WP_User_Query( array( 'role' => 'person', 'fields' => 'ID', 'number' => 1 ) );
+			$user_count = $user_query->get_total();
 
 			unset ( $user_query );
 
