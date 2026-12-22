@@ -24,8 +24,6 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 	class WpssoUser extends WpssoAbstractWpMeta {
 
-		private static $cache_user_prefs = array();	// Used by get_pref() and save_pref().
-
 		public function __construct( &$plugin ) {
 
 			$this->p =& $plugin;
@@ -1134,29 +1132,32 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$contact_methods = WpssoUser::get_user_id_contact_methods( $user_id );
 
-			foreach ( $contact_methods as $cm_id => $cm_label ) {
+			if ( is_array( $contact_methods ) ) {
 
-				$url = $this->get_author_meta( $user_id, $cm_id );
-
-				if ( empty( $url ) ) {
-
-					continue;
-
-				} elseif ( $cm_id === $this->p->options[ 'plugin_cm_twitter_name' ] ) {	// Convert twitter name to url.
-
-					$url = 'https://twitter.com/' . SucomUtil::sanitize_twitter_name( $url, $add_at = false );
-				}
-
-				if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
-
-					if ( $this->p->debug->enabled ) {
-
-						$this->p->debug->log( 'skipping ' . $cm_id . ': url "' . $url . '" is invalid' );
+				foreach ( $contact_methods as $cm_id => $cm_label ) {
+	
+					$url = $this->get_author_meta( $user_id, $cm_id );
+	
+					if ( empty( $url ) ) {
+	
+						continue;
+	
+					} elseif ( $cm_id === $this->p->options[ 'plugin_cm_twitter_name' ] ) {	// Convert twitter name to url.
+	
+						$url = 'https://twitter.com/' . SucomUtil::sanitize_twitter_name( $url, $add_at = false );
 					}
-
-				} else $user_sameas[] = $url;
+	
+					if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
+	
+						if ( $this->p->debug->enabled ) {
+	
+							$this->p->debug->log( 'skipping ' . $cm_id . ': url "' . $url . '" is invalid' );
+						}
+	
+					} else $user_sameas[] = $url;
+				}
 			}
-
+	
 			return $user_sameas;
 		}
 
@@ -1167,7 +1168,11 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$user_obj = get_user_by( 'ID', $user_id );
 
-			return wp_get_user_contact_methods( $user_obj );
+			if ( $user_obj instanceof WP_User ) {	// Just in case.
+
+				return wp_get_user_contact_methods( $user_obj );
+
+			} else return array();
 		}
 
 		/*
