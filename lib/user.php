@@ -493,7 +493,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit use id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
 				}
 
 				return;
@@ -818,7 +818,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit post id ' . $user_id );
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
 				}
 
 				return;
@@ -1214,7 +1214,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 				if ( $mod[ 'comment_author_name' ] ) {
 
-					$author_id = $mod[ 'comment_author_name' ];
+					$author_name = $mod[ 'comment_author_name' ];
 				}
 
 			} elseif ( $author_id = self::get_author_id( $mod ) ) {
@@ -1888,7 +1888,12 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$blog_id = get_current_blog_id();
 
-			while ( $users_ids = SucomUtilWP::get_users_ids( $blog_id, $role = '', $limit = 1000 ) ) {	// Get a maximum of 1000 user ids at a time.
+			/*
+			 * Get a maximum of 1000 user ids at a time.
+			 *
+			 * When using the $limit argument, you must keep calling get_users_ids() until it returns false.
+			 */
+			while ( $users_ids = SucomUtilWP::get_users_ids( $blog_id, $role = 'person', $limit = 1000 ) ) {
 
 				foreach ( $users_ids as $id ) {
 

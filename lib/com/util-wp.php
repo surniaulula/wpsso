@@ -1379,7 +1379,7 @@ If ( ! class_exists( 'SucomUtilWP' ) ) {
 		}
 
 		/*
-		 * If using the $limit argument, you must keep calling get_users_ids() until it returns false.
+		 * When using the $limit argument, you must keep calling get_users_ids() until it returns false.
 		 *
 		 * See WpssoRegister->uninstall_plugin().
 		 * See WpssoUser->remove_person_role().
