@@ -251,7 +251,7 @@ WPSSO Core and its add-ons can also run in combination with other SEO plugins to
 
 Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
-* {major} = Major structural code changes and/or incompatible API changes (ie. breaking changes).hanges).
+* {major} = Major structural code changes and/or incompatible API changes (ie. breaking changes).
 * {minor} = New functionality was added or improved in a backwards-compatible manner.
 * {bugfix} = Backwards-compatible bug fixes or small improvements.
 * {stage}.{level} = Pre-production release: dev &lt; a (alpha) &lt; b (beta) &lt; rc (release candidate).
@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.2-dev.3 (2026/12/22)**
+**Version 22.10.2-dev.4 (2026/12/23)**
 
 * **New Features**
 	* None.
@@ -290,8 +290,16 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 		* `WpssoUtil->get_oembed_url()`
 		* `WpssoUtil->get_redirect_url()`
 		* `WpssoUtil->get_sharing_url()`
-	* Deprecated the 'WPSSO_PREF_NAME' constant.
+	* Added checks for empty IDs when checking capabilities and replaced calls to `current_user_can()` by `$this->user_can_edit()`.
+		* `WpssoComment->user_can_edit()`
+		* `WpssoPost->user_can_edit()`
+		* `WpssoTerm->user_can_edit()`
+		* `WpssoUser->user_can_edit()`
+	* Added checks for WooCommerce 'edit_products' and 'edit_shop_orders' capabilities in `WpssoPost->user_can_edit()`.
+	* Added empty ID and nonce checks to `WpssoUser->save_about_section()`.
 	* Improved performance of `WpssoUser->add_person_view()`.
+	* Refactored `WpssoUsersAddPerson->add_person()` error checks and notices.
+	* Deprecated the 'WPSSO_PREF_NAME' constant.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
@@ -363,9 +371,9 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.2-dev.3 =
+= 22.10.2-dev.4 =
 
-(2026/12/22) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class.
+(2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class.
 
 = 22.10.1 =
 
