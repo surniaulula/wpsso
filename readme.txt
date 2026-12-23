@@ -373,7 +373,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.2-dev.4 =
 
-(2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class.
+(2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class. Added checks for empty IDs when checking capabilities.
 
 = 22.10.1 =
 
