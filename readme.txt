@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.2-dev.4 (2026/12/23)**
+**Version 22.10.2-rc.1 (2026/12/23)**
 
 * **New Features**
 	* None.
@@ -340,8 +340,8 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **New Features**
 	* None.
 * **Improvements**
-	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
 	* Removed the "Basic Options" and "All Options" toggle on setting pages. 
+	* Updated default notification timeouts (show update notices for 1.5s; do not show other notifications automatically).
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -371,17 +371,17 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.2-dev.4 =
+= 22.10.2-rc.1 =
 
 (2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class. Added checks for empty IDs when checking capabilities.
 
 = 22.10.1 =
 
-(2026/12/22) Updated instantiation syntax for PHP 7/8+.
+(2026/12/22) Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
 
 = 22.9.0 =
 
-(2026/12/20) Updated default notification timeouts. Removed the "Basic Options" and "All Options" toggle on setting pages. 
+(2026/12/20) Removed the "Basic Options" and "All Options" toggle on setting pages. Updated default notification timeouts.
 
 = 22.8.3 =
 
