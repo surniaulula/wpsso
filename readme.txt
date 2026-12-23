@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.2-rc.1 (2026/12/23)**
+**Version 22.10.2 (2026/12/23)**
 
 * **New Features**
 	* None.
@@ -371,7 +371,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 == Upgrade Notice ==
 
-= 22.10.2-rc.1 =
+= 22.10.2 =
 
 (2026/12/23) Added checks for empty IDs when getting options. Added URL sanitation when returning URLs in the `WpssoUtil` class. Added checks for empty IDs when checking capabilities.
 
