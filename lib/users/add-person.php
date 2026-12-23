@@ -46,10 +46,8 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 			if ( ! current_user_can( 'create_users' ) ) {	// Just in case.
 
-				// translators: Please ignore - translation uses a different text domain.
-				wp_die( '<h1>' . __( 'You need a higher level of permission.' ) . '</h1>' .
-					// translators: Please ignore - translation uses a different text domain.
-					'<p>' . __( 'Sorry, you are not allowed to create users.' ) . '</p>', 403 );
+				wp_die( '<h1>' . __( 'You need a higher level of permission.', 'wpsso' ) . '</h1>' .
+					'<p>' . __( 'Sorry, you are not allowed to create users.', 'wpsso' ) . '</p>', 403 );
 			}
 
 			if ( isset( $_REQUEST[ 'action' ] ) && 'createuser' === $_REQUEST[ 'action' ] ) {
@@ -83,10 +81,8 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 			if ( ! current_user_can( 'create_users' ) ) {	// Just in case.
 
-				// translators: Please ignore - translation uses a different text domain.
-				wp_die( '<h1>' . __( 'You need a higher level of permission.' ) . '</h1>' .
-					// translators: Please ignore - translation uses a different text domain.
-					'<p>' . __( 'Sorry, you are not allowed to create users.' ) . '</p>', 403 );
+				wp_die( '<h1>' . __( 'You need a higher level of permission.', 'wpsso' ) . '</h1>' .
+					'<p>' . __( 'Sorry, you are not allowed to create users.', 'wpsso' ) . '</p>', 403 );
 			}
 
 			$this->show_notices();
@@ -251,10 +247,8 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 			if ( ! current_user_can( 'create_users' ) ) {	// Just in case.
 
-				// translators: Please ignore - translation uses a different text domain.
-				wp_die( '<h1>' . __( 'You need a higher level of permission.' ) . '</h1>' .
-					// translators: Please ignore - translation uses a different text domain.
-					'<p>' . __( 'Sorry, you are not allowed to create users.' ) . '</p>', 403 );
+				wp_die( '<h1>' . __( 'You need a higher level of permission.', 'wpsso' ) . '</h1>' .
+					'<p>' . __( 'Sorry, you are not allowed to create users.', 'wpsso' ) . '</p>', 403 );
 			}
 
 			$contact_methods = wp_get_user_contact_methods();
@@ -311,35 +305,29 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 			 */
 			if ( empty( $user->user_login ) ) {
 
-				// translators: Please ignore - translation uses a different text domain.
-				$this->errors->add( 'user_login', __( '<strong>Error</strong>: Please enter a username.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: Please enter a username.', 'wpsso' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( isset( $_POST[ 'user_login' ] ) && ! validate_username( $_POST[ 'user_login' ] ) ) {
 
-				// translators: Please ignore - translation uses a different text domain.
-				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is invalid because it uses illegal characters. Please enter a valid username.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is invalid because it uses illegal characters. Please enter a valid username.', 'wpsso' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( username_exists( $user->user_login ) ) {
 
-				// translators: Please ignore - translation uses a different text domain.
-				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is already registered. Please choose another one.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is already registered. Please choose another one.', 'wpsso' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( in_array( strtolower( $user->user_login ), array_map( 'strtolower', $illegal_logins ), $strict = true ) ) {
 
-				// translators: Please ignore - translation uses a different text domain.
-				$this->errors->add( 'invalid_username', __( '<strong>Error</strong>: Sorry, that username is not allowed.' ), array( 'form-field' => 'user_login' ) );
-
+				$this->errors->add( 'invalid_username', __( '<strong>Error</strong>: Sorry, that username is not allowed.', 'wpsso' ), array( 'form-field' => 'user_login' ) );
 			}
 			
 			if ( empty( $user->first_name ) ) {
 
-				$this->errors->add( 'first_name', __( '<strong>Error</strong>: Please enter a first name.' ), array( 'form-field' => 'first_name' ) );
-
+				$this->errors->add( 'first_name', __( '<strong>Error</strong>: Please enter a first name.', 'wpsso' ), array( 'form-field' => 'first_name' ) );
 			}
 			
 			if ( empty( $user->last_name ) ) {
 
-				$this->errors->add( 'last_name', __( '<strong>Error</strong>: Please enter a last name.' ), array( 'form-field' => 'last_name' ) );
+				$this->errors->add( 'last_name', __( '<strong>Error</strong>: Please enter a last name.', 'wpsso' ), array( 'form-field' => 'last_name' ) );
 			}
 
 			/*
@@ -349,15 +337,11 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 				if ( ! is_email( $user->user_email ) ) {
 
-					// translators: Please ignore - translation uses a different text domain.
-					$this->errors->add( 'invalid_email', __( '<strong>Error</strong>: The email address isn&#8217;t correct.' ),
-						array( 'form-field' => 'email' ) );
+					$this->errors->add( 'invalid_email', __( '<strong>Error</strong>: The email address is invalid.', 'wpsso' ), array( 'form-field' => 'email' ) );
 
 				} elseif ( email_exists( $user->user_email ) ) {
 
-					// translators: Please ignore - translation uses a different text domain.
-					$this->errors->add( 'email_exists', __( '<strong>Error</strong>: This email is already registered, please choose another one.' ),
-						array( 'form-field' => 'email' ) );
+					$this->errors->add( 'email_exists', __( '<strong>Error</strong>: This email is already registered, please choose another one.', 'wpsso' ), array( 'form-field' => 'email' ) );
 				}
 			}
 

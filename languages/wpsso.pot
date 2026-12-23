@@ -10177,7 +10177,7 @@ msgid ""
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/messages-info.php:103 lib/users/add-person.php:167
+#: lib/messages-info.php:103 lib/users/add-person.php:163
 msgid "Contact Info"
 msgstr ""
 
@@ -15969,106 +15969,98 @@ msgstr ""
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:50 lib/users/add-person.php:87
-#: lib/users/add-person.php:255
+#: lib/users/add-person.php:49 lib/users/add-person.php:84
+#: lib/users/add-person.php:250
 msgid "You need a higher level of permission."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:52 lib/users/add-person.php:89
-#: lib/users/add-person.php:257
+#: lib/users/add-person.php:50 lib/users/add-person.php:85
+#: lib/users/add-person.php:251
 msgid "Sorry, you are not allowed to create users."
 msgstr ""
 
-#: lib/users/add-person.php:75
+#: lib/users/add-person.php:73
 msgid "Person added."
 msgstr ""
 
-#: lib/users/add-person.php:118
+#: lib/users/add-person.php:114
 msgid "Create a new person for use in Open Graph meta tags and Schema markup."
 msgstr ""
 
-#: lib/users/add-person.php:133
+#: lib/users/add-person.php:129
 msgid "Username"
 msgstr ""
 
-#: lib/users/add-person.php:134 lib/users/add-person.php:147
-#: lib/users/add-person.php:157
+#: lib/users/add-person.php:130 lib/users/add-person.php:143
+#: lib/users/add-person.php:153
 msgid "(required)"
 msgstr ""
 
-#: lib/users/add-person.php:139
+#: lib/users/add-person.php:135
 msgid "Usernames cannot be changed (without a plugin)."
 msgstr ""
 
-#: lib/users/add-person.php:146
+#: lib/users/add-person.php:142
 msgid "First Name"
 msgstr ""
 
-#: lib/users/add-person.php:156
+#: lib/users/add-person.php:152
 msgid "Last Name"
 msgstr ""
 
-#: lib/users/add-person.php:173
+#: lib/users/add-person.php:169
 msgid "Email"
 msgstr ""
 
-#: lib/users/add-person.php:181
+#: lib/users/add-person.php:177
 msgid "Website"
 msgstr ""
 
-#: lib/users/add-person.php:203
+#: lib/users/add-person.php:199
 msgid "About the person"
 msgstr ""
 
-#: lib/users/add-person.php:209
+#: lib/users/add-person.php:205
 msgid "Biographical Info"
 msgstr ""
 
-#: lib/users/add-person.php:218
+#: lib/users/add-person.php:214
 msgid "Add the Person"
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:315
+#: lib/users/add-person.php:308
 msgid "<strong>Error</strong>: Please enter a username."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:320
+#: lib/users/add-person.php:312
 msgid ""
 "<strong>Error</strong>: This username is invalid because it uses illegal "
 "characters. Please enter a valid username."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:325
+#: lib/users/add-person.php:316
 msgid ""
 "<strong>Error</strong>: This username is already registered. Please choose "
 "another one."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:330
+#: lib/users/add-person.php:320
 msgid "<strong>Error</strong>: Sorry, that username is not allowed."
 msgstr ""
 
-#: lib/users/add-person.php:336
+#: lib/users/add-person.php:325
 msgid "<strong>Error</strong>: Please enter a first name."
 msgstr ""
 
-#: lib/users/add-person.php:342
+#: lib/users/add-person.php:330
 msgid "<strong>Error</strong>: Please enter a last name."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:353
-msgid "<strong>Error</strong>: The email address isn&#8217;t correct."
+#: lib/users/add-person.php:340
+msgid "<strong>Error</strong>: The email address is invalid."
 msgstr ""
 
-#. translators: Please ignore - translation uses a different text domain.
-#: lib/users/add-person.php:359
+#: lib/users/add-person.php:344
 msgid ""
 "<strong>Error</strong>: This email is already registered, please choose "
 "another one."
