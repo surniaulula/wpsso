@@ -176,6 +176,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			static $local_fifo = array();
 
+			$user_id = is_numeric( $user_id ) ? (int) $user_id : 0;	// Just in case - cast as integer.
+
 			/*
 			 * Maybe return the array from the local cache.
 			 */
@@ -203,7 +205,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			/*
 			 * Common elements.
 			 */
-			$mod[ 'id' ]          = is_numeric( $user_id ) ? (int) $user_id : 0;	// Cast as integer.
+			$mod[ 'id' ]          = $user_id;	// Already cast as integer.
 			$mod[ 'name' ]        = 'user';
 			$mod[ 'name_transl' ] = _x( 'user', 'module name', 'wpsso' );
 			$mod[ 'obj' ]         =& $this;
@@ -869,6 +871,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function show_about_section( $user_id = 0 ) {
 
+			wp_nonce_field( WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME );
+
 			foreach ( $this->p->cf[ 'opt' ][ 'user_about' ] as $about_key => $about_label ) {
 
 				if ( empty( $this->p->options[ 'plugin_user_about_' . $about_key ] ) ) {
@@ -1023,7 +1027,30 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$do_once[ $user_id ] = true;
 
-			if ( ! $this->user_can_edit( $user_id ) ) {
+			if ( empty( $user_id ) ) {	// Just in case.
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id is empty' );
+				}
+
+				return;
+
+			} elseif ( ! $this->verify_submit_nonce() ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: verify_submit_nonce failed' );
+				}
+
+				return;
+
+			} elseif ( ! $this->user_can_edit( $user_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'exiting early: user id ' . get_current_user_id() . ' cannot edit user id ' . $user_id );
+				}
 
 				return;
 			}

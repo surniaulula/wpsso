@@ -1438,7 +1438,6 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 			foreach ( $tabs as $tab_key => $title ) {
 
 				/*
-				 * See WpssoAmFiltersEdit->filter_mb_sso_edit_appmeta_rows().
 				 * See WpssoBcFiltersEdit->filter_mb_sso_edit_schema_rows().
 				 * See WpssoEditGeneral->filter_mb_sso_edit_general_rows().
 				 * See WpssoEditMedia->filter_mb_sso_edit_media_rows().
@@ -1629,10 +1628,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 				unset( $tabs[ 'prev_oembed' ] );
 			}
 
-			/*
-			 * See WpssoAmFiltersEdit->filter_mb_sso_tabs().
-			 */
-			$filter_name = SucomUtil::sanitize_hookname( 'wpsso_mb_'. $metabox_id . '_tabs', $tabs, $mod );
+			$filter_name = SucomUtil::sanitize_hookname( 'wpsso_mb_'. $metabox_id . '_tabs' );
 
 			if ( $this->p->debug->enabled ) {
 
@@ -1957,9 +1953,8 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 				}
 
 				return false;
-			}
 
-			if ( empty( $_POST[ WPSSO_NONCE_NAME ] ) ) {
+			} elseif ( empty( $_POST[ WPSSO_NONCE_NAME ] ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -1967,9 +1962,8 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 				}
 
 				return false;
-			}
 
-			if ( ! wp_verify_nonce( $_POST[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
+			} elseif ( ! wp_verify_nonce( $_POST[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -2012,7 +2006,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 			/*
 			 * Merge and sanitize the new options.
 			 *
-			 * If no options were changed, then merge and re-sanitize the previous options.
+			 * If no options were changed, WPSSO_META_NAME will be empty, so use and re-sanitize the existing options.
 			 */
 			if ( empty( $_POST[ WPSSO_META_NAME ] ) ) {
 
@@ -3271,34 +3265,31 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 
 			$image_urls = apply_filters( $filter_name, array(), $size_names, $mod[ 'id' ], $mod );
 
-			foreach ( array_unique( $image_urls ) as $num => $url ) {
+			foreach ( array_unique( $image_urls ) as $image_num => $url ) {
 
 				if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
 
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'skipping image #' . $num . ': url "' . $url . '" is invalid' );
+						$this->p->debug->log( 'skipping image #' . $image_num . ': url "' . $url . '" is invalid' );
 					}
 
-				} else {
+				} elseif ( $this->p->util->is_uniq_url( $url, 'image_urls', $mod ) ) {
 
-					if ( $this->p->util->is_uniq_url( $url, 'image_urls', $mod ) ) {
+					if ( $this->p->debug->enabled ) {
 
-						if ( $this->p->debug->enabled ) {
+						$this->p->debug->log( 'adding image url: ' . $url );
+					}
 
-							$this->p->debug->log( 'adding image url: ' . $url );
-						}
+					$mt_single_image = SucomUtil::get_mt_image_seed( $mt_pre );
 
-						$mt_single_image = SucomUtil::get_mt_image_seed( $mt_pre );
+					$mt_single_image[ $mt_pre . ':image:url' ] = $url;
 
-						$mt_single_image[ $mt_pre . ':image:url' ] = $url;
+					$this->p->util->add_image_url_size( $mt_single_image, $mt_pre . ':image' );
 
-						$this->p->util->add_image_url_size( $mt_single_image, $mt_pre . ':image' );
+					if ( $this->p->util->push_max( $mt_images, $mt_single_image, $num ) ) {
 
-						if ( $this->p->util->push_max( $mt_images, $mt_single_image, $num ) ) {
-
-							return $mt_images;
-						}
+						return $mt_images;
 					}
 				}
 			}
@@ -3631,7 +3622,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 *
 		 * Get an element from the metadata options array. Returns null if the array key does not exist.
 		 */
-		public static function get_meta_opts_key( $obj_key, $meta_key, $opts_key ) {
+		public static function get_meta_opts_key( $obj_id, $meta_key, $opts_key ) {
 
 			$md_opts = static::get_meta( $obj_id, $meta_key, $single = true );	// Use static method from child.
 
@@ -3699,7 +3690,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		}
 
 		/*
-		 * Always call this method as staticdelete_meta(), and not selfdelete_meta(), to execute the method via the child
+		 * Always call this method as static delete_meta(), and not selfdelete_meta(), to execute the method via the child
 		 * class instead of the parent class. This method can also be called via $mod[ 'obj' ]delete_meta().
 		 */
 		public static function delete_meta( $obj_id, $meta_key ) {
@@ -3757,7 +3748,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 			return $single ? '' : array();
 		}
 
-		protected static function must_be_extended( $method, $ret_val = null ) {
+		protected static function must_be_extended( $ret_val = null ) {
 
 			$wpsso = Wpsso::get_instance();
 

@@ -14,9 +14,8 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 	class WpssoUsersAddPerson extends WpssoAdmin {
 
-		private $errors     = array();
-		private $messages   = array();
-		private $add_errors = array();
+		private $errors  = null;
+		private $success = array();
 
 		public function __construct( &$plugin, $id, $name, $lib, $ext ) {
 
@@ -59,11 +58,7 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 				$user_id = $this->add_person();
 
-				if ( is_wp_error( $user_id ) ) {
-
-					$this->add_errors = $user_id;
-
-				} else {
+				if ( ! is_wp_error( $user_id ) ) {
 
 					$redirect = add_query_arg( 'update', 'add' );
 
@@ -77,7 +72,7 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 				if ( 'add' === $_GET[ 'update' ] ) {
 
-					$this->messages[] = __( 'Person added.', 'wpsso' );
+					$this->success[] = __( 'Person added.', 'wpsso' );
 				}
 			}
 
@@ -97,10 +92,6 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 			$this->show_notices();
 
 			$contact_methods = wp_get_user_contact_methods();
-
-			$editable_roles = array( 'none' => array( 'name' => _x( '[None]', 'option value', 'wpsso' ) ) ) + array_reverse( get_editable_roles() );
-
-			unset( $editable_roles[ 'person' ] );
 
 			$attr = array();
 
@@ -131,10 +122,9 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 			<?php wp_nonce_field( 'create-user', '_wpnonce_create-user' ); ?>
 
 			<input type="hidden" name="action" value="createuser" />
-			<input type="hidden" name="send_user_notification" value="0" />
-			<input type="hidden" name="pass1" value="" />
-			<input type="hidden" name="pass2" value="" />
-			<input type="hidden" name="send_user_notification" value="0" />
+			<input type="hidden" name="pass1" value="" /><!-- No password for persons -->
+			<input type="hidden" name="pass2" value="" /><!-- No password for persons -->
+			<input type="hidden" name="send_user_notification" value="0" /><!-- Do not send new persons an email -->
 
 			<table class="form-table" role="presentation">
 
@@ -218,7 +208,7 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 					<th><label for="description"><?php _e( 'Biographical Info' ); ?></label></th>
 
-					<td><textarea name="description" id="description" rows="5" cols="30"><?php echo $attr[ 'description' ] ?></textarea></td>
+					<td><textarea name="description" id="description" rows="5" cols="30"><?php echo $attr[ 'description' ]; ?></textarea></td>
 				</tr>
 
 				<?php $this->p->user->show_about_section(); ?>
@@ -234,9 +224,9 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 		private function show_notices() {
 
-			if ( ! empty( $this->errors ) && is_wp_error( $this->errors ) ) {
+			if ( $this->errors instanceof WP_Error && $this->errors->has_errors() ) {
 
-				echo '<div class="error">';
+				echo '<div id="errors" class="error notice">';
 				echo '<ul>';
 
 				foreach ( $this->errors->get_error_messages() as $err ) {
@@ -248,21 +238,11 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 				echo '</div>';
 			}
 
-			if ( ! empty( $this->messages ) ) {
+			if ( ! empty( $this->success ) ) {
 
-				foreach ( $this->messages as $msg ) {
+				foreach ( $this->success as $msg ) {
 
 					echo '<div id="message" class="updated notice is-dismissible"><p>' . $msg . '</p></div>';
-				}
-			}
-
-			if ( ! empty( $this->add_errors ) && is_wp_error( $this->add_errors ) ) {
-
-				foreach ( $this->add_errors->get_error_messages() as $message ) {
-
-					echo '<div class="error">';
-					echo '<p>' . $message . '</p>';
-					echo '</div>';
 				}
 			}
 		}
@@ -291,11 +271,9 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 			$user->user_pass = wp_generate_password( $length = 24, $special_chars = true, $extra_special_chars = false );
 
-			$user->first_name = isset( $_POST[ 'first_name' ] ) ?
-				$user->first_name = sanitize_text_field( $_POST[ 'first_name' ] ) : '';
+			$user->first_name = isset( $_POST[ 'first_name' ] ) ? $user->first_name = sanitize_text_field( $_POST[ 'first_name' ] ) : '';
 
-			$user->last_name = isset( $_POST[ 'last_name' ] ) ?
-				$user->last_name = sanitize_text_field( $_POST[ 'last_name' ] ) : '';
+			$user->last_name = isset( $_POST[ 'last_name' ] ) ? $user->last_name = sanitize_text_field( $_POST[ 'last_name' ] ) : '';
 
 			$user->role = 'person';
 
@@ -316,8 +294,7 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 					$user->user_url : 'http://' . $user->user_url;
 			}
 
-			$user->description = isset( $_POST[ 'description' ] ) ?
-				$user->description = trim( $_POST[ 'description' ] ) : '';
+			$user->description = isset( $_POST[ 'description' ] ) ? $user->description = trim( $_POST[ 'description' ] ) : '';
 
 			foreach ( $contact_methods as $method => $name ) {
 
@@ -327,7 +304,7 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 				}
 			}
 
-			$errors = new WP_Error();
+			$this->errors = new WP_Error();
 
 			/*
 			 * Check the user login.
@@ -335,22 +312,34 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 			if ( empty( $user->user_login ) ) {
 
 				// translators: Please ignore - translation uses a different text domain.
-				$errors->add( 'user_login', __( '<strong>Error</strong>: Please enter a username.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: Please enter a username.' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( isset( $_POST[ 'user_login' ] ) && ! validate_username( $_POST[ 'user_login' ] ) ) {
 
 				// translators: Please ignore - translation uses a different text domain.
-				$errors->add( 'user_login', __( '<strong>Error</strong>: This username is invalid because it uses illegal characters. Please enter a valid username.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is invalid because it uses illegal characters. Please enter a valid username.' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( username_exists( $user->user_login ) ) {
 
 				// translators: Please ignore - translation uses a different text domain.
-				$errors->add( 'user_login', __( '<strong>Error</strong>: This username is already registered. Please choose another one.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'user_login', __( '<strong>Error</strong>: This username is already registered. Please choose another one.' ), array( 'form-field' => 'user_login' ) );
 
 			} elseif ( in_array( strtolower( $user->user_login ), array_map( 'strtolower', $illegal_logins ), $strict = true ) ) {
 
 				// translators: Please ignore - translation uses a different text domain.
-				$errors->add( 'invalid_username', __( '<strong>Error</strong>: Sorry, that username is not allowed.' ), array( 'form-field' => 'user_login' ) );
+				$this->errors->add( 'invalid_username', __( '<strong>Error</strong>: Sorry, that username is not allowed.' ), array( 'form-field' => 'user_login' ) );
+
+			}
+			
+			if ( empty( $user->first_name ) ) {
+
+				$this->errors->add( 'first_name', __( '<strong>Error</strong>: Please enter a first name.' ), array( 'form-field' => 'first_name' ) );
+
+			}
+			
+			if ( empty( $user->last_name ) ) {
+
+				$this->errors->add( 'last_name', __( '<strong>Error</strong>: Please enter a last name.' ), array( 'form-field' => 'last_name' ) );
 			}
 
 			/*
@@ -361,25 +350,28 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 				if ( ! is_email( $user->user_email ) ) {
 
 					// translators: Please ignore - translation uses a different text domain.
-					$errors->add( 'invalid_email', __( '<strong>Error</strong>: The email address isn&#8217;t correct.' ),
+					$this->errors->add( 'invalid_email', __( '<strong>Error</strong>: The email address isn&#8217;t correct.' ),
 						array( 'form-field' => 'email' ) );
 
 				} elseif ( email_exists( $user->user_email ) ) {
 
 					// translators: Please ignore - translation uses a different text domain.
-					$errors->add( 'email_exists', __( '<strong>Error</strong>: This email is already registered, please choose another one.' ),
+					$this->errors->add( 'email_exists', __( '<strong>Error</strong>: This email is already registered, please choose another one.' ),
 						array( 'form-field' => 'email' ) );
 				}
 			}
 
-			if ( $errors->has_errors() ) {
+			if ( $this->errors->has_errors() ) {
 
-				return $errors;
+				return $this->errors;
 			}
 
 			$user_id = wp_insert_user( $user );
 
-			$this->p->user->save_about_section( $user_id );
+			if ( ! is_wp_error( $user_id ) ) {	// Just in case - make sure the insert is successful.
+
+				$this->p->user->save_about_section( $user_id );
+			}
 
 			return $user_id;
 		}
