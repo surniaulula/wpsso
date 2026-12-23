@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.2-dev.4\n"
+"Project-Id-Version: WPSSO Core 22.10.2-rc.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1803 lib/user.php:1894
-#: lib/user.php:2024
+#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1805 lib/user.php:1896
+#: lib/user.php:2026
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -15916,56 +15916,56 @@ msgstr ""
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1680
+#: lib/user.php:1682
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1730 lib/user.php:1805
+#: lib/user.php:1732 lib/user.php:1807
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1738
+#: lib/user.php:1740
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1778
+#: lib/user.php:1780
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1815 lib/user.php:1906 lib/util-cache.php:378
+#: lib/user.php:1817 lib/user.php:1908 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1816
+#: lib/user.php:1818
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1850
+#: lib/user.php:1852
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1851 lib/user.php:1952
+#: lib/user.php:1853 lib/user.php:1954
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1867 lib/user.php:1896
+#: lib/user.php:1869 lib/user.php:1898
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1875
+#: lib/user.php:1877
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1907
+#: lib/user.php:1909
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1951
+#: lib/user.php:1953
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

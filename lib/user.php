@@ -1543,7 +1543,9 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				if ( false === $user_id ) {
 
 					$users_args = array(
-						'role__not_in' => 'subscriber',	// Include all roles except subscribers.
+						'role__not_in' => array(	// Include all roles except subscribers.
+							'subscriber',
+						),
 						'order'        => 'DESC',	// Newest user first.
 						'orderby'      => 'ID',
 						'meta_key'     => $meta_key,	// The meta_key in the wp_usermeta table.
