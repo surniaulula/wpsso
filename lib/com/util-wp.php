@@ -450,6 +450,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			} elseif ( is_admin() ) {
 
 				$screen_base = self::get_screen_base();
+				$self_base   = isset( $_SERVER[ 'PHP_SELF' ] ) ? basename( $_SERVER[ 'PHP_SELF' ], '.php' ) : '';
 
 				if ( $screen_base === 'post' ) {
 
@@ -461,7 +462,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 					$is_post_page = true;
 
-				} elseif ( 'post-new' === basename( $_SERVER[ 'PHP_SELF' ], '.php' ) ) {
+				} elseif ( 'post-new' === $self_base ) {
 
 					$is_post_page = true;
 				}
@@ -500,7 +501,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 					$archive_slug = $post_type_obj->has_archive;
 
-					if ( true === $archive_slug ) {
+					if ( true === $archive_slug && isset( $post_type_obj->rewrite[ 'slug' ] ) ) {
 
 						$archive_slug = $post_type_obj->rewrite[ 'slug' ];
 					}
@@ -589,7 +590,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				return $local_cache[ $term_id ][ $tax_slug ];
 
 			} elseif ( ! isset( $local_cache[ $term_id ] ) ) {
-			
+
 				$local_cache[ $term_id ] = array();
 			}
 
@@ -640,6 +641,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			} elseif ( is_admin() ) {
 
 				$screen_base = self::get_screen_base();
+				$self_base   = isset( $_SERVER[ 'PHP_SELF' ] ) ? basename( $_SERVER[ 'PHP_SELF' ], '.php' ) : '';
 
 				if ( false !== $screen_base ) {
 
@@ -655,8 +657,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 							break;
 					}
 
-				} elseif ( '' !== self::get_request_value( 'user_id' ) ||	// Called too early for screen.
-					'profile' === basename( $_SERVER[ 'PHP_SELF' ], '.php' ) ) {
+				} elseif ( '' !== self::get_request_value( 'user_id' ) || 'profile' === $self_base ) {	// Called too early for screen.
 
 					$is_user_page = true;
 				}
@@ -693,21 +694,21 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 		public static function sitemaps_enabled() {
 
-			static $locale_cache = null;
+			static $local_cache = null;
 
-			if ( null !== $locale_cache ) {
+			if ( null !== $local_cache ) {
 
-				return $locale_cache;
+				return $local_cache;
 			}
 
 			global $wp_sitemaps;
 
-			if ( is_callable( array( $wp_sitemaps, 'sitemaps_enabled' ) ) ) {	// Since WP v5.5.
+			if ( is_object( $wp_sitemaps ) && is_callable( array( $wp_sitemaps, 'sitemaps_enabled' ) ) ) {
 
-				return $locale_cache = (bool) $wp_sitemaps->sitemaps_enabled();
+				return $local_cache = (bool) $wp_sitemaps->sitemaps_enabled();
 			}
 
-			return $locale_cache = false;
+			return $local_cache = false;
 		}
 
 		/*
@@ -1159,7 +1160,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 					self::sort_objects_by_label( $taxonomies );
 
-				} else asort( $post_types );
+				} else asort( $taxonomies );
 			}
 
 			return apply_filters( 'sucom_get_taxonomies', $taxonomies, $output, $args );
@@ -1327,7 +1328,10 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		 */
 		public static function get_users_names( $role = '', $blog_id = null, $limit = null ) {
 
-			static $offset = null;
+			static $last_offset  = null;
+			static $last_role    = null;
+			static $last_blog_id = null;
+			static $last_limit   = null;
 
 			if ( empty( $blog_id ) ) {
 
@@ -1336,7 +1340,17 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 			if ( is_numeric( $limit ) ) {
 
-				$offset = null === $offset ? 0 : $offset + $limit;
+				/*
+				 * Make sure the arguments have not changed when setting an offset.
+				 */
+				if ( ( null !== $last_role && $last_role !== $role ) ||
+					( null !== $last_blog_id && $last_blog_id !== $blog_id ) ||
+					( null !== $last_limit && $last_limit !== $limit ) ) $last_offset = null;
+
+				$last_offset  = null === $last_offset ? 0 : $last_offset + $limit;
+				$last_role    = $role;
+				$last_blog_id = $blog_id;
+				$last_limit   = $limit;
 			}
 
 			/*
@@ -1344,12 +1358,12 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			 */
 			$user_args = array(
 				'blog_id' => $blog_id,
-				'offset'  => null === $offset ? '' : $offset,	// Default value should be an empty string.
-				'number'  => null === $limit ? '' : $limit,	// Default value should be an empty string.
-				'order'   => 'ASC',	// Sort alphabetically by display name.
+				'offset'  => null === $last_offset ? '' : $last_offset,	// Default value should be an empty string.
+				'number'  => null === $limit ? '' : $limit,		// Default value should be an empty string.
+				'order'   => 'ASC',					// Sort alphabetically by display name.
 				'orderby' => 'display_name',
 				'role'    => $role,
-				'fields'  => array(	// Save memory and return only specific fields.
+				'fields'  => array(					// Save memory and return only specific fields.
 					'ID',
 					'display_name',
 				)
@@ -1365,11 +1379,11 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				$users_names[ $user_obj->ID ] = $user_obj->display_name;
 			}
 
-			if ( null !== $offset ) {	// Null, 0, or multiple of $limit integer.
+			if ( null !== $last_offset ) {	// Null, 0, or multiple of $limit integer.
 
 				if ( empty( $users_names ) ) {
 
-					$offset = null;	// Allow the next call to start fresh.
+					$last_offset = null;	// Allow the next call to start fresh.
 
 					return false;	// Break the calling while loop.
 				}
@@ -1386,7 +1400,10 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		 */
 		public static function get_users_ids( $blog_id = null, $role = '', $limit = null ) {
 
-			static $offset = null;
+			static $last_offset = null;
+			static $last_role    = null;
+			static $last_blog_id = null;
+			static $last_limit   = null;
 
 			if ( empty( $blog_id ) ) {
 
@@ -1395,17 +1412,27 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 			if ( is_numeric( $limit ) ) {
 
-				$offset = null === $offset ? 0 : $offset + $limit;
+				/*
+				 * Make sure the arguments have not changed when setting an offset.
+				 */
+				if ( ( null !== $last_role && $last_role !== $role ) ||
+					( null !== $last_blog_id && $last_blog_id !== $blog_id ) ||
+					( null !== $last_limit && $last_limit !== $limit ) ) $last_offset = null;
+
+				$last_offset  = null === $last_offset ? 0 : $last_offset + $limit;
+				$last_role    = $role;
+				$last_blog_id = $blog_id;
+				$last_limit   = $limit;
 			}
 
 			$user_args  = array(
 				'blog_id' => $blog_id,
-				'offset'  => null === $offset ? '' : $offset,	// Default value should be an empty string.
-				'number'  => null === $limit ? '' : $limit,	// Default value should be an empty string.
-				'order'   => 'DESC',	// Newest users first.
+				'offset'  => null === $last_offset ? '' : $last_offset,	// Default value should be an empty string.
+				'number'  => null === $limit ? '' : $limit,		// Default value should be an empty string.
+				'order'   => 'DESC',					// Newest users first.
 				'orderby' => 'ID',
 				'role'    => $role,
-				'fields'  => array(	// Save memory and return only specific fields.
+				'fields'  => array(					// Save memory and return only specific fields.
 					'ID',
 				)
 			);
@@ -1420,11 +1447,11 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				$users_ids[] = $user_obj->ID;
 			}
 
-			if ( null !== $offset ) {	// Null, 0, or multiple of $limit integer.
+			if ( null !== $last_offset ) {	// Null, 0, or multiple of $limit integer.
 
 				if ( empty( $users_ids ) ) {
 
-					$offset = null;	// Allow the next call to start fresh.
+					$last_offset = null;	// Allow the next call to start fresh.
 
 					return false;	// Break the calling while loop.
 				}
@@ -2190,22 +2217,45 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			 * Returns (bool|mixed) false on failure to retrieve contents or the cache contents on success.
 			 *
 			 * $found (bool) Whether the key was found in the cache (passed by reference) - disambiguates a return of false.
+			 *
+			 * Example:
+			 *
+			 * $metadata = Array (
+			 *	[_wpsso_head_info_is_noindex] => Array (
+			 *		[0] => none
+			 *	)
+			 * )
 			 */
 			$found = null;
 
 			$metadata = wp_cache_get( $obj_id, $meta_type . '_meta', $force = false, $found );
 
-			if ( $found ) return $metadata;
+			if ( $found ) {
+
+				return $metadata;
+			}
 
 			/*
 			 * $meta_type (string) Type of object metadata is for. Accepts 'post', 'comment', 'term', 'user',
 			 * or any other object type with an associated meta table.
 			 *
 			 * Returns (array|false) metadata cache for the specified objects, or false on failure.
+			 *
+			 * The returned array includes an additional array dimension with $obj_id as an elememt.
+			 *
+			 * Example:
+			 *
+			 * $metadata = Array (
+			 *	[1031] => Array (
+			 *		[_wpsso_head_info_is_noindex] => Array (
+			 *			[0] => none
+			 *		)
+			 *	)
+			 * )
 			 */
 			$metadata = update_meta_cache( $meta_type, array( $obj_id ) );
 
-			return $metadata[ $obj_id ];
+			return isset( $metadata[ $obj_id ] ) ? $metadata[ $obj_id ] : array();
 		}
 
 		/*
@@ -2370,6 +2420,10 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		/*
 		 * RAW UNFILTERED METHODS:
 		 *
+		 * Some of these "raw" methods duplicate existing WordPress functions, but without applying/doing their
+		 * filters/actions, while others are too complex and must save/restore filters/actions before/after calling
+		 * WordPress functions. 
+		 *
 		 *	raw_update_post()
 		 *	raw_update_post_title()
 		 *	raw_update_post_title_content()
@@ -2412,9 +2466,11 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				$args[ $field ] = sanitize_post_field( $field, $value, $post_id, $context = 'db' );
 			}
 
-			$wpdb->update( $wpdb->posts, $args, $where );
+			$ret = $wpdb->update( $wpdb->posts, $args, $where );
 
 			clean_post_cache( $post_id );
+
+			return $ret;
 		}
 
 		public static function raw_update_post_title( $post_id, $post_title ) {
@@ -2427,7 +2483,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				'post_name'  => $post_name,
 			);
 
-			self::raw_update_post( $post_id, $args );
+			return self::raw_update_post( $post_id, $args );
 		}
 
 		public static function raw_update_post_title_content( $post_id, $post_title, $post_content ) {
@@ -2442,14 +2498,14 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 				'post_content' => $post_content,
 			);
 
-			self::raw_update_post( $post_id, $args );
+			return self::raw_update_post( $post_id, $args );
 		}
 
 		public static function raw_metadata_exists( $meta_type, $obj_id, $meta_key ) {
 
 			$metadata = self::get_update_meta_cache( $obj_id, $meta_type );
 
-			return isset( $metadata[ $obj_id ][ $meta_key ] ) ? true : false;
+			return isset( $metadata[ $meta_key ] ) ? true : false;
 		}
 
 		/*
@@ -2742,63 +2798,68 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		}
 
 		/*
-		 * Temporarily removes filter and action hooks before calling add_option(), delete_option(), get_option(), and
+		 * Temporarily remove all filter and action hooks before calling add_option(), delete_option(), get_option(), and
 		 * update_option().
 		 */
 		public static function raw_do_option( $action, $opt_name, $value = null, $default = false, $autoload = null ) {
 
 			global $wp_filter, $wp_actions;
 
-			$saved_filter  = $wp_filter;	// Save filters.
-			$saved_actions = $wp_actions;	// Save actions.
+			$saved_filter  = $wp_filter;	// Save all filters.
+			$saved_actions = $wp_actions;	// Save all actions.
 
-			$wp_filter  = array();	// Remove all filters.
-			$wp_actions = array();	// Remove all actions.
+			$wp_filter  = array();		// Temporarily remove all filters.
+			$wp_actions = array();		// Temporarily remove all actions.
 
 			$success   = null;
 			$old_value = $default;
 
-			switch( $action ) {
+			try {
 
-				case 'add':
-				case 'add_option':
-				case 'raw_add_option':
+				switch( $action ) {
+	
+					case 'add':
+					case 'add_option':
+					case 'raw_add_option':
+	
+						$success = add_option( $opt_name, $value, $deprecated = '', $autoload );
+	
+						break;
+	
+					case 'delete':
+					case 'delete_option':
+					case 'raw_delete_option':
+	
+						$success = delete_option( $opt_name );
+	
+						break;
+	
+					case 'get':
+					case 'get_option':
+					case 'raw_get_option':
+	
+						$success = get_option( $opt_name, $default );
+	
+						break;
+	
+					case 'update':
+					case 'update_option':
+					case 'raw_update_option':
+	
+						$old_value = get_option( $opt_name, $default );
+	
+						$success = update_option( $opt_name, $value, $autoload );
+	
+						break;
+				}
 
-					$success = add_option( $opt_name, $value, $deprecated = '', $autoload );
+			} finally {
+	
+				$wp_filter  = $saved_filter;	// Restore all filters.
+				$wp_actions = $saved_actions;	// Restore all actions.
 
-					break;
-
-				case 'delete':
-				case 'delete_option':
-				case 'raw_delete_option':
-
-					$success = delete_option( $opt_name );
-
-					break;
-
-				case 'get':
-				case 'get_option':
-				case 'raw_get_option':
-
-					$success = get_option( $opt_name, $default );
-
-					break;
-
-				case 'update':
-				case 'update_option':
-				case 'raw_update_option':
-
-					$old_value = get_option( $opt_name, $default );
-
-					$success = update_option( $opt_name, $value, $autoload );
-
-					break;
+				unset( $saved_filter, $saved_actions );
 			}
-
-			$wp_filter  = $saved_filter;	// Restore filters.
-			$wp_actions = $saved_actions;	// Restore actions.
-
-			unset( $saved_filter, $saved_actions );
 
 			switch( $action ) {
 

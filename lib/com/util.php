@@ -957,7 +957,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			if ( $decode ) $symbol = self::decode_html( $symbol );
 
-			if ( $symbol === '$' ) return 'USD';
+			if ( $symbol === '$' ) return 'USD';	// Optimize and check the most frequent symbol first.
 
 			if ( ! class_exists( 'SucomCurrencies' ) ) {
 
@@ -970,7 +970,10 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			unset( $currencies_by_abbrev );
 
-			return isset( $currencies_by_symbol[ $symbol ] ) ? $currencies_by_symbol[ $symbol ] : false;
+			/*
+			 * If we can't match the currency symbol, then return the provided default value.
+			 */
+			return isset( $currencies_by_symbol[ $symbol ] ) ? $currencies_by_symbol[ $symbol ] : $default;
 		}
 
 		/*
@@ -1008,13 +1011,27 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 *	maybe_iso8601_to_seconds()
 		 *	sprintf_date_time()
 		 */
-		public static function format_human_bytes( $bytes, $dec = 2, $sep = ' ' ) {
+		public static function format_human_bytes( $bytes, $dec = 2, $sep = ' ' ) { 
 
-			$size = array( 'B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB' );
+			if ( ! is_numeric( $bytes ) ) { 
 
-			$factor = floor( ( strlen( $bytes ) - 1 ) / 3 );
+				return '';
+			}
 
-			return sprintf( "%.{$dec}f{$sep}%s", $bytes / pow( 1024, $factor ), $size[ $factor ] );
+			$bytes = (float) $bytes;
+
+			if ( $bytes <= 0 ) {
+
+				return sprintf( "%.{$dec}f{$sep}%s", 0, 'B' );
+			}
+
+			$units    = array( 'B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB' );
+			$max_idx  = count( $units ) - 1;
+			$factor   = (int) floor( log( $bytes, 1024 ) );
+			$factor   = max( 0, min( $factor, $max_idx ) );
+			$decimals = max( 0, (int) $dec );
+
+			return sprintf( "%.{$decimals}f{$sep}%s", $bytes / ( 1024 ** $factor ), $units[ $factor ] );
 		}
 
 		/*
@@ -1044,7 +1061,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 				return $local_cache;
 			}
 
-			if ( function_exists( wp_timezone_string() ) ) {
+			if ( function_exists( 'wp_timezone_string' ) ) {
 
 				return $local_cache = wp_timezone_string();
 			}
@@ -1966,7 +1983,6 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 *	decode_utf8()
 		 *	encode_html_emoji()
 		 *	decode_url_add_query()
-		 *	encode_utf8()
 		 *	esc_url_encode()
 		 *	explode_csv()
 		 *	get_bool()
@@ -2088,24 +2104,6 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			}
 
 			return $content;
-		}
-
-		public static function encode_utf8( $decoded ) {
-
-			$encoded = $decoded;
-
-			if ( function_exists( 'mb_detect_encoding' ) ) {	// Just in case.
-
-				if ( mb_detect_encoding( $decoded, 'UTF-8') !== 'UTF-8' ) {
-
-					if ( function_exists( 'utf8_encode' ) ) {
-
-						$encoded = utf8_encode( $decoded );
-					}
-				}
-			}
-
-			return $encoded;
 		}
 
 		public static function esc_url_encode( $url, $esc_url = true ) {
@@ -2457,7 +2455,9 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			 * have been replaced with literal characters, and wp_strip_all_tags() strips all HTML tags including
 			 * 'script' and 'style' (and their content). 
 			 */
-			$stripped_url = wp_strip_all_tags( rawurldecode( $base_url . $_SERVER[ 'REQUEST_URI' ] ) );
+			$request_uri  = isset( $_SERVER[ 'REQUEST_URI' ] ) ? $_SERVER[ 'REQUEST_URI' ] : '';
+
+			$stripped_url = wp_strip_all_tags( rawurldecode( $base_url . $request_uri ) );
 
 			if ( $clean_args ) {	// Remove tracking and advertising query args.
 

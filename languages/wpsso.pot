@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.2\n"
+"Project-Id-Version: WPSSO Core 22.10.3-dev.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -6171,7 +6171,7 @@ msgid "Schema Type Select"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:608
-#: lib/page.php:179 lib/pro/admin/advanced.php:528
+#: lib/page.php:163 lib/pro/admin/advanced.php:528
 #: lib/std/admin/advanced.php:511
 msgctxt "toolbar menu title"
 msgid "Validators"
@@ -7012,21 +7012,21 @@ msgctxt "metabox tab"
 msgid "Validators"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1975
+#: lib/abstract/wp-meta.php:1988
 msgid "Nonce token validation failed for the submitted form (update ignored)."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2284
+#: lib/abstract/wp-meta.php:2297
 msgid "Another review cannot be the subject of a review."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2286 lib/abstract/wp-meta.php:2299
+#: lib/abstract/wp-meta.php:2299 lib/abstract/wp-meta.php:2312
 msgid ""
 "Please select a Schema type for the review subject that describes the "
 "subject being reviewed."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2297
+#: lib/abstract/wp-meta.php:2310
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr ""
 
@@ -7609,7 +7609,7 @@ msgctxt "module name"
 msgid "comment"
 msgstr ""
 
-#: lib/comment.php:474
+#: lib/comment.php:477
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
@@ -9554,23 +9554,23 @@ msgstr ""
 msgid "API key missing."
 msgstr ""
 
-#: lib/head.php:465
+#: lib/head.php:470
 msgid "adding open graph meta tags"
 msgstr ""
 
-#: lib/head.php:474
+#: lib/head.php:479
 msgid "adding twitter card meta tags"
 msgstr ""
 
-#: lib/head.php:483
+#: lib/head.php:488
 msgid "adding meta name meta tags"
 msgstr ""
 
-#: lib/head.php:492
+#: lib/head.php:497
 msgid "adding link relation tags"
 msgstr ""
 
-#: lib/head.php:512
+#: lib/head.php:517
 msgid "adding schema json-ld markup"
 msgstr ""
 
@@ -11369,8 +11369,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1805 lib/user.php:1896
-#: lib/user.php:2026
+#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1831 lib/user.php:1922
+#: lib/user.php:2052
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -14829,15 +14829,15 @@ msgctxt "option value"
 msgid "Daily archive for %%query_month%% %%query_day%%, %%query_year%%."
 msgstr ""
 
-#: lib/page.php:1092 lib/util-inline.php:469
+#: lib/page.php:1079 lib/util-inline.php:469
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: lib/page.php:1096
+#: lib/page.php:1083
 msgid "Page %1$d"
 msgstr ""
 
-#: lib/page.php:2347
+#: lib/page.php:2334
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] ""
@@ -14997,7 +14997,7 @@ msgstr ""
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2126
+#: lib/post.php:2104
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15859,7 +15859,7 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:1024
+#: lib/term.php:990
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
@@ -15916,56 +15916,56 @@ msgstr ""
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1682
+#: lib/user.php:1685
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1732 lib/user.php:1807
+#: lib/user.php:1758 lib/user.php:1833
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1740
+#: lib/user.php:1766
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1780
+#: lib/user.php:1806
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1817 lib/user.php:1908 lib/util-cache.php:378
+#: lib/user.php:1843 lib/user.php:1934 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1818
+#: lib/user.php:1844
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1852
+#: lib/user.php:1878
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1853 lib/user.php:1954
+#: lib/user.php:1879 lib/user.php:1980
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1869 lib/user.php:1898
+#: lib/user.php:1895 lib/user.php:1924
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1877
+#: lib/user.php:1903
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1909
+#: lib/user.php:1935
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1953
+#: lib/user.php:1979
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

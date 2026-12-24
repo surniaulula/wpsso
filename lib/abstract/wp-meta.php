@@ -1925,7 +1925,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		}
 
 		/*
-		 * Check user capability for the comment, post, term, or user id.
+		 * Check user edit capability for the comment, post, term, or user id.
 		 *
 		 * Extended by WpssoComment->user_can_edit( $comment_id, $rel = false );
 		 * Extended by WpssoPost->user_can_edit( $post_id, $rel = false );
@@ -1933,6 +1933,19 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		 * Extended by WpssoUser->user_can_edit( $user_id, $rel = false );
 		 */
 		public function user_can_edit( $obj_id, $rel = false ) {
+
+			return self::must_be_extended( $ret_val = false );	// Return false by default.
+		}
+
+		/*
+		 * Return user edit capability for the comment, post, term, or user id.
+		 *
+		 * Extended by WpssoComment->user_can_edit( $comment_id, $rel = false );
+		 * Extended by WpssoPost->user_can_edit( $post_id, $rel = false );
+		 * Extended by WpssoTerm->user_can_edit( $term_id, $term_tax_id = false );
+		 * Extended by WpssoUser->user_can_edit( $user_id, $rel = false );
+		 */
+		public function get_user_can_edit_capability( $post_id, $rel = false ) {
 
 			return self::must_be_extended( $ret_val = false );	// Return false by default.
 		}

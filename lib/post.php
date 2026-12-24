@@ -2071,70 +2071,95 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		 */
 		public function user_can_edit( $post_id, $rel = false ) {
 
+			if ( $capability = $this->get_user_can_edit_capability( $post_id, $rel ) ) {
+
+				if ( current_user_can( $capability, $post_id ) ) {
+
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'current user can ' . $capability . ' post id ' . $post_id );
+					}
+
+					return true;
+				}
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$post_type = $post_id ? get_post_type( $post_id ) : null;
+
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
+					' for ' . SucomUtil::get_bool_string( $post_type ) . ' id ' . SucomUtil::get_bool_string( $post_id ) );
+			}
+
+			if ( ! empty( $post_id ) ) {
+
+				if ( $post_type = get_post_type( $post_id ) ) {
+
+					/*
+					 * Add notice only if the admin notices have not already been shown.
+					 */
+					if ( $this->p->notice->is_admin_pre_notices() ) {
+
+						$this->p->notice->err( sprintf( __( 'Insufficient privileges to edit %1$s ID %2$s.', 'wpsso' ), $post_type, $post_id ) );
+					}
+				}
+			}
+
+			return false;
+		}
+
+		public function get_user_can_edit_capability( $post_id, $rel = false ) {
+
+			$capability = false;
+
 			if ( empty( $post_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: empty post id provided.' );
+					$this->p->debug->log( 'no post id provided' );
 				}
-
-				return false;
 
 			} elseif ( ! $post_type = get_post_type( $post_id ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: no post type for post id ' . $post_id );
+					$this->p->debug->log( 'no post type returned for post id ' . $post_id );
 				}
 
-				return false;
-			}
+			} else {
 
-			switch ( $post_type ) {
+				switch ( $post_type ) {
 
-				case 'page':
-				case 'post':
+					case 'page':
+					case 'post':
 
-					$capability = 'edit_' . $post_type;	// Use default singular capability name.
+						$capability = 'edit_' . $post_type;	// Use default singular capability name.
 
-					break;
+						break;
 
-				case 'product':		// WooCommerce post type.
-				case 'shop_order':	// WooCommerce post type.
+					case 'product':		// WooCommerce post type.
+					case 'shop_order':	// WooCommerce post type.
 
-					$capability = 'edit_' . $post_type . 's';	// Use plural capability name.
+						$capability = 'edit_' . $post_type . 's';	// Use plural capability name.
 
-					break;
+						break;
 
-				default:
+					default:
 
-					$capability = 'edit_post';
-			}
+						$capability = 'edit_post';
 
-			if ( ! current_user_can( $capability, $post_id ) ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for post id ' . $post_id );
+						break;
 				}
-
-				/*
-				 * Add notice only if the admin notices have not already been shown.
-				 */
-				if ( $this->p->notice->is_admin_pre_notices() ) {
-
-					$this->p->notice->err( sprintf( __( 'Insufficient privileges to edit %1$s ID %2$s.', 'wpsso' ), $post_type, $post_id ) );
-				}
-
-				return false;
 			}
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'current user can edit post id ' . $post_id );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
+					' for post id ' . SucomUtil::get_bool_string( $post_id ) );
 			}
 
-			return true;
+			return $capability;
 		}
 
 		public function get_mt_reviews( $post_id, $rating_meta = 'rating', $worst_rating = 1, $best_rating = 5 ) {
@@ -2705,7 +2730,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 		}
 
 		/*
-		 * Returns the first taxonomy term ID, , or false if a term for the $tax_slug is not found.
+		 * Returns the first taxonomy term ID, or false if a term for the $tax_slug is not found.
 		 */
 		public function get_default_term_id( array $mod, $tax_slug = 'category' ) {
 

@@ -1021,7 +1021,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			static $do_once = array();	// Just in case - prevent recursion or saving more than once.
 
 			if ( isset( $do_once[ $user_id ] ) ) {
-			
+
 				return;
 			}
 
@@ -1160,29 +1160,29 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			if ( is_array( $contact_methods ) ) {
 
 				foreach ( $contact_methods as $cm_id => $cm_label ) {
-	
+
 					$url = $this->get_author_meta( $user_id, $cm_id );
-	
+
 					if ( empty( $url ) ) {
-	
+
 						continue;
-	
+
 					} elseif ( $cm_id === $this->p->options[ 'plugin_cm_twitter_name' ] ) {	// Convert twitter name to url.
-	
+
 						$url = 'https://twitter.com/' . SucomUtil::sanitize_twitter_name( $url, $add_at = false );
 					}
-	
+
 					if ( false === filter_var( $url, FILTER_VALIDATE_URL ) ) {	// Just in case.
-	
+
 						if ( $this->p->debug->enabled ) {
-	
+
 							$this->p->debug->log( 'skipping ' . $cm_id . ': url "' . $url . '" is invalid' );
 						}
-	
+
 					} else $user_sameas[] = $url;
 				}
 			}
-	
+
 			return $user_sameas;
 		}
 
@@ -1656,23 +1656,26 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 */
 		public function user_can_edit( $user_id, $rel = false ) {
 
-			$capability = 'edit_user';	// Required to edit other users or to edit the current user's own profile.
+			if ( $capability = $this->get_user_can_edit_capability( $user_id, $rel ) ) {
 
-			if ( empty( $user_id ) ) {
+				if ( current_user_can( $capability, $user_id ) ) {
 
-				if ( $this->p->debug->enabled ) {
+					if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: empty user id provided.' );
+						$this->p->debug->log( 'current user can ' . $capability . ' user id ' . $user_id );
+					}
+
+					return true;
 				}
+			}
 
-				return false;
+			if ( $this->p->debug->enabled ) {
 
-			} elseif ( ! current_user_can( $capability, $user_id ) ) {
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
+					' for user id ' . SucomUtil::get_bool_string( $user_id ) );
+			}
 
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for user id ' . $user_id );
-				}
+			if ( ! empty( $user_id ) ) {
 
 				/*
 				 * Add notice only if the admin notices have not already been shown.
@@ -1681,11 +1684,34 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 					$this->p->notice->err( sprintf( __( 'Insufficient privileges to edit user ID %1$s.', 'wpsso' ), $user_id ) );
 				}
-
-				return false;
 			}
 
-			return true;
+			return false;
+		}
+
+		public function get_user_can_edit_capability( $user_id, $rel = false ) {
+
+			$capability = false;
+
+			if ( empty( $user_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no user id provided' );
+				}
+
+			} else {
+
+				$capability = 'edit_user';	// Required to edit other users or to edit the current user's own profile.
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
+					' for user id ' . SucomUtil::get_bool_string( $user_id ) );
+			}
+
+			return $capability;
 		}
 
 		/*
@@ -1985,7 +2011,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			$user_obj = get_user_by( 'ID', $user_id );
 
 			if ( $user_obj instanceof WP_User ) {	// Just in case.
-			
+
 				if ( in_array( $role, $user_obj->roles ) ) {
 
 					$user_obj->remove_role( $role );	// Method does not return anything - assume it worked.
@@ -2025,7 +2051,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			$role_label_transl = _x( 'Person', 'user role', 'wpsso' );
 			$role_view         = add_query_arg( 'role', 'person', admin_url( 'users.php' ) );
-			
+
 			/*
 			 * Note that get_total() still works with just 1 returned user ID.
 			 */

@@ -319,12 +319,12 @@ if ( ! class_exists( 'WpssoUsersAddPerson' ) && class_exists( 'WpssoAdmin' ) ) {
 
 				$this->errors->add( 'invalid_username', __( '<strong>Error</strong>: Sorry, that username is not allowed.', 'wpsso' ), array( 'form-field' => 'user_login' ) );
 			}
-			
+
 			if ( empty( $user->first_name ) ) {
 
 				$this->errors->add( 'first_name', __( '<strong>Error</strong>: Please enter a first name.', 'wpsso' ), array( 'form-field' => 'first_name' ) );
 			}
-			
+
 			if ( empty( $user->last_name ) ) {
 
 				$this->errors->add( 'last_name', __( '<strong>Error</strong>: Please enter a last name.', 'wpsso' ), array( 'form-field' => 'last_name' ) );

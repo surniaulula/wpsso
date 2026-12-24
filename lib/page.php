@@ -136,35 +136,19 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 			$mod = $this->get_mod( $post_id );
 
-			if ( $mod[ 'is_comment' ] ) {
+			if ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {
 
-				$capability = 'edit_comment';
+				if ( ! $mod[ 'obj' ]->user_can_edit( $mod[ 'id' ] ) ) {
 
-			} elseif ( $mod[ 'is_post' ] ) {
+					if ( $this->p->debug->enabled ) {
 
-				$capability = 'page' === $mod[ 'post_type' ] ? 'edit_page' : 'edit_post';
+						$this->p->debug->log( 'exiting early: cannot edit ' . $mod[ 'name' ] . ' id ' . $mod[ 'id' ] );
+					}
 
-			} elseif ( $mod[ 'is_term' ] ) {
-
-				$tax_obj = get_taxonomy( $mod[ 'tax_slug' ] );
-
-				$capability = $tax_obj->cap->edit_terms;
-
-			} elseif ( $mod[ 'is_user' ] ) {
-
-				$capability = 'edit_user';
-
-			} else return false;	// Validators are only provided for known modules (post, term, and user).
-
-			if ( ! current_user_can( $capability, $mod[ 'id' ] ) ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for ' . $mod[ 'name' ] . ' id ' . $mod[ 'id' ] );
+					return false;
 				}
 
-				return false;	// Stop here.
-			}
+			} else return false;
 
 			/*
 			 * We do not want to validate settings pages in the back-end, so validators are only provided for known
@@ -676,7 +660,10 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			 */
 			global $wp_query;
 
-			$mod[ 'query_vars' ] = $wp_query->query_vars;
+			if ( ! empty( $wp_query->query_vars ) ) {
+
+				$mod[ 'query_vars' ] = $wp_query->query_vars;
+			}
 
 			if ( empty( $mod[ 'paged' ] ) ) {	// False by default.
 
@@ -887,7 +874,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 				$wp_query = $saved_wp_query;	// Restore the original WP_Query.
 
-			} elseif ( ! empty( $mod[ 'obj' ] ) ) {
+			} elseif ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
@@ -2127,7 +2114,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			 */
 			if ( ! empty( $md_key ) && 'none' !== $md_key ) {	// $md_key can be a string or array.
 
-				if ( ! empty( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {	// Just in case.
+				if ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {
 
 					$keywords = $mod[ 'obj' ]->get_options_multi( $mod[ 'id' ], $md_key );
 
@@ -2329,7 +2316,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			$words_per_min = WPSSO_READING_WORDS_PER_MIN;
 			$reading_mins  = null;
 
-			if ( $mod[ 'obj' ] && $mod[ 'id' ] ) {	// Just in case.
+			if ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {
 
 				$reading_mins = $mod[ 'obj' ]->get_options( $mod[ 'id' ], 'schema_reading_mins' );
 			}
@@ -2405,7 +2392,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 			if ( ! empty( $md_key ) && 'none' !== $md_key ) {	// Make sure we have something to work with.
 
-				if ( ! empty( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {	// Just in case.
+				if ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) && $mod[ 'id' ] ) {
 
 					return $mod[ 'obj' ]->get_options_multi( $mod[ 'id' ], $md_key );
 				}

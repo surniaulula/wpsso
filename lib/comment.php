@@ -424,7 +424,7 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 				if ( ! empty( $comment->comment_post_ID ) ) {
 
 					if ( isset( $this->p->post ) ) {	// Just in case.
-					
+
 						$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
 					}
 				}
@@ -448,23 +448,26 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 		 */
 		public function user_can_edit( $comment_id, $rel = false ) {
 
-			$capability = 'edit_comment';
+			if ( $capability = $this->get_user_can_edit_capability( $comment_id, $rel ) ) {
 
-			if ( empty( $comment_id ) ) {
+				if ( current_user_can( $capability, $comment_id ) ) {
 
-				if ( $this->p->debug->enabled ) {
+					if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: empty comment id provided.' );
+						$this->p->debug->log( 'current user can ' . $capability . ' comment id ' . $comment_id );
+					}
+
+					return true;
 				}
+			}
 
-				return false;
+			if ( $this->p->debug->enabled ) {
 
-			} elseif ( ! current_user_can( $capability, $comment_id ) ) {
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
+					' for comment id ' . SucomUtil::get_bool_string( $comment_id ) );
+			}
 
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for comment id ' . $comment_id );
-				}
+			if ( ! empty( $comment_id ) ) {
 
 				/*
 				 * Add notice only if the admin notices have not already been shown.
@@ -473,11 +476,34 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 					$this->p->notice->err( sprintf( __( 'Insufficient privileges to edit comment ID %1$s.', 'wpsso' ), $comment_id ) );
 				}
-
-				return false;
 			}
 
-			return true;
+			return false;
+		}
+
+		public function get_user_can_edit_capability( $comment_id, $rel = false ) {
+
+			$capability = false;
+
+			if ( empty( $comment_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no comment id provided' );
+				}
+
+			} else {
+
+				$capability = 'edit_comment';
+			}
+
+			if ( $this->p->debug->enabled ) {
+
+				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
+					' for comment id ' . SucomUtil::get_bool_string( $comment_id ) );
+			}
+
+			return $capability;
 		}
 
 		/*

@@ -1962,7 +1962,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			if ( ! empty( $shortener ) && 'none' !== $shortener ) {
 
 				$short_url = apply_filters( 'wpsso_get_short_url', $long_url, $shortener, $mod );
-			
+
 				$short_url = empty( $short_url ) ? $short_url : sanitize_url( $short_url );	// Just in case.
 
 				if ( false !== filter_var( $short_url, FILTER_VALIDATE_URL ) ) {	// Make sure the returned URL is valid.
@@ -2524,7 +2524,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			}
 
 			$url = apply_filters( 'wpsso_oembed_url', $url, $mod, $format );
-			
+
 			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 
@@ -2678,7 +2678,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			}
 
 			$url = apply_filters( 'wpsso_sharing_url', $url, $mod, $add_page );
-			
+
 			return empty( $url ) ? $url : sanitize_url( $url );	// Just in case.
 		}
 

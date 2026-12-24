@@ -955,66 +955,32 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 		/*
 		 * Check user capability for the term id.
 		 *
-		 * Use $term_tax_id = false to extend WpssoAbstractWpMeta->user_can_edit().
+		 * Use $term_tax_id = false default to extend WpssoAbstractWpMeta->user_can_edit().
 		 *
 		 * Called by WpssoTerm->save_options().
 		 */
 		public function user_can_edit( $term_id, $term_tax_id = false ) {
 
-			if ( empty( $term_tax_id ) && empty( $term_id ) ) {
+			if ( $capability = $this->get_user_can_edit_capability( $term_id, $term_tax_id ) ) {
 
-				if ( $this->p->debug->enabled ) {
+				if ( current_user_can( $capability, $term_id ) ) {
 
-					$this->p->debug->log( 'exiting early: empty term taxonomy id and term id provided.' );
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'current user can ' . $capability . ' term id ' . $term_id );
+					}
+
+					return true;
 				}
+			}
 
-				return false;
+			if ( $this->p->debug->enabled ) {
 
-			/*
-			 * Prefer the $term_tax_id, if one is given.
-			 */
-			} elseif ( $term_tax_id && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
+					' for term id ' . SucomUtil::get_bool_string( $term_id ) );
+			}
 
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: no term object for term taxonomy id ' . $term_tax_id );
-				}
-
-				return false;
-
-			} elseif ( $term_id && ! $term_obj = SucomUtilWP::get_term_object( $term_id ) ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: no term object for term id ' . $term_id );
-				}
-
-				return false;
-
-			} elseif ( ! $tax_obj = get_taxonomy( $term_obj->taxonomy ) ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: no taxonomy object for term id ' . $term_id );
-				}
-
-				return false;
-
-			} elseif ( ! isset( $tax_obj->cap->edit_terms ) || ! $capability = $tax_obj->cap->edit_terms ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: no edit terms capability for term id ' . $term_id );
-				}
-
-				return false;
-
-			} elseif ( ! current_user_can( $capability, $term_id ) ) {
-
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( 'exiting early: cannot ' . $capability . ' for term id ' . $term_id );
-				}
+			if ( ! empty( $term_id ) ) {
 
 				/*
 				 * Add notice only if the admin notices have not already been shown.
@@ -1023,16 +989,69 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 					$this->p->notice->err( sprintf( __( 'Insufficient privileges to edit term ID %1$s.', 'wpsso' ), $term_id ) );
 				}
+			}
 
-				return false;
+			return false;
+		}
+
+		public function get_user_can_edit_capability( $term_id, $term_tax_id = false ) {
+
+			$capability = false;
+
+			if ( empty( $term_id ) && empty( $term_tax_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no term taxonomy id or term id provided' );
+				}
+
+			/*
+			 * Prefer the $term_tax_id, if one is given.
+			 */
+			} elseif ( ! empty( $term_tax_id ) && ! $term_obj = get_term_by( 'term_taxonomy_id', $term_tax_id, $tax_slug = '' ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no term object for term taxonomy id ' . $term_tax_id );
+				}
+
+			} elseif ( ! empty( $term_id ) && ! $term_obj = SucomUtilWP::get_term_object( $term_id ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no term object for term id ' . $term_id );
+				}
+
+			/*
+			 * We have a term object at this point.
+			 */
+			} elseif ( ! $tax_obj = get_taxonomy( $term_obj->taxonomy ) ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no taxonomy object for term id ' . $term_id );
+				}
+
+			/*
+			 * We have a taxonomy object at this point.
+			 *
+			 * Defines $capability as false or a capability string.
+			 */
+			} elseif ( ! isset( $tax_obj->cap->edit_terms ) || ! $capability = $tax_obj->cap->edit_terms ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no edit terms capability for term id ' . $term_id );
+				}
 			}
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'current user can edit term id ' . $term_id );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
+					' for term id ' . SucomUtil::get_bool_string( $term_id ) );
 			}
 
-			return true;
+			return $capability;
 		}
 
 		/*
