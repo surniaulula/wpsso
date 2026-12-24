@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.3-dev.1 (2026/12/23)**
+**Version 22.10.3-dev.1 (2026/12/24)**
 
 * **New Features**
 	* None.
@@ -289,10 +289,14 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 		* `WpssoTerm->get_user_can_edit_capability()`
 		* `WpssoUser->get_user_can_edit_capability()`
 	* Refactored methods: 
+		* `SucomUtil::format_human_bytes()`
 		* `WpssoComment->user_can_edit()`
 		* `WpssoPost->user_can_edit()`
 		* `WpssoTerm->user_can_edit()`
 		* `WpssoUser->user_can_edit()`
+	* Added an `$offset` reset in:
+		* `SucomUtilWP::get_users_ids()`
+		* `SucomUtilWP::get_users_names()`
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.36).
 	* WordPress v6.0 (recommended v7.1.5).
@@ -400,7 +404,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 = 22.10.3-dev.1 =
 
-(2026/12/23) None.
+(2026/12/24) Refactored and improved several methods.
 
 = 22.10.2 =
 
