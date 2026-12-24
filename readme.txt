@@ -289,12 +289,12 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 		* `WpssoTerm->get_user_can_edit_capability()`
 		* `WpssoUser->get_user_can_edit_capability()`
 	* Refactored methods: 
-		* `SucomUtil::format_human_bytes()`
+		* `SucomUtil::format_human_bytes()` (props Gemini)
 		* `WpssoComment->user_can_edit()`
 		* `WpssoPost->user_can_edit()`
 		* `WpssoTerm->user_can_edit()`
 		* `WpssoUser->user_can_edit()`
-	* Added an `$offset` reset in:
+	* Added an `$offset` value reset in:
 		* `SucomUtilWP::get_users_ids()`
 		* `SucomUtilWP::get_users_names()`
 * **Requires At Least**
