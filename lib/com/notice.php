@@ -675,6 +675,8 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$raw_types    = is_array( $_REQUEST[ '_notice_types' ] ) ? $_REQUEST[ '_notice_types' ] : explode( ',', $_REQUEST[ '_notice_types' ] );
 				$raw_types    = array_map( 'sanitize_key', $raw_types );
 				$notice_types = array_intersect( $this->all_types, $raw_types );	// Make sure only known types are provided.
+				
+				unset( $raw_types );
 			}
 
 			if ( ! empty( $_REQUEST[ '_exclude_types' ] ) ) {
@@ -683,6 +685,8 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$raw_types     = array_map( 'sanitize_key', $raw_types );
 				$exclude_types = array_intersect( $this->all_types, $raw_types );	// Make sure only known types are provided.
 				$notice_types  = array_diff( $notice_types, $exclude_types );
+
+				unset( $raw_types, $exclude_types );
 			}
 
 			if ( empty( $notice_types ) ) {	// Just in case.
