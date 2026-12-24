@@ -271,6 +271,33 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.3-dev.1 (2026/12/23)**
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* Improved user capability check in:
+		* `WpssoPage->add_admin_bar_menu_validate()`
+	* Added methods:
+		* `WpssoAbstractWpMeta->get_user_can_edit_capability()`
+		* `WpssoComment->get_user_can_edit_capability()`
+		* `WpssoPost->get_user_can_edit_capability()`
+		* `WpssoTerm->get_user_can_edit_capability()`
+		* `WpssoUser->get_user_can_edit_capability()`
+	* Refactored methods: 
+		* `WpssoComment->user_can_edit()`
+		* `WpssoPost->user_can_edit()`
+		* `WpssoTerm->user_can_edit()`
+		* `WpssoUser->user_can_edit()`
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.36).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.2 (2026/12/23)**
 
 * **New Features**
@@ -370,6 +397,10 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.3-dev.1 =
+
+(2026/12/23) None.
 
 = 22.10.2 =
 
