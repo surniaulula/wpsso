@@ -15,7 +15,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 	require_once dirname( __FILE__ ) . '/util.php';
 }
 
-If ( ! class_exists( 'SucomUtilOptions' ) ) {
+if ( ! class_exists( 'SucomUtilOptions' ) ) {
 
 	class SucomUtilOptions extends SucomUtil {
 
@@ -39,19 +39,22 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 		 */
 		public static function get_opts_begin( array $opts, $str ) {
 
-			$found = array();
+			$found_opts = array();
 
-			if ( ! is_string( $str ) ) return $found;
+			if ( ! is_string( $str ) || '' === $str ) {
+			
+				return $found_opts;
+			}
 
 			foreach ( $opts as $key => $value ) {
 
 				if ( 0 === strpos( $key, $str ) ) {
 
-					$found[ $key ] = $value;
+					$found_opts[ $key ] = $value;
 				}
 			}
 
-			return $found;
+			return $found_opts;
 		}
 
 		public static function get_opts_hm_tz( array $opts, $key_hm, $key_tz = '' ) {
@@ -164,7 +167,7 @@ If ( ! class_exists( 'SucomUtilOptions' ) ) {
 
 					/*
 					 * If the $key_locale value is an empty string, and $key_default does not exist, then
-					 * return the emty string.
+					 * return the empty string.
 					 */
 					return isset( $opts[ $key_default ] ) ? $opts[ $key_default ] : $value;
 				}

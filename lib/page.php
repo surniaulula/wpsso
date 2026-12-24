@@ -122,7 +122,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 		 *
 		 * WpssoPost->ajax_get_validate_submenu() also calls this method directly, supplying the post ID in $post_id.
 		 */
-		public function add_admin_bar_menu_validate( &$wp_admin_bar, $post_id = false ) {	// Pass by reference OK.
+		public function add_admin_bar_menu_validate( &$wp_admin_bar, $post_id = false ) {	// Pass by reference is OK.
 
 			if ( ! $user_id = get_current_user_id() ) {	// Just in case.
 

@@ -672,22 +672,17 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 			if ( ! empty( $_REQUEST[ '_notice_types' ] ) ) {
 
-				if ( is_array( $_REQUEST[ '_notice_types' ] ) ) {
-
-					$notice_types = $_REQUEST[ '_notice_types' ];
-
-				} else $notice_types = explode( ',', $_REQUEST[ '_notice_types' ] );
+				$raw_types    = is_array( $_REQUEST[ '_notice_types' ] ) ? $_REQUEST[ '_notice_types' ] : explode( ',', $_REQUEST[ '_notice_types' ] );
+				$raw_types    = array_map( 'sanitize_key', $raw_types );
+				$notice_types = array_intersect( $this->all_types, $raw_types );	// Make sure only known types are provided.
 			}
 
 			if ( ! empty( $_REQUEST[ '_exclude_types' ] ) ) {
 
-				if ( is_array( $_REQUEST[ '_exclude_types' ] ) ) {
-
-					$exclude_types = $_REQUEST[ '_exclude_types' ];
-
-				} else $exclude_types = explode( ',', $_REQUEST[ '_exclude_types' ] );
-
-				$notice_types = array_diff( $notice_types, $exclude_types );
+				$raw_types     = is_array( $_REQUEST[ '_exclude_types' ] ) ? $_REQUEST[ '_exclude_types' ] : explode( ',', $_REQUEST[ '_exclude_types' ] );
+				$raw_types     = array_map( 'sanitize_key', $raw_types );
+				$exclude_types = array_intersect( $this->all_types, $raw_types );	// Make sure only known types are provided.
+				$notice_types  = array_diff( $notice_types, $exclude_types );
 			}
 
 			if ( empty( $notice_types ) ) {	// Just in case.
@@ -745,7 +740,6 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 						if ( ! empty( $payload[ 'notice_key' ] ) && isset( $user_dismissed[ $payload[ 'notice_key' ] ] ) ) {
 
 							$current_time = time();
-
 							$dismiss_time = $user_dismissed[ $payload[ 'notice_key' ] ];	// Get time for key.
 
 							if ( empty( $dismiss_time ) || $dismiss_time > $current_time ) {	// 0 or time in future.
@@ -779,9 +773,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				} else update_user_option( $user_id, $this->dismiss_name, $user_dismissed, $global = false );
 			}
 
-			$json_encoded = wp_json_encode( $json_notices );
-
-			die( $json_encoded );
+			wp_send_json( $json_notices );
 		}
 
 		public function ajax_dismiss_notice() {
@@ -823,13 +815,13 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$user_dismissed = array();
 			}
 
-			if ( empty( $dismiss_info[ 'dismiss_time' ] ) || ! is_numeric( $dismiss_info[ 'dismiss_time' ] ) ) {
+			if ( ! empty( $dismiss_info[ 'dismiss_time' ] ) && is_numeric( $dismiss_info[ 'dismiss_time' ] ) ) {
 
-				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = 0;
+				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = time() + (int) $dismiss_info[ 'dismiss_time' ];
 
 			} else {
-
-				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = time() + $dismiss_info[ 'dismiss_time' ];
+			
+				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = 0;
 			}
 
 			update_user_option( $user_id, $this->dismiss_name, $user_dismissed, $global = false );
@@ -1188,16 +1180,18 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 			$update  = true;
 			$result  = false;
 
-			if ( ! empty( $user_id ) ) {	// Just in case.
+			if ( empty( $user_id ) ) {	// User ID is 0 (cron user, for example).
 
-				if ( $cur_uid !== $user_id ) {
-
-					$this->load_notice_cache( $user_id );	// Read and merge notices from transient cache.
-				}
-
-				$result = update_user_option( $user_id, $this->notices_name, $this->notice_cache[ $user_id ], $global = false );
+				return false;
 			}
 
+			if ( $cur_uid !== $user_id ) {
+
+				$this->load_notice_cache( $user_id );	// Read and merge notices from transient cache.
+			}
+
+			$result = update_user_option( $user_id, $this->notices_name, $this->notice_cache[ $user_id ], $global = false );
+			
 			$this->notice_cache[ $user_id ] = array();
 
 			return $result;
@@ -1287,7 +1281,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 					break;
 			}
 
-			$css_id_attr    = empty( $payload[ 'notice_key' ] ) ? '' : ' id="' . $msg_type . '-' . $payload[ 'notice_key' ] . '"';
+			$css_id_attr    = empty( $payload[ 'notice_key' ] ) ? '' : ' id="' . esc_attr( $msg_type . '-' . $payload[ 'notice_key' ] ) . '"';
 			$is_dismissible = empty( $payload[ 'dismiss_time' ] ) ? false : true;
 			$data_attr      = '';
 
@@ -1303,8 +1297,10 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$data_attr .= ' data-dismiss-nonce="' . wp_create_nonce( __FILE__ ) . '"';
 			}
 
-			$style_attr = ' style="' .
-				( empty( $payload[ 'style' ] ) ? '' : $payload[ 'style' ] ) .
+			$style_css = ! empty( $payload[ 'style' ] ) && is_string( $payload[ 'style' ] ) ?
+				rtrim( safecss_filter_attr( $payload[ 'style' ] ), " ;\t\n\r" ) . ';' : '';
+
+			$style_attr = ' style="' . esc_attr( $style_css ) .
 				( empty( $payload[ 'hidden' ] ) ? 'display:' . $notice_display . ' !important;' : 'display:none !important;' ) . '"';
 
 			$msg_html = '<div class="' . $this->plugin_id . '-notice ' .

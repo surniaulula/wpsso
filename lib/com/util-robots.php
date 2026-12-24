@@ -74,24 +74,22 @@ if ( ! class_exists( 'SucomUtilRobots' ) ) {
 		/*
 		 * Properly set boolean directives and their inverse boolean directives.
 		 */
-		public static function set_directive( $key, $value, array &$directives ) {
+		public static function set_directive( $key, $value, array &$directives ) {	// Pass by reference is OK.
 
 			if ( isset( self::$default_directives[ $key ] ) ) {	// Directive must be known.
 
-				if ( is_bool( self::$default_directives[ $key ] ) ) {	// Default boolean, so set as boolean.
+				if ( is_bool( self::$default_directives[ $key ] ) ) {	// Default is boolean, so set as boolean.
 
-					$directives[ $key ] = $value ? true : false;	// Convert to boolean.
+					$directives[ $key ] = $value ? true : false;	// Convert to 1/0 to boolean.
 
 					/*
-					 * Check for inverse directives.
+					 * Check for inverse directives. If the inverse is a boolean, then set the inverse value
+					 * (if the key is true, then the inverse key should be false).
 					 */
 					if ( isset( self::$inverse_directives[ $key ] ) ) {
 
 						foreach ( self::$inverse_directives[ $key ] as $inverse_key ) {
 
-							/*
-							 * If the inverse is also a boolean, then set the inverse boolean value.
-							 */
 							if ( isset( self::$default_directives[ $inverse_key ] ) ) {	// Directive must be known.
 
 								if ( is_bool( self::$default_directives[ $inverse_key ] ) ) {	// Also a boolean.
@@ -102,15 +100,22 @@ if ( ! class_exists( 'SucomUtilRobots' ) ) {
 						}
 					}
 
-				} else {
+				} elseif ( is_string( self::$default_directives[ $key ] ) ) {	// Default is string, so set as string.
 
-					$directives[ $key ] = $value;
+					$directives[ $key ] = (string) $value;
+				
+				} elseif ( is_integer( self::$default_directives[ $key ] ) ) {	// Default is integer, so set as integer.
+
+					$directives[ $key ] = (int) $value;
 				}
 			}
 		}
 
 		/*
 		 * Sanity check - make sure inverse directives are removed.
+		 *
+		 * Use `self::set_directive( $key, $value, $directives )` to set each directive key first, and then follow-up with
+		 * `self::sanitize_directives( $directives )` to cleanup the inverse non-true directives.
 		 */
 		public static function sanitize_directives( array &$directives ) {
 

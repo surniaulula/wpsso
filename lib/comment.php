@@ -463,8 +463,8 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
-					' for comment id ' . SucomUtil::get_bool_string( $comment_id ) );
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_pretty( $capability ) .
+					' for comment id ' . SucomUtil::get_pretty( $comment_id ) );
 			}
 
 			if ( ! empty( $comment_id ) ) {
@@ -499,8 +499,8 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
-					' for comment id ' . SucomUtil::get_bool_string( $comment_id ) );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_pretty( $capability ) .
+					' for comment id ' . SucomUtil::get_pretty( $comment_id ) );
 			}
 
 			return $capability;

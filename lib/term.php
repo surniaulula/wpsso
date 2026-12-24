@@ -976,8 +976,8 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
-					' for term id ' . SucomUtil::get_bool_string( $term_id ) );
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_pretty( $capability ) .
+					' for term id ' . SucomUtil::get_pretty( $term_id ) );
 			}
 
 			if ( ! empty( $term_id ) ) {
@@ -1047,8 +1047,8 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
-					' for term id ' . SucomUtil::get_bool_string( $term_id ) );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_pretty( $capability ) .
+					' for term id ' . SucomUtil::get_pretty( $term_id ) );
 			}
 
 			return $capability;

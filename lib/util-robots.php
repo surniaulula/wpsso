@@ -104,18 +104,21 @@ if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 
 			$directives = array();
 
-			foreach ( explode( $separator = ', ', $content ) as $el ) {
+			if ( ! empty( $content ) ) {
 
-				if ( false !== strpos( $el, ':' ) ) {
+				foreach ( explode( $separator = ', ', $content ) as $el ) {
 
-					list( $key, $val ) = explode( $separator = ':', $el );
+					if ( false !== strpos( $el, ':' ) ) {
 
-				} else {
+						list( $key, $val ) = explode( $separator = ':', $el, $limit = 2 );
 
-					list( $key, $val ) = array( $el, '' );
+					} else {
+
+						list( $key, $val ) = array( $el, '' );
+					}
+
+					$directives[ $key ] = $val;
 				}
-
-				$directives[ $key ] = $val;
 			}
 
 			return $directives;
@@ -193,11 +196,11 @@ if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'robots is noindex = ' . SucomUtil::get_bool_string( $value ) );
+						$this->p->debug->log( 'robots is noindex = ' . SucomUtil::get_pretty( $value ) );
 					}
 				}
 
-				if ( $default_value !== $value ) {
+				if ( $default_value !== $value ) {	// Also corrects for type mismatches (ie. false vs 0, etc).
 
 					self::set_directive( $directive_key, $value, $directives );
 				}
@@ -221,33 +224,33 @@ if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 		/*
 		 * $mixed can be a $mod array, or the name of a module (ie. 'post', 'term', etc.).
 		 */
-		public function is_noimageindex( $mixed, $mod_id = null ) {
+		public function is_noimageindex( $mixed, $id = null ) {
 
 			if ( $this->p->debug->enabled ) {
 
 				$this->p->debug->mark();
 			}
 
-			return $this->is_nokey( 'noimageindex', $mixed, $mod_id );
+			return $this->is_nokey( 'noimageindex', $mixed, $id );
 		}
 
 		/*
 		 * $mixed can be a $mod array, or the name of a module (ie. 'post', 'term', etc.).
 		 */
-		public function is_noindex( $mixed, $mod_id = null ) {
+		public function is_noindex( $mixed, $id = null ) {
 
 			if ( $this->p->debug->enabled ) {
 
 				$this->p->debug->mark();
 			}
 
-			return $this->is_nokey( 'noindex', $mixed, $mod_id );
+			return $this->is_nokey( 'noindex', $mixed, $id );
 		}
 
 		/*
 		 * $mixed can be a $mod array, or the name of a module (ie. 'post', 'term', etc.).
 		 */
-		private function is_nokey( $key, $mixed, $mod_id = null ) {
+		private function is_nokey( $key, $mixed, $id = null ) {
 
 			if ( $this->p->debug->enabled ) {
 
@@ -261,9 +264,9 @@ if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 
 				$mod =& $mixed;
 
-			} elseif ( is_string( $mixed ) && isset( $this->p->$mixed ) && $mod_id ) {	// Just in case.
+			} elseif ( is_string( $mixed ) && isset( $this->p->$mixed ) && $id ) {	// Just in case.
 
-				$mod = $this->p->$mixed->get_mod( $mod_id );
+				$mod = $this->p->$mixed->get_mod( $id );
 			}
 
 			$is_nokey  = null;
@@ -289,7 +292,8 @@ if ( ! class_exists( 'WpssoUtilRobots' ) ) {
 
 						if ( $this->p->debug->enabled ) {
 
-							$this->p->debug->log( 'robots ' . $key . ' for ' . $mod[ 'name' ] . ' id ' . $mod[ 'id' ] . ' is true' );
+							$this->p->debug->log( 'robots ' . $key . ' for ' . $mod[ 'name' ] . ' id ' . $mod[ 'id' ] . ' is ' .
+								SucomUtil::get_pretty( $md_opts[ 'robots_' . $key ] ) );
 						}
 
 						$is_nokey  = $md_opts[ 'robots_' . $key ] ? true : false;

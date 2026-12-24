@@ -65,15 +65,15 @@ if ( ! class_exists( 'SucomUtilMetabox' ) ) {
 
 				if ( $can_delete ) {
 
-					$onclick_js = 'sucomDeleteMeta' .
-						'( \'' . $metabox_id .		// Already sanitized.
-						'\', \'' . $obj_id .		// Already sanitized.
-						'\', \'' . $meta_key .		// Already sanitized.
-						'\', \'' . $admin_l10n .	// Already sanitized.
+					$onclick_escaped_js = 'sucomDeleteMeta' .
+						'( \'' . esc_js( $metabox_id ) .	// Already sanitized.
+						'\', \'' . esc_js( $obj_id ) .		// Already sanitized.
+						'\', \'' . esc_js( $meta_key ) .	// Already sanitized.
+						'\', \'' . esc_js( $admin_l10n ) .	// Already sanitized.
 						'\' );';
 
 					$metabox_html .= '<td class="del-column">';
-					$metabox_html .= $is_added_meta ? '' : '<span class="' . $del_icon_class . '" onclick="' . $onclick_js . '"></span>';
+					$metabox_html .= $is_added_meta ? '' : '<span class="' . esc_attr( $del_icon_class ) . '" onclick="' . $onclick_escaped_js . '"></span>';
 					$metabox_html .= '</td>';
 				}
 

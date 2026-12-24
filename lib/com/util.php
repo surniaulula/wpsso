@@ -1986,12 +1986,12 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 *	esc_url_encode()
 		 *	explode_csv()
 		 *	get_bool()
-		 *	get_bool_string()
 		 *	get_const()
 		 *	get_file_path_locale()
 		 *	get_json_scripts()
 		 *	get_mod_css_id()
 		 *	get_mod_salt()
+		 *	get_pretty()
 		 *	get_prot()
 		 *	get_stripped_php()
 		 *	get_request_value()
@@ -2135,24 +2135,6 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		public static function get_bool( $mixed ) {
 
 			return is_string( $mixed ) ? filter_var( $mixed, FILTER_VALIDATE_BOOLEAN ) : (bool) $mixed;
-		}
-
-		public static function get_bool_string( $mixed ) {
-
-			if ( false === $mixed ) {
-
-				return 'false';
-
-			} elseif ( true === $mixed ) {
-
-				return 'true';
-
-			} elseif ( null === $mixed ) {
-
-				return 'null';
-			}
-
-			return (string) $mixed;
 		}
 
 		/*
@@ -2336,6 +2318,32 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			return apply_filters( 'sucom_mod_salt', $mod_salt, $canonical_url );
 		}
 
+		public static function get_pretty( $mixed ) {
+
+			if ( false === $mixed ) {
+
+				return 'false';
+
+			} elseif ( true === $mixed ) {
+
+				return 'true';
+
+			} elseif ( null === $mixed ) {
+
+				return 'null';
+
+			} elseif ( is_array( $mixed ) ) {
+
+				return self::get_array_pretty( $mixed, $flatten = true );
+			
+			} elseif ( is_object( $mixed ) ) {
+
+				return get_class( $mixed );
+			}
+
+			return (string) $mixed;
+		}
+
 		public static function get_prot( $url = '' ) {
 
 			if ( $url ) {
@@ -2465,11 +2473,9 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 				if ( ! empty( $query_args ) ) {	// Just in case.
 
-					$query_args = array_flip( $query_args );	// Move values to keys.
-
-					$query_args = array_fill_keys( array_keys( $query_args ), false );	// Set all values to false.
-
-					$stripped_url = add_query_arg( $query_args, $stripped_url );	// Remove keys with false values.
+					$query_args   = array_flip( $query_args );				// Move values to keys.
+					$query_args   = array_fill_keys( array_keys( $query_args ), false );	// Set all values to false.
+					$stripped_url = add_query_arg( $query_args, $stripped_url );		// Remove keys with false values.
 				}
 			}
 
@@ -2480,7 +2486,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			$use_post = self::sanitize_use_post( $use_post );
 
-			return self::get_bool_string( $use_post );
+			return self::get_pretty( $use_post );
 		}
 
 		/*

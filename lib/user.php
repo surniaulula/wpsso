@@ -1671,8 +1671,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
-					' for user id ' . SucomUtil::get_bool_string( $user_id ) );
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_pretty( $capability ) .
+					' for user id ' . SucomUtil::get_pretty( $user_id ) );
 			}
 
 			if ( ! empty( $user_id ) ) {
@@ -1707,8 +1707,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
-					' for user id ' . SucomUtil::get_bool_string( $user_id ) );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_pretty( $capability ) .
+					' for user id ' . SucomUtil::get_pretty( $user_id ) );
 			}
 
 			return $capability;
@@ -1774,7 +1774,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			wp_schedule_single_event( $event_time, $event_hook, $event_args );
 		}
 
-		public function add_admin_bar_menu_view_profile( &$wp_admin_bar ) {	// Pass by reference OK.
+		public function add_admin_bar_menu_view_profile( &$wp_admin_bar ) {	// Pass by reference is OK.
 
 			if ( ! is_admin() ) {	// Just in case.
 

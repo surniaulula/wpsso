@@ -411,7 +411,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 				$this->p->debug->log( 'cache salt = ' . $cache_salt );
 				$this->p->debug->log( 'cache id = ' . $cache_id );
 				$this->p->debug->log( 'cache index = ' . $cache_index );
-				$this->p->debug->log( 'read cache is ' . SucomUtil::get_bool_string( $read_cache ) );
+				$this->p->debug->log( 'read cache is ' . SucomUtil::get_pretty( $read_cache ) );
 			}
 
 			$cache_array = get_transient( $cache_id );

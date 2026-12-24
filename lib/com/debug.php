@@ -178,7 +178,7 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 
 			if ( is_array( $mixed ) ) {
 
-				$this->log( $prefix . ' = ' . trim( print_r( SucomUtil::get_array_pretty( $mixed, false ), true ) ), $class_seq, $func_seq );
+				$this->log( $prefix . ' = ' . trim( print_r( SucomUtil::get_array_pretty( $mixed, $flatten = false ), true ) ), $class_seq, $func_seq );
 
 			} else $this->log( $prefix . ' = ' . $mixed, $class_seq, $func_seq );
 		}

@@ -2088,8 +2088,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				$post_type = $post_id ? get_post_type( $post_id ) : null;
 
-				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_bool_string( $capability ) .
-					' for ' . SucomUtil::get_bool_string( $post_type ) . ' id ' . SucomUtil::get_bool_string( $post_id ) );
+				$this->p->debug->log( 'insufficient privs to ' . SucomUtil::get_pretty( $capability ) .
+					' for ' . SucomUtil::get_pretty( $post_type ) . ' id ' . SucomUtil::get_pretty( $post_id ) );
 			}
 
 			if ( ! empty( $post_id ) ) {
@@ -2155,8 +2155,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'returning ' . SucomUtil::get_bool_string( $capability ) .
-					' for post id ' . SucomUtil::get_bool_string( $post_id ) );
+				$this->p->debug->log( 'returning ' . SucomUtil::get_pretty( $capability ) .
+					' for post id ' . SucomUtil::get_pretty( $post_id ) );
 			}
 
 			return $capability;

@@ -98,7 +98,7 @@ if ( ! class_exists( 'WpssoUtilCache' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'WPSSO_CACHE_DISABLE defined and is ' . SucomUtil::get_bool_string( $is_disabled ) );
+					$this->p->debug->log( 'WPSSO_CACHE_DISABLE defined and is ' . SucomUtil::get_pretty( $is_disabled ) );
 				}
 
 			} else {
@@ -109,7 +109,7 @@ if ( ! class_exists( 'WpssoUtilCache' ) ) {
 
 					$this->p->debug->log( 'WPSSO_CACHE_DISABLE is not defined' );
 
-					$this->p->debug->log( 'plugin_cache_disable option is ' . SucomUtil::get_bool_string( $is_disabled ) );
+					$this->p->debug->log( 'plugin_cache_disable option is ' . SucomUtil::get_pretty( $is_disabled ) );
 				}
 			}
 
