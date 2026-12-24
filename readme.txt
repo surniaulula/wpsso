@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.3-rc.1 (2026/12/24)**
+**Version 22.10.3 (2026/12/24)**
 
 Please note that we've started a complete code review starting with WPSSO Core
 v22.10.0. We will be releasing minor version updates, as time permits, with a
@@ -423,7 +423,7 @@ small performance and data sanitation improvements.
 
 == Upgrade Notice ==
 
-= 22.10.3-rc.1 =
+= 22.10.3 =
 
 (2026/12/24) Version 22.10.0 code review (cont.): Refactored and improved methods to get user names/IDs and validate user capabilities.
 
