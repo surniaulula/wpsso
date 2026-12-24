@@ -282,6 +282,9 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Developer Notes**
 	* Improved user capability check in:
 		* `WpssoPage->add_admin_bar_menu_validate()`
+	* Renamed `SucomUtil::get_bool_string()` to `SucomUtil::get_pretty()` and added support for arrays and objects.
+	* Added sanitation for CSS style payload in `SucomNotice::get_notice_html()`.
+	* Added sanitation for include/exclude notice types in `SucomNotice::ajax_get_notices_json()`.
 	* Added methods:
 		* `WpssoAbstractWpMeta->get_user_can_edit_capability()`
 		* `WpssoComment->get_user_can_edit_capability()`
