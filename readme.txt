@@ -271,13 +271,26 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.4-dev.1 (TBD)**
+
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.1.5).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.3 (2026/12/24)**
 
-Please note that we've started a complete code review starting with WPSSO Core
-v22.10.0. We will be releasing minor version updates, as time permits, with a
-limited number of minor code changes. The code base for WPSSO Core is already
-very solid and reliable, but a complete code review should help us to make
-small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -313,11 +326,7 @@ small performance and data sanitation improvements.
 
 **Version 22.10.2 (2026/12/23)**
 
-Please note that we've started a complete code review starting with WPSSO Core
-v22.10.0. We will be releasing minor version updates, as time permits, with a
-limited number of minor code changes. The code base for WPSSO Core is already
-very solid and reliable, but a complete code review should help us to make
-small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -353,11 +362,7 @@ small performance and data sanitation improvements.
 
 **Version 22.10.1 (2026/12/22)**
 
-Please note that we've started a complete code review starting with WPSSO Core
-v22.10.0. We will be releasing minor version updates, as time permits, with a
-limited number of minor code changes. The code base for WPSSO Core is already
-very solid and reliable, but a complete code review should help us to make
-small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
 * **New Features**
 	* None.
@@ -422,6 +427,10 @@ small performance and data sanitation improvements.
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.4-dev.1 =
+
+(TBD) Version 22.10.0 code review (cont.): None.
 
 = 22.10.3 =
 
