@@ -99,11 +99,7 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 
 			if ( is_multisite() && $sitewide ) {
 
-				global $wpdb;
-
-				$query = 'SELECT blog_id FROM ' . $wpdb->blogs;
-
-				$blog_ids = $wpdb->get_col( $query );
+				$blog_ids = get_sites( array( 'fields' => 'ids', 'number' => 0 ) );
 
 				foreach ( $blog_ids as $blog_id ) {
 
@@ -268,9 +264,7 @@ if ( ! class_exists( 'WpssoRegister' ) ) {
 
 		private static function check_required( $cf ) {
 
-			$plugin_name    = $cf[ 'plugin' ][ 'wpsso' ][ 'name' ];
-			$plugin_short   = $cf[ 'plugin' ][ 'wpsso' ][ 'short' ];
-			$plugin_version = $cf[ 'plugin' ][ 'wpsso' ][ 'version' ];
+			$plugin_name = $cf[ 'plugin' ][ 'wpsso' ][ 'name' ];
 
 			foreach ( array( 'wp', 'php' ) as $key ) {
 

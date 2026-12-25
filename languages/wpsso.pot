@@ -7475,190 +7475,190 @@ msgid ""
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1336
+#: lib/admin.php:1338
 msgid "Profile updated."
 msgstr ""
 
 #. translators: %s is the Premium add-on short name.
-#: lib/admin.php:1456
+#: lib/admin.php:1459
 msgid "Upgrade to %s"
 msgstr ""
 
-#: lib/admin.php:1468
+#: lib/admin.php:1471
 msgctxt "submit button"
 msgid "Get %s"
 msgstr ""
 
-#: lib/admin.php:1554
+#: lib/admin.php:1557
 msgctxt "submit button"
 msgid "Save Profile Settings"
 msgstr ""
 
-#: lib/admin.php:1556
+#: lib/admin.php:1559
 msgctxt "submit button"
 msgid "Save Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:1680
+#: lib/admin.php:1683
 msgid "The %s plugin is not active and/or not found."
 msgstr ""
 
-#: lib/admin.php:1710
+#: lib/admin.php:1713
 msgid "Fetching %s notifications..."
 msgstr ""
 
-#: lib/admin.php:1822
+#: lib/admin.php:1825
 msgctxt "option comment"
 msgid "in %s"
 msgstr ""
 
-#: lib/admin.php:1838
+#: lib/admin.php:1841
 msgctxt "option label (very short)"
 msgid "Site Use"
 msgstr ""
 
-#: lib/admin.php:1859
+#: lib/admin.php:1862
 msgid "Return to %s"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1890
+#: lib/admin.php:1893
 msgid "Plugin <strong>activated</strong>."
 msgstr ""
 
 #. translators: %1$s is the URL, %2$s is the short plugin name.
-#: lib/admin.php:1911
+#: lib/admin.php:1914
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for %2$s and its add-"
 "ons</a> to check if newer versions are available."
 msgstr ""
 
 #. translators: %1$s is the URL.
-#: lib/admin.php:1920
+#: lib/admin.php:1923
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for WordPress "
 "(plugins, themes and translations)</a> to check if newer versions are "
 "available."
 msgstr ""
 
-#: lib/admin.php:1962
+#: lib/admin.php:1965
 msgid "Insufficient privileges to export plugin settings."
 msgstr ""
 
-#: lib/admin.php:2047
+#: lib/admin.php:2050
 msgid "Insufficient privileges to import plugin settings."
-msgstr ""
-
-#: lib/admin.php:2055
-msgctxt "upload error"
-msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
-msgstr ""
-
-#: lib/admin.php:2056
-msgctxt "upload error"
-msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
-msgstr ""
-
-#: lib/admin.php:2057
-msgctxt "upload error"
-msgid "The uploaded file was only partially uploaded."
 msgstr ""
 
 #: lib/admin.php:2058
 msgctxt "upload error"
-msgid "No file was uploaded."
+msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
 msgstr ""
 
 #: lib/admin.php:2059
 msgctxt "upload error"
-msgid "Missing a temporary folder."
+msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
 msgstr ""
 
 #: lib/admin.php:2060
 msgctxt "upload error"
-msgid "Error writing to target directory."
+msgid "The uploaded file was only partially uploaded."
 msgstr ""
 
 #: lib/admin.php:2061
 msgctxt "upload error"
+msgid "No file was uploaded."
+msgstr ""
+
+#: lib/admin.php:2062
+msgctxt "upload error"
+msgid "Missing a temporary folder."
+msgstr ""
+
+#: lib/admin.php:2063
+msgctxt "upload error"
+msgid "Error writing to target directory."
+msgstr ""
+
+#: lib/admin.php:2064
+msgctxt "upload error"
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: lib/admin.php:2081
+#: lib/admin.php:2084
 msgctxt "upload error"
 msgid ""
 "The %1$s settings file is larger than the maximum of %2$d bytes allowed."
 msgstr ""
 
-#: lib/admin.php:2088
+#: lib/admin.php:2091
 msgctxt "upload error"
 msgid "The uploaded file path and/or name is invalid."
 msgstr ""
 
-#: lib/admin.php:2101
+#: lib/admin.php:2104
 msgctxt "upload error"
 msgid "The %1$s settings archive file appears to be empty or corrupted."
 msgstr ""
 
-#: lib/admin.php:2111
+#: lib/admin.php:2114
 msgctxt "upload error"
 msgid "The %1$s settings could not be decoded into a settings array."
 msgstr ""
 
-#: lib/admin.php:2128
+#: lib/admin.php:2131
 msgid "Import of plugin and add-on settings is complete."
 msgstr ""
 
-#: lib/admin.php:2133
+#: lib/admin.php:2136
 msgid "Import of plugin and add-on settings has failed."
 msgstr ""
 
-#: lib/admin.php:2585
+#: lib/admin.php:2588
 msgctxt "plugin action link"
 msgid "Plugin Details and Update"
 msgstr ""
 
-#: lib/admin.php:2586
+#: lib/admin.php:2589
 msgctxt "plugin action link"
 msgid "Add-on Details and Update"
 msgstr ""
 
-#: lib/admin.php:2591
+#: lib/admin.php:2594
 msgctxt "plugin action link"
 msgid "Plugin Details"
 msgstr ""
 
-#: lib/admin.php:2592
+#: lib/admin.php:2595
 msgctxt "plugin action link"
 msgid "Add-on Details"
 msgstr ""
 
-#: lib/admin.php:2603
+#: lib/admin.php:2606
 msgctxt "plugin action link"
 msgid "Plugin Details and Install"
 msgstr ""
 
-#: lib/admin.php:2604
+#: lib/admin.php:2607
 msgctxt "plugin action link"
 msgid "Add-on Details and Install"
 msgstr ""
 
-#: lib/admin.php:2610
+#: lib/admin.php:2613
 msgctxt "plugin action link"
 msgid "About Page"
 msgstr ""
 
-#: lib/admin.php:2617
+#: lib/admin.php:2620
 msgctxt "plugin action link"
 msgid "Documentation"
 msgstr ""
 
-#: lib/admin.php:2624
+#: lib/admin.php:2627
 msgctxt "plugin action link"
 msgid "%s Support"
 msgstr ""
 
-#: lib/admin.php:2631
+#: lib/admin.php:2634
 msgctxt "plugin action link"
 msgid "Community Forum"
 msgstr ""
@@ -9920,7 +9920,7 @@ msgid ""
 "image_make_intermediate_size/"
 msgstr ""
 
-#: lib/media.php:1803 lib/register.php:317 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:311 lib/util-cache.php:481
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
 #: lib/util.php:3594
 msgid "%s warning:"
@@ -13677,7 +13677,7 @@ msgid ""
 "WooCommerce</a>."
 msgstr ""
 
-#: lib/messages.php:483 lib/register.php:326
+#: lib/messages.php:483 lib/register.php:320
 msgid ""
 "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is "
 "outdated, unsupported, possibly insecure</a>, and may lack important updates "
@@ -15072,93 +15072,93 @@ msgstr ""
 msgid "Invalid user ID."
 msgstr ""
 
-#: lib/register.php:319 lib/register.php:327
+#: lib/register.php:313 lib/register.php:321
 msgid "%1$s requires %2$s version %3$s or higher and has been deactivated."
 msgstr ""
 
-#: lib/register.php:329
+#: lib/register.php:323
 msgid "Please upgrade %1$s before trying to re-activate the %2$s plugin."
 msgstr ""
 
-#: lib/register.php:338
+#: lib/register.php:332
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:339
+#: lib/register.php:333
 msgid "Page Tag"
 msgstr ""
 
-#: lib/register.php:340
+#: lib/register.php:334
 msgctxt "admin menu name"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:341
+#: lib/register.php:335
 msgid "All Page Tags"
 msgstr ""
 
-#: lib/register.php:342
+#: lib/register.php:336
 msgid "Edit Page Tag"
 msgstr ""
 
-#: lib/register.php:343
+#: lib/register.php:337
 msgid "View Page Tag"
 msgstr ""
 
-#: lib/register.php:344
+#: lib/register.php:338
 msgid "Update Page Tag"
 msgstr ""
 
-#: lib/register.php:345
+#: lib/register.php:339
 msgid "Add New Page Tag"
 msgstr ""
 
-#: lib/register.php:346
+#: lib/register.php:340
 msgid "New Page Tag Name"
 msgstr ""
 
-#: lib/register.php:347
+#: lib/register.php:341
 msgid "Parent Page Tag"
 msgstr ""
 
-#: lib/register.php:348
+#: lib/register.php:342
 msgid "Parent Page Tag:"
 msgstr ""
 
-#: lib/register.php:349
+#: lib/register.php:343
 msgid "Search Page Tags"
 msgstr ""
 
-#: lib/register.php:350
+#: lib/register.php:344
 msgid "Popular Page Tags"
 msgstr ""
 
-#: lib/register.php:351
+#: lib/register.php:345
 msgid "Separate page tags with commas"
 msgstr ""
 
-#: lib/register.php:352
+#: lib/register.php:346
 msgid "Add or remove page tags"
 msgstr ""
 
-#: lib/register.php:353
+#: lib/register.php:347
 msgid "Choose from the most used"
 msgstr ""
 
-#: lib/register.php:354
+#: lib/register.php:348
 msgid "No page tags found."
 msgstr ""
 
-#: lib/register.php:355
+#: lib/register.php:349
 msgid "← Back to page tags"
 msgstr ""
 
-#: lib/register.php:359
+#: lib/register.php:353
 msgctxt "taxonomy label"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:370
+#: lib/register.php:364
 msgctxt "taxonomy description"
 msgid "Tags for the page post type."
 msgstr ""

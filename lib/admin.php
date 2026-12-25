@@ -1328,14 +1328,17 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				 *
 				 * See https://www.php.net/manual/en/function.parse-str.php.
 				 */
-				parse_str( wp_parse_url( $url, PHP_URL_QUERY ), $parts );
+				if ( defined( 'PHP_URL_QUERY' ) && PHP_URL_QUERY ) {	// Just in case.
 
-				if ( isset( $parts[ 'wp_http_referer' ] ) && strpos( $parts[ 'wp_http_referer' ], $referer_match ) ) {
+					parse_str( wp_parse_url( $url, PHP_URL_QUERY ), $parts );
 
-					// translators: Please ignore - translation uses a different text domain.
-					$this->p->notice->upd( __( 'Profile updated.' ) );
+					if ( isset( $parts[ 'wp_http_referer' ] ) && strpos( $parts[ 'wp_http_referer' ], $referer_match ) ) {
 
-					$url = add_query_arg( 'updated', true, $parts[ 'wp_http_referer' ] );
+						// translators: Please ignore - translation uses a different text domain.
+						$this->p->notice->upd( __( 'Profile updated.' ) );
+
+						$url = add_query_arg( 'updated', true, $parts[ 'wp_http_referer' ] );
+					}
 				}
 			}
 
