@@ -1880,7 +1880,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 
 					if ( '' !== $opt_val ) {
 
-						$opt_val = trim( wptexturize( ' ' . $opt_val . ' ' ) );
+						$opt_val = trim( wptexturize( ' ' . wp_strip_all_tags( $opt_val ) . ' ' ) );
 					}
 
 					break;

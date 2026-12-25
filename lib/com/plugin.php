@@ -119,6 +119,11 @@ if ( ! class_exists( 'SucomPlugin' ) ) {
 		 */
 		public static function is_plugin_active( $plugin_base, $read_cache = true ) {
 
+			if ( empty( $plugin_base ) || ! is_string( $plugin_base ) ) {	// Not a valid array key.
+
+				return false;
+			}
+
 			$active_plugins = self::get_active_plugins( $read_cache );
 
 			if ( isset( $active_plugins[ $plugin_base ] ) ) {	// Associative array of true/false values.
@@ -192,8 +197,8 @@ if ( ! class_exists( 'SucomPlugin' ) ) {
 						 *
 						 * 	$data->slug = wpsso
 						 */
-						if ( is_object( $data ) && isset( $data->slug ) && 
-							is_string( $data->slug ) && strpos( $data->slug, $plugin_prefix ) === 0 ) {
+						if ( is_object( $data ) && isset( $data->slug ) && is_string( $data->slug ) && 
+							strpos( $data->slug, $plugin_prefix ) === 0 ) {
 
 							$updates_count++;
 						}
@@ -212,7 +217,11 @@ if ( ! class_exists( 'SucomPlugin' ) ) {
 
 			static $local_cache = array();	// Associative array of true/false values.
 
-			if ( isset( $local_cache[ $plugin_base ] ) ) {
+			if ( empty( $plugin_base ) || ! is_string( $plugin_base ) ) {
+
+				return false;
+
+			} elseif ( isset( $local_cache[ $plugin_base ] ) ) {
 
 				return $local_cache[ $plugin_base ];
 

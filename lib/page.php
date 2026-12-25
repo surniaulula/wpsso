@@ -2377,12 +2377,15 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 		 */
 		private function maybe_get_title_sep( $title_sep = null ) {
 
-			if ( null === $title_sep ) {
+			if ( null === $title_sep ) {	// Use the default from settings if null.
 
-				$title_sep = html_entity_decode( $this->p->options[ 'og_title_sep' ], ENT_QUOTES, $this->charset );
+				if ( isset( $this->p->options[ 'og_title_sep' ] ) ) {	// Just in case.
+
+					$title_sep = html_entity_decode( $this->p->options[ 'og_title_sep' ], ENT_QUOTES, $this->charset );
+				}
 			}
 
-			return $title_sep;
+			return wp_strip_all_tags( $title_sep );	// Just in case.
 		}
 
 		/*
