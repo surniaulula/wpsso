@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.4-dev.2 (2026/12/25)**
+**Version 22.10.4-rc.1 (2026/12/25)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -297,7 +297,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 * **Developer Notes**
 	* Added `$allow_spaces` argument to `SucomUtil::sanitize_file_name()`.
 	* Added `$doing_import` argument to `WpssoOptions::check_options()` and `WpssoUpgrade::options()`.
-	* Addressed `load_settings_page()` authorization and JSON import sanitation findings (props Liam Sharp).
+	* Addressed `load_settings_page()` capability check and JSON import sanitation (props Liam Sharp).
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
 	* WordPress v6.0 (recommended v7.1.5).
@@ -443,9 +443,9 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.4-dev.2 =
+= 22.10.4-rc.1 =
 
-(2026/12/25) Version 22.10.0 code review (cont.): Added capability check and sanitation for settings export/imports, and settings/post/term/user page actions.
+(2026/12/25) Version 22.10.0 code review (cont.): Added capability check/sanitation for settings export/imports and settings/post/term/user page actions.
 
 = 22.10.3 =
 
