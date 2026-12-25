@@ -682,7 +682,7 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 			}
 		}
 
-		public function options( $opts_name, $opts = array(), $defs = array(), $network = false ) {
+		public function options( $opts_name, $opts = array(), $defs = array(), $network = false, $doing_import = false ) {
 
 			if ( constant( 'WPSSO_OPTIONS_NAME' ) === $opts_name ) {
 
@@ -754,7 +754,7 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 					$opts[ 'plugin_cm_fb_label' ] = 'Facebook User URL';
 				}
 
-				SucomUtilOptions::transl_key_values( '/^plugin_(cm_.*_label|.*_prefix)$/', $this->p->options, 'wpsso' );
+				SucomUtilOptions::transl_key_values( '/^plugin_(cm_.*_label|.*_prefix)$/', $opts, 'wpsso' );
 			}
 
 			if ( $prev_version > 0 && $prev_version <= 564 ) {
@@ -779,11 +779,11 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 			}
 
 			/*
-			 * Remove the 'person' role from all subscribers.
+			 * If we're not importing old settings, remove the 'person' role from all subscribers.
 			 */
-			if ( $prev_version > 0 && $prev_version <= 599 ) {
+			if ( ! $doing_import && $prev_version > 0 && $prev_version <= 599 ) {
 
-				if ( empty( $this->p->options[ 'plugin_new_user_is_person' ] ) ) {
+				if ( empty( $opts[ 'plugin_new_user_is_person' ] ) ) {
 
 					while ( $result = SucomUtilWP::get_roles_users_ids( $roles = array( 'subscriber' ), $blog_id = null, $limit = 1000 ) ) {
 
@@ -802,12 +802,12 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 			 */
 			if ( $prev_version > 0 && $prev_version <= 614 ) {
 
-				if ( isset( $this->p->options[ 'plugin_shortener' ] ) ) {
+				if ( isset( $opts[ 'plugin_shortener' ] ) ) {
 
-					if ( 'googl' === $this->p->options[ 'plugin_shortener' ] ||
-						'google-url-shortener' === $this->p->options[ 'plugin_shortener' ] ) {
+					if ( 'googl' === $opts[ 'plugin_shortener' ] ||
+						'google-url-shortener' === $opts[ 'plugin_shortener' ] ) {
 
-						$this->p->options[ 'plugin_shortener' ] = 'none';
+						$opts[ 'plugin_shortener' ] = 'none';
 					}
 				}
 			}
@@ -1050,7 +1050,7 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 				$opts[ 'schema_def_add_text_prop' ] = 0;	// Default is unchecked.
 			}
 
-			if ( $prev_version > 0 && $prev_version <= 1030 ) {
+			if ( ! $doing_import && $prev_version > 0 && $prev_version <= 1030 ) {
 
 				$notice_key = 'timed-notice-wpsso-plugin-review';
 
@@ -1151,9 +1151,13 @@ if ( ! class_exists( 'WpssoUpgrade' ) ) {
 			SucomUtil::unset_numeric_keys( $opts );
 
 			/*
-			 * Refresh the schema types transient cache.
+			 * If we're not importing old settings, assume the Schema types array in the config has also changed and
+			 * refresh the schema types transient cache.
 			 */
-			$this->p->schema->get_schema_types( $flatten = true, $read_cache = false );
+			if ( ! $doing_import ) {
+
+				$this->p->schema->get_schema_types( $flatten = true, $read_cache = false );
+			}
 
 			return $opts;
 		}

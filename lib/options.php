@@ -251,14 +251,6 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 				}
 
 				/*
-				 * Check for website verification IDs and enable/disable meta tags as required.
-				 */
-				foreach ( WpssoConfig::$cf[ 'opt' ][ 'site_verify_meta_names' ] as $site_verify => $meta_name ) {
-
-					$fixed[ 'add_meta_name_' . $meta_name ] = empty( $opts[ $site_verify ] ) ? 0 : 1;
-				}
-
-				/*
 				 * Check for default values from network admin settings.
 				 */
 				if ( is_multisite() && is_array( $this->p->site_options ) ) {
@@ -412,7 +404,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 		 * See WpssoAdmin->init_check_options().
 		 * See WpssoAdmin->import_plugin_settings_json().
 		 */
-		public function check_options( $options_name, array $opts, $network = false ) {
+		public function check_options( $options_name, array $opts, $network = false, $doing_import = false ) {
 
 			if ( $this->p->debug->enabled ) {
 
@@ -444,7 +436,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 
 				$defs = $network ? $this->get_site_defaults() : $this->get_defaults();
 
-				$opts = $this->upgrade->options( $options_name, $opts, $defs, $network );
+				$opts = $this->upgrade->options( $options_name, $opts, $defs, $network, $doing_import );
 			}
 
 			/*
@@ -546,7 +538,18 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 				}
 
 				/*
-				 * Check for website verification IDs and enable/disable meta tags as required.
+				 * Check for website verification IDs and enable/disable meta tags as required (ie. a verification
+				 * ID enables the meta tag, no verification ID disables the meta tag).
+				 *
+				 * Default options:
+				 *
+				 *	'ahrefs_site_verify' => '',	// Ahrefs Website Verification ID.
+				 *	'baidu_site_verify'  => '',	// Baidu Website Verification ID.
+				 *	'fb_site_verify'     => '',	// Facebook Domain Verification ID.
+				 *	'g_site_verify'      => '',	// Google Website Verification ID.
+				 *	'bing_site_verify'   => '',	// Microsoft Bing Website Verification ID.
+				 *	'pin_site_verify'    => '',	// Pinterest Website Verification ID.
+				 *	'yandex_site_verify' => '',	// Yandex Website Verification ID.
 				 */
 				foreach ( WpssoConfig::$cf[ 'opt' ][ 'site_verify_meta_names' ] as $site_verify => $meta_name ) {
 
@@ -658,7 +661,14 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 			/*
 			 * Save options and show reminders.
 			 */
-			if ( $save_changes || $is_plugin_upg || $is_option_upg ) {
+			if ( $doing_import ) {
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'doing_import is true' );
+				}
+
+			} elseif ( $save_changes || $is_plugin_upg || $is_option_upg ) {
 
 				$this->save_options( $options_name, $opts, $network );
 			}
@@ -859,7 +869,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 				 */
 				if ( ! $network ) {
 
-					if ( empty( $this->p->options[ 'plugin_check_head' ] ) ) {
+					if ( empty( $opts[ 'plugin_check_head' ] ) ) {
 
 						delete_option( WPSSO_POST_CHECK_COUNT_NAME );
 					}

@@ -2335,7 +2335,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			} elseif ( is_array( $mixed ) ) {
 
 				return self::get_array_pretty( $mixed, $flatten = true );
-			
+
 			} elseif ( is_object( $mixed ) ) {
 
 				return get_class( $mixed );

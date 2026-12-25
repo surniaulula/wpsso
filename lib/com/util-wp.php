@@ -2817,44 +2817,44 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			try {
 
 				switch( $action ) {
-	
+
 					case 'add':
 					case 'add_option':
 					case 'raw_add_option':
-	
+
 						$success = add_option( $opt_name, $value, $deprecated = '', $autoload );
-	
+
 						break;
-	
+
 					case 'delete':
 					case 'delete_option':
 					case 'raw_delete_option':
-	
+
 						$success = delete_option( $opt_name );
-	
+
 						break;
-	
+
 					case 'get':
 					case 'get_option':
 					case 'raw_get_option':
-	
+
 						$success = get_option( $opt_name, $default );
-	
+
 						break;
-	
+
 					case 'update':
 					case 'update_option':
 					case 'raw_update_option':
-	
+
 						$old_value = get_option( $opt_name, $default );
-	
+
 						$success = update_option( $opt_name, $value, $autoload );
-	
+
 						break;
 				}
 
 			} finally {
-	
+
 				$wp_filter  = $saved_filter;	// Restore all filters.
 				$wp_actions = $saved_actions;	// Restore all actions.
 

@@ -675,7 +675,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$raw_types    = is_array( $_REQUEST[ '_notice_types' ] ) ? $_REQUEST[ '_notice_types' ] : explode( ',', $_REQUEST[ '_notice_types' ] );
 				$raw_types    = array_map( 'sanitize_key', $raw_types );
 				$notice_types = array_intersect( $this->all_types, $raw_types );	// Make sure only known types are provided.
-				
+
 				unset( $raw_types );
 			}
 
@@ -824,7 +824,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = time() + (int) $dismiss_info[ 'dismiss_time' ];
 
 			} else {
-			
+
 				$user_dismissed[ $dismiss_info[ 'notice_key' ] ] = 0;
 			}
 
@@ -1195,7 +1195,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 			}
 
 			$result = update_user_option( $user_id, $this->notices_name, $this->notice_cache[ $user_id ], $global = false );
-			
+
 			$this->notice_cache[ $user_id ] = array();
 
 			return $result;

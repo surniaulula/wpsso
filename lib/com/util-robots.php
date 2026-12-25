@@ -103,7 +103,7 @@ if ( ! class_exists( 'SucomUtilRobots' ) ) {
 				} elseif ( is_string( self::$default_directives[ $key ] ) ) {	// Default is string, so set as string.
 
 					$directives[ $key ] = (string) $value;
-				
+
 				} elseif ( is_integer( self::$default_directives[ $key ] ) ) {	// Default is integer, so set as integer.
 
 					$directives[ $key ] = (int) $value;

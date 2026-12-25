@@ -135,7 +135,7 @@ if ( ! class_exists( 'SucomPlugin' ) ) {
 		public static function is_plugin_installed( $plugin_base, $read_cache = true ) {
 
 			static $local_cache = array();	// Associative array of true/false values.
-			
+
 			if ( empty( $plugin_base ) || ! is_string( $plugin_base ) ) {	// Not a valid array key.
 
 				return false;

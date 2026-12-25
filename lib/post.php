@@ -1211,7 +1211,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				} elseif ( ! wp_verify_nonce( $_GET[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
 
-					$this->p->notice->err( sprintf( __( 'Nonce token validation failed for %1$s action "%2$s".', 'wpsso' ), 'post', $action_name ) );
+					$this->p->notice->err( sprintf( __( 'Nonce token validation failed for post action "%1$s".', 'wpsso' ), $action_name ) );
 
 				} else {
 

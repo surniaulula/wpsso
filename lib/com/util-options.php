@@ -42,7 +42,7 @@ if ( ! class_exists( 'SucomUtilOptions' ) ) {
 			$found_opts = array();
 
 			if ( ! is_string( $str ) || '' === $str ) {
-			
+
 				return $found_opts;
 			}
 
