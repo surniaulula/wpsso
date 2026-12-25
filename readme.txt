@@ -284,7 +284,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 		* `WpssoAdmin::load_settings_page()`
 		* `WpssoAdmin::export_plugin_settings_json()`
 		* `WpssoAdmin::import_plugin_settings_json()`
-	* Added edit capability checks in:
+	* Added capability check for actions in:
 		* `WpssoPost->load_meta_page()`
 		* `WpssoTerm->load_meta_page()`
 		* `WpssoUser->load_meta_page()`
@@ -295,7 +295,8 @@ Please note that we've started a complete code review starting with WPSSO Core v
 		* `WpssoOptions::check_options()`
 		* `WpssoUpgrade::options()`
 * **Developer Notes**
-	* Added `$doing_import` support to `WpssoOptions::check_options()` and `WpssoUpgrade::options()`.
+	* Added `$allow_spaces` argument to `SucomUtil::sanitize_file_name()`.
+	* Added `$doing_import` argument to `WpssoOptions::check_options()` and `WpssoUpgrade::options()`.
 	* Addressed `load_settings_page()` authorization and JSON import sanitation findings (props Liam Sharp).
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
