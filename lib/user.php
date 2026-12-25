@@ -753,37 +753,45 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 			}
 
 			$action_query = 'wpsso-action';
+			$action_value = SucomUtil::get_request_value( $action_query ) ;		// POST or GET with sanitize_text_field().
+			$action_value = SucomUtil::sanitize_hookname( $action_value );
+			$nonce_value  = SucomUtil::get_request_value( WPSSO_NONCE_NAME ) ;	// POST or GET with sanitize_text_field().
 
-			if ( ! empty( $_GET[ $action_query ] ) ) {
+			$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
 
-				$action_name = SucomUtil::sanitize_hookname( $_GET[ $action_query ] );
+			if ( ! empty( $action_value ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'found action query: ' . $action_name );
-
+					$this->p->debug->log( 'user action query value = ' . $action_value );
 				}
 
-				if ( empty( $_GET[ WPSSO_NONCE_NAME ] ) ) {	// WPSSO_NONCE_NAME is an md5() string
+				if ( empty( $nonce_value ) ) {
 
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'nonce token query field missing' );
+						$this->p->debug->log( 'nonce token validation field missing' );
 					}
 
-				} elseif ( ! wp_verify_nonce( $_GET[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
+				} elseif ( ! wp_verify_nonce( $nonce_value, WpssoAdmin::get_nonce_action() ) ) {
 
-					$this->p->notice->err( sprintf( __( 'Nonce token validation failed for user action "%1$s".', 'wpsso' ), $action_name ) );
+					$notice_msg = sprintf( __( 'Nonce token validation failed for user action "%1$s".', 'wpsso' ), $action_value );
+
+					$this->p->notice->err( $notice_msg );
+
+				} elseif ( ! $this->user_can_edit( $user_id ) ) {
+
+					$notice_msg = sprintf( __( 'Insufficient privileges for user ID %1$d action "%2$s".', 'wpsso' ), $user_id, $action_value );
+
+					$this->p->notice->err( $notice_msg );
 
 				} else {
 
-					$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
-
-					switch ( $action_name ) {
+					switch ( $action_value ) {
 
 						default:
 
-							do_action( 'wpsso_load_meta_page_user_' . $action_name, $user_id, $screen->id );
+							do_action( 'wpsso_load_meta_page_user_' . $action_value, $user_id );
 
 							break;
 					}
@@ -881,13 +889,14 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 				}
 
 				echo '<tr>';
-				echo '<th><label for="' . $about_key . '">' . esc_html( _x( $about_label, 'option label', 'wpsso' ) ) . '</label></th><td>';
+				echo '<th><label for="' . esc_attr( $about_key ) . '">' . esc_html( _x( $about_label, 'option label', 'wpsso' ) ) . '</label></th><td>';
 
 				foreach ( $this->get_user_about_meta_keys( $about_key ) as $meta_key ) {
 
 					$val = $user_id ? self::get_meta( $user_id, $meta_key, $single = true ) : '';
 
-					echo '<p><input type="text" class="regular-text" name="' . $meta_key . '" id="' . $meta_key . '" value="' . esc_attr( $val ) . '"></p>';
+					echo '<p><input type="text" class="regular-text" name="' . esc_attr( $meta_key ) . '" id="' .
+						esc_attr( $meta_key ) . '" value="' . esc_attr( $val ) . '"></p>';
 				}
 
 				switch ( $about_key ) {
@@ -1133,8 +1142,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 									/*
 									 * All other contact methods are assumed to be URLs.
 									 */
-
-									if ( false === strpos( $value, '://' ) ) {
+									if ( false === filter_var( $value, FILTER_VALIDATE_URL ) ) {
 
 										$value = '';
 									}
@@ -2043,6 +2051,8 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 		 * Add a 'Person (#)' link and filter to the user list page.
 		 */
 		public function add_person_view( $user_views ) {
+
+			if ( ! isset( $user_views[ 'all' ] ) ) return $user_views;	// Just in case.
 
 			$user_views    = array_reverse( $user_views );
 			$all_view_link = $user_views[ 'all' ];

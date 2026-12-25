@@ -26,8 +26,8 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		private $p;	// Plugin class object.
 
-		private $plugin_id          = null;	// Lowercase acronyn for main plugin.
-		private $ext_id             = null;	// Lowercase acronyn for main plugin or add-on.
+		private $plugin_id          = null;	// Lowercase acronym for main plugin.
+		private $ext_id             = null;	// Lowercase acronym for main plugin or add-on.
 		private $opts_name          = null;
 		private $admin_l10n         = 'sucomAdminPageL10n';
 		private $text_domain        = false;	// Text domain for plugin or add-on.
@@ -53,7 +53,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$this->opts_name =& $opts_name;
 			$this->options   =& $opts;
 			$this->defaults  =& $defs;
-			$this->ext_id    = empty( $ext_id ) ? $this->plugin_id : $ext_id;	// Lowercase acronyn for plugin or add-on.
+			$this->ext_id    = empty( $ext_id ) ? $this->plugin_id : $ext_id;	// Lowercase acronym for plugin or add-on.
 
 			$this->set_admin_l10n();
 			$this->set_text_domain( $this->ext_id );
@@ -140,7 +140,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * $ext_id is the lowercase acronyn for the plugin or add-on.
+		 * $ext_id is the lowercase acronym for the plugin or add-on.
 		 */
 		public function get_ext_id() {
 
@@ -163,7 +163,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * $ext_id is the lowercase acronyn for the plugin or add-on.
+		 * $ext_id is the lowercase acronym for the plugin or add-on.
 		 */
 		public function set_text_domain( $ext_id ) {
 
@@ -173,7 +173,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		/*
 		 * Get the text domain for the main plugin.
 		 *
-		 * $plugin_id is the lowercase acronyn for the main plugin.
+		 * $plugin_id is the lowercase acronym for the main plugin.
 		 */
 		public function set_default_text_domain( $plugin_id ) {
 
@@ -181,7 +181,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * $ext_id is the lowercase acronyn for the plugin or add-on.
+		 * $ext_id is the lowercase acronym for the plugin or add-on.
 		 */
 		public function get_plugin_text_domain( $ext_id ) {
 

@@ -1390,7 +1390,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 					if ( $custom_style_css = get_transient( $cache_id ) ) {
 
-						return '<style type="text/css">' . $custom_style_css . '</style>';
+						return '<style>' . $custom_style_css . '</style>';
 					}
 				}
 			}
@@ -1742,7 +1742,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				set_transient( $cache_id, $custom_style_css, $cache_exp_secs );
 			}
 
-			return '<style type="text/css">' . $custom_style_css . '</style>';
+			return '<style>' . $custom_style_css . '</style>';
 		}
 
 		private function get_notice_script() {

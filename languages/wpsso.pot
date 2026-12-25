@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.4-dev.1\n"
+"Project-Id-Version: WPSSO Core 22.10.4-dev.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -6940,7 +6940,7 @@ msgid "getting stamp.io ratings and reviews"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:238 gettext/gettext-lib-pro.php:249
-#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1861
+#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1871
 #: lib/pro/util/shorten.php:336 lib/pro/util/shorten.php:531
 #: lib/util-cache.php:669
 msgid "%s error:"
@@ -7362,303 +7362,303 @@ msgstr ""
 msgid "The Site Address URL value has been changed from %1$s to %2$s."
 msgstr ""
 
-#: lib/admin.php:626
+#: lib/admin.php:627
 msgctxt "plugin action link"
 msgid "Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:629
+#: lib/admin.php:631
 msgctxt "plugin action link"
 msgid "Plugin Add-ons"
 msgstr ""
 
-#: lib/admin.php:637
+#: lib/admin.php:640
 msgctxt "plugin action link"
 msgid "Add-on Settings"
 msgstr ""
 
-#: lib/admin.php:811
+#: lib/admin.php:814
 msgid "Plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:819
+#: lib/admin.php:822
 msgid "refresh the cache now"
 msgstr ""
 
-#: lib/admin.php:822
+#: lib/admin.php:825
 msgid "You can %1$s or let the cache refresh over the next %2$s."
 msgstr ""
 
-#: lib/admin.php:848
+#: lib/admin.php:851
 msgid "Nonce token validation failed for network options (update ignored)."
 msgstr ""
 
-#: lib/admin.php:856
+#: lib/admin.php:859
 msgid "Insufficient privileges to manage network options."
 msgstr ""
 
-#: lib/admin.php:891
+#: lib/admin.php:894
 msgid "Network plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:929
+#: lib/admin.php:937
 msgid "Nonce token validation failed for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:938
+#: lib/admin.php:946
 msgid "Insufficient privileges for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:961
+#: lib/admin.php:964
 msgid "%s cache files have been cleared."
 msgstr ""
 
-#: lib/admin.php:971
+#: lib/admin.php:974
 msgid "%s failed URL connections have been cleared."
 msgstr ""
 
-#: lib/admin.php:981
+#: lib/admin.php:984
 msgid "%s database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:991
+#: lib/admin.php:994
 msgid "%s expired transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1001
+#: lib/admin.php:1004
 msgid "%s database transients have been cleared (shortened URLs preserved)."
 msgstr ""
 
-#: lib/admin.php:1012
+#: lib/admin.php:1015
 msgid "%s shortened URL database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1025
+#: lib/admin.php:1028
 msgid "%s WordPress cron jobs have been cleared."
 msgstr ""
 
-#: lib/admin.php:1040
+#: lib/admin.php:1043
 msgid "The WordPress rewrite rules have been flushed."
 msgstr ""
 
-#: lib/admin.php:1066
+#: lib/admin.php:1069
 msgid "Metabox layout preferences for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1069
+#: lib/admin.php:1072
 msgid "Metabox layout preferences for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1084
+#: lib/admin.php:1087
 msgid "Dismissed notices for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1087
+#: lib/admin.php:1090
 msgid "Dismissed notices for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1104
+#: lib/admin.php:1107
 msgid ""
 "Image size settings have been reloaded with their default values and saved."
 msgstr ""
 
-#: lib/admin.php:1217
+#: lib/admin.php:1220
 msgid ""
 "Your current language selection [%1$s] is different from the default site "
 "language [%2$s]."
 msgstr ""
 
-#: lib/admin.php:1220
+#: lib/admin.php:1223
 msgid ""
 "Localized option values [%1$s] will be used for webpages and content in that "
 "language."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1335
+#: lib/admin.php:1336
 msgid "Profile updated."
 msgstr ""
 
 #. translators: %s is the Premium add-on short name.
-#: lib/admin.php:1455
+#: lib/admin.php:1456
 msgid "Upgrade to %s"
 msgstr ""
 
-#: lib/admin.php:1467
+#: lib/admin.php:1468
 msgctxt "submit button"
 msgid "Get %s"
 msgstr ""
 
-#: lib/admin.php:1553
+#: lib/admin.php:1554
 msgctxt "submit button"
 msgid "Save Profile Settings"
 msgstr ""
 
-#: lib/admin.php:1555
+#: lib/admin.php:1556
 msgctxt "submit button"
 msgid "Save Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:1679
+#: lib/admin.php:1680
 msgid "The %s plugin is not active and/or not found."
 msgstr ""
 
-#: lib/admin.php:1709
+#: lib/admin.php:1710
 msgid "Fetching %s notifications..."
 msgstr ""
 
-#: lib/admin.php:1821
+#: lib/admin.php:1822
 msgctxt "option comment"
 msgid "in %s"
 msgstr ""
 
-#: lib/admin.php:1837
+#: lib/admin.php:1838
 msgctxt "option label (very short)"
 msgid "Site Use"
 msgstr ""
 
-#: lib/admin.php:1858
+#: lib/admin.php:1859
 msgid "Return to %s"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1889
+#: lib/admin.php:1890
 msgid "Plugin <strong>activated</strong>."
 msgstr ""
 
 #. translators: %1$s is the URL, %2$s is the short plugin name.
-#: lib/admin.php:1910
+#: lib/admin.php:1911
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for %2$s and its add-"
 "ons</a> to check if newer versions are available."
 msgstr ""
 
 #. translators: %1$s is the URL.
-#: lib/admin.php:1919
+#: lib/admin.php:1920
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for WordPress "
 "(plugins, themes and translations)</a> to check if newer versions are "
 "available."
 msgstr ""
 
-#: lib/admin.php:1961
+#: lib/admin.php:1962
 msgid "Insufficient privileges to export plugin settings."
 msgstr ""
 
-#: lib/admin.php:2041
+#: lib/admin.php:2047
 msgid "Insufficient privileges to import plugin settings."
-msgstr ""
-
-#: lib/admin.php:2049
-msgctxt "upload error"
-msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
-msgstr ""
-
-#: lib/admin.php:2050
-msgctxt "upload error"
-msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
-msgstr ""
-
-#: lib/admin.php:2051
-msgctxt "upload error"
-msgid "The uploaded file was only partially uploaded."
-msgstr ""
-
-#: lib/admin.php:2052
-msgctxt "upload error"
-msgid "No file was uploaded."
-msgstr ""
-
-#: lib/admin.php:2053
-msgctxt "upload error"
-msgid "Missing a temporary folder."
-msgstr ""
-
-#: lib/admin.php:2054
-msgctxt "upload error"
-msgid "Error writing to target directory."
 msgstr ""
 
 #: lib/admin.php:2055
 msgctxt "upload error"
+msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
+msgstr ""
+
+#: lib/admin.php:2056
+msgctxt "upload error"
+msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
+msgstr ""
+
+#: lib/admin.php:2057
+msgctxt "upload error"
+msgid "The uploaded file was only partially uploaded."
+msgstr ""
+
+#: lib/admin.php:2058
+msgctxt "upload error"
+msgid "No file was uploaded."
+msgstr ""
+
+#: lib/admin.php:2059
+msgctxt "upload error"
+msgid "Missing a temporary folder."
+msgstr ""
+
+#: lib/admin.php:2060
+msgctxt "upload error"
+msgid "Error writing to target directory."
+msgstr ""
+
+#: lib/admin.php:2061
+msgctxt "upload error"
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: lib/admin.php:2075
+#: lib/admin.php:2081
 msgctxt "upload error"
 msgid ""
 "The %1$s settings file is larger than the maximum of %2$d bytes allowed."
 msgstr ""
 
-#: lib/admin.php:2082
+#: lib/admin.php:2088
 msgctxt "upload error"
 msgid "The uploaded file path and/or name is invalid."
 msgstr ""
 
-#: lib/admin.php:2095
+#: lib/admin.php:2101
 msgctxt "upload error"
 msgid "The %1$s settings archive file appears to be empty or corrupted."
 msgstr ""
 
-#: lib/admin.php:2105
+#: lib/admin.php:2111
 msgctxt "upload error"
 msgid "The %1$s settings could not be decoded into a settings array."
 msgstr ""
 
-#: lib/admin.php:2122
+#: lib/admin.php:2128
 msgid "Import of plugin and add-on settings is complete."
 msgstr ""
 
-#: lib/admin.php:2127
+#: lib/admin.php:2133
 msgid "Import of plugin and add-on settings has failed."
-msgstr ""
-
-#: lib/admin.php:2579
-msgctxt "plugin action link"
-msgid "Plugin Details and Update"
-msgstr ""
-
-#: lib/admin.php:2580
-msgctxt "plugin action link"
-msgid "Add-on Details and Update"
 msgstr ""
 
 #: lib/admin.php:2585
 msgctxt "plugin action link"
-msgid "Plugin Details"
+msgid "Plugin Details and Update"
 msgstr ""
 
 #: lib/admin.php:2586
 msgctxt "plugin action link"
+msgid "Add-on Details and Update"
+msgstr ""
+
+#: lib/admin.php:2591
+msgctxt "plugin action link"
+msgid "Plugin Details"
+msgstr ""
+
+#: lib/admin.php:2592
+msgctxt "plugin action link"
 msgid "Add-on Details"
 msgstr ""
 
-#: lib/admin.php:2597
+#: lib/admin.php:2603
 msgctxt "plugin action link"
 msgid "Plugin Details and Install"
 msgstr ""
 
-#: lib/admin.php:2598
+#: lib/admin.php:2604
 msgctxt "plugin action link"
 msgid "Add-on Details and Install"
 msgstr ""
 
-#: lib/admin.php:2604
+#: lib/admin.php:2610
 msgctxt "plugin action link"
 msgid "About Page"
 msgstr ""
 
-#: lib/admin.php:2611
+#: lib/admin.php:2617
 msgctxt "plugin action link"
 msgid "Documentation"
 msgstr ""
 
-#: lib/admin.php:2618
+#: lib/admin.php:2624
 msgctxt "plugin action link"
 msgid "%s Support"
 msgstr ""
 
-#: lib/admin.php:2625
+#: lib/admin.php:2631
 msgctxt "plugin action link"
 msgid "Community Forum"
 msgstr ""
@@ -11428,8 +11428,8 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1831 lib/user.php:1922
-#: lib/user.php:2052
+#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1839 lib/user.php:1930
+#: lib/user.php:2062
 msgctxt "user role"
 msgid "Person"
 msgstr ""
@@ -14927,140 +14927,144 @@ msgstr ""
 msgid "Nonce token validation failed for post action \"%1$s\"."
 msgstr ""
 
-#: lib/post.php:1345
+#: lib/post.php:1220
+msgid "Insufficient privileges for post ID %1$d action \"%2$s\"."
+msgstr ""
+
+#: lib/post.php:1351
 msgid "Checking %1$s for duplicate meta tags..."
 msgstr ""
 
-#: lib/post.php:1378
+#: lib/post.php:1384
 msgid "The webpage HTML retrieved from %1$s is %2$s bytes."
 msgstr ""
 
-#: lib/post.php:1381
+#: lib/post.php:1387
 msgid ""
 "This exceeds the maximum limit of %1$s bytes imposed by the Google crawler."
 msgstr ""
 
-#: lib/post.php:1384
+#: lib/post.php:1390
 msgid ""
 "If you do not reduce the webpage HTML size, Google will refuse to crawl this "
 "webpage."
 msgstr ""
 
-#: lib/post.php:1414
+#: lib/post.php:1420
 msgid "Retrieving the webpage HTML for %1$s took %2$s seconds."
 msgstr ""
 
-#: lib/post.php:1416
+#: lib/post.php:1422
 msgid ""
 "This exceeds the recommended limit of %1$s seconds (crawlers often time-out "
 "after %2$s seconds)."
 msgstr ""
 
-#: lib/post.php:1418
+#: lib/post.php:1424
 msgid "Please consider improving the speed of your site."
 msgstr ""
 
-#: lib/post.php:1419
+#: lib/post.php:1425
 msgid ""
 "As an added benefit, a faster site will also improve ranking in search "
 "results."
 msgstr ""
 
-#: lib/post.php:1433
+#: lib/post.php:1439
 msgid "Error retrieving content from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/post.php:1447
+#: lib/post.php:1454
 msgid "An %1$s tag was not found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1462
+#: lib/post.php:1469
 msgid "No %1$s HTML tags were found in <a href=\"%2$s\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1479
+#: lib/post.php:1486
 msgid ""
 "The %1$s meta tags and Schema markup section was not found in <a href=\"%2$s"
 "\">%2$s</a>."
 msgstr ""
 
-#: lib/post.php:1482
+#: lib/post.php:1489
 msgid "Does a caching plugin or service need to be refreshed?"
 msgstr ""
 
-#: lib/post.php:1515
+#: lib/post.php:1522
 msgid "The PHP %1$s function failed to remove the %2$s meta tag section."
 msgstr ""
 
-#: lib/post.php:1517
+#: lib/post.php:1524
 msgid ""
 "This could indicate a problem with PHP's PCRE library, or an optimization "
 "plugin / service corrupting the webpage HTML."
 msgstr ""
 
-#: lib/post.php:1519
+#: lib/post.php:1526
 msgid ""
 "You should consider updating or having your hosting provider update your PHP "
 "installation and its PCRE library."
 msgstr ""
 
-#: lib/post.php:1539
+#: lib/post.php:1546
 msgid ""
 "Conflict detected - your theme or another plugin is adding %1$s to the head "
 "section of this webpage."
 msgstr ""
 
-#: lib/post.php:1558
+#: lib/post.php:1565
 msgid ""
-"An error occured parsing the head meta tags from <a href=\"%1$s\">%1$s</a> "
+"An error occurred parsing the head meta tags from <a href=\"%1$s\">%1$s</a> "
 "(no \"link\" or \"meta\" HTML tags were found)."
 msgstr ""
 
-#: lib/post.php:1560
+#: lib/post.php:1567
 msgid ""
 "The webpage may contain HTML syntax errors preventing PHP from successfully "
 "parsing the HTML document."
 msgstr ""
 
-#: lib/post.php:1563
+#: lib/post.php:1570
 msgid ""
 "Please review the <a href=\"%1$s\">W3C Markup Validator</a> results and "
 "correct any syntax errors."
 msgstr ""
 
-#: lib/post.php:1606
+#: lib/post.php:1613
 msgid "%1$d duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1608
+#: lib/post.php:1615
 msgid "Check %1$d of %2$d failed (will retry)..."
 msgstr ""
 
-#: lib/post.php:1616
+#: lib/post.php:1623
 msgid "Awesome! No duplicate meta tags found."
 msgstr ""
 
-#: lib/post.php:1620
+#: lib/post.php:1627
 msgid "Debug option is enabled - will keep repeating duplicate check..."
 msgstr ""
 
-#: lib/post.php:1624
+#: lib/post.php:1631
 msgid "Check %1$d of %2$d successful..."
 msgstr ""
 
-#: lib/post.php:1820
+#: lib/post.php:1830
 msgid "ajax request invalid nonce"
 msgstr ""
 
-#: lib/post.php:1837
+#: lib/post.php:1847
 msgid "post id %s invalid for metadata"
 msgstr ""
 
-#: lib/post.php:1841
+#: lib/post.php:1851
 msgid "user id %s cannot edit post id %s"
 msgstr ""
 
-#: lib/post.php:2104
+#: lib/post.php:2114
 msgid "Insufficient privileges to edit %1$s ID %2$s."
 msgstr ""
 
@@ -15922,11 +15926,15 @@ msgctxt "module name"
 msgid "term"
 msgstr ""
 
-#: lib/term.php:775
+#: lib/term.php:778
 msgid "Nonce token validation failed for term action \"%1$s\"."
 msgstr ""
 
-#: lib/term.php:990
+#: lib/term.php:784
+msgid "Insufficient privileges for term ID %1$d action \"%2$s\"."
+msgstr ""
+
+#: lib/term.php:999
 msgid "Insufficient privileges to edit term ID %1$s."
 msgstr ""
 
@@ -15971,72 +15979,76 @@ msgctxt "module name"
 msgid "user"
 msgstr ""
 
-#: lib/user.php:776
+#: lib/user.php:778
 msgid "Nonce token validation failed for user action \"%1$s\"."
 msgstr ""
 
-#: lib/user.php:897
+#: lib/user.php:784
+msgid "Insufficient privileges for user ID %1$d action \"%2$s\"."
+msgstr ""
+
+#: lib/user.php:906
 msgid "Examples: Dr, Mrs, Mr."
 msgstr ""
 
-#: lib/user.php:903
+#: lib/user.php:912
 msgid "Examples: CPA, Esq., M.D., P.E., PhD., PMP, RN"
 msgstr ""
 
-#: lib/user.php:1009
+#: lib/user.php:1018
 msgid "(not a Facebook Pages URL)"
 msgstr ""
 
-#: lib/user.php:1685
+#: lib/user.php:1693
 msgid "Insufficient privileges to edit user ID %1$s."
 msgstr ""
 
-#: lib/user.php:1758 lib/user.php:1833
+#: lib/user.php:1766 lib/user.php:1841
 msgctxt "task name"
 msgid "add the Person role"
 msgstr ""
 
-#: lib/user.php:1766
+#: lib/user.php:1774
 msgid ""
 "A background task will begin in the next %1$s to %2$s for content creators."
 msgstr ""
 
-#: lib/user.php:1806
+#: lib/user.php:1814
 msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1843 lib/user.php:1934 lib/util-cache.php:378
+#: lib/user.php:1851 lib/user.php:1942 lib/util-cache.php:378
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
 
-#: lib/user.php:1844
+#: lib/user.php:1852
 msgid "A task to %1$s to content creators was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1878
+#: lib/user.php:1886
 msgid "The %1$s role has been added to %2$d content creators."
 msgstr ""
 
-#: lib/user.php:1879 lib/user.php:1980
+#: lib/user.php:1887 lib/user.php:1988
 msgid "The total execution time for this task was %s."
 msgstr ""
 
-#: lib/user.php:1895 lib/user.php:1924
+#: lib/user.php:1903 lib/user.php:1932
 msgctxt "task name"
 msgid "remove the Person role"
 msgstr ""
 
-#: lib/user.php:1903
+#: lib/user.php:1911
 msgid "A background task will begin in the next %1$s to %2$s from all users."
 msgstr ""
 
-#: lib/user.php:1935
+#: lib/user.php:1943
 msgid "A task to %1$s from all users was started at %2$s."
 msgstr ""
 
-#: lib/user.php:1979
+#: lib/user.php:1987
 msgid "The %1$s role has been removed from %2$d users."
 msgstr ""
 

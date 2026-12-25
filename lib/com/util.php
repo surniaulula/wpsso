@@ -1784,7 +1784,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 			return $css_id;
 		}
 
-		public static function sanitize_file_name( $file_name ) {
+		public static function sanitize_file_name( $file_name, $allow_spaces = false ) {
 
 			if ( '' === $file_name ) {	// Just in case.
 
@@ -1796,9 +1796,15 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			$file_name = preg_replace( '#\x{00a0}#siu', ' ', $file_name );
 			$file_name = str_replace( $special_chars, '', $file_name );
-			$file_name = str_replace( array( '%20', '+' ), '-', $file_name );
+
+			if ( $allow_spaces ) {
+
+				$file_name = str_replace( array( '%20', '+' ), ' ', $file_name );
+
+			} else $file_name = str_replace( array( '%20', '+', ' ' ), '-', $file_name );
+
 			$file_name = preg_replace( '/[\r\n\t -]+/', '-', $file_name );
-			$file_name = trim( $file_name, '.-_' );
+			$file_name = trim( $file_name, '.-_ ' );
 
 			return $file_name;
 		}

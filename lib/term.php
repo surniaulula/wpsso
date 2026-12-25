@@ -698,6 +698,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			if ( $this->p->debug->enabled ) {
 
 				$this->p->debug->log( 'screen id = ' . $screen->id );
+				$this->p->debug->log( 'query term id = ' . $this->query_term_id );
 				$this->p->debug->log( 'query tax slug = ' . $this->query_tax_slug );
 			}
 
@@ -726,7 +727,6 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'term id = ' . $this->query_term_id );
 				$this->p->debug->log( 'home url = ' . get_option( 'home' ) );
 				$this->p->debug->log( 'locale current = ' . SucomUtilWP::get_locale() );
 				$this->p->debug->log( 'locale default = ' . SucomUtilWP::get_locale( 'default' ) );
@@ -734,7 +734,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 				$this->p->debug->log( SucomUtil::get_array_pretty( $mod ) );
 			}
 
-			if ( $this->query_term_id && ! empty( $this->p->options[ 'plugin_add_to_tax_' . $this->query_tax_slug ] ) ) {
+			if ( $mod[ 'id' ] && ! empty( $this->p->options[ 'plugin_add_to_tax_' . $mod[ 'tax_slug' ] ] ) ) {
 
 				do_action( 'wpsso_admin_term_head', $mod, $screen->id );
 
@@ -753,36 +753,45 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			}
 
 			$action_query = 'wpsso-action';
+			$action_value = SucomUtil::get_request_value( $action_query ) ;		// POST or GET with sanitize_text_field().
+			$action_value = SucomUtil::sanitize_hookname( $action_value );
+			$nonce_value  = SucomUtil::get_request_value( WPSSO_NONCE_NAME ) ;	// POST or GET with sanitize_text_field().
 
-			if ( ! empty( $_GET[ $action_query ] ) ) {
+			$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
 
-				$action_name = SucomUtil::sanitize_hookname( $_GET[ $action_query ] );
+			if ( ! empty( $action_value ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'found action query: ' . $action_name );
+					$this->p->debug->log( 'term action query value = ' . $action_value );
 				}
 
-				if ( empty( $_GET[ WPSSO_NONCE_NAME ] ) ) {	// WPSSO_NONCE_NAME is an md5() string
+				if ( empty( $nonce_value ) ) {
 
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'nonce token query field missing' );
+						$this->p->debug->log( 'nonce token validation field missing' );
 					}
 
-				} elseif ( ! wp_verify_nonce( $_GET[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
+				} elseif ( ! wp_verify_nonce( $nonce_value, WpssoAdmin::get_nonce_action() ) ) {
 
-					$this->p->notice->err( sprintf( __( 'Nonce token validation failed for term action "%1$s".', 'wpsso' ), $action_name ) );
+					$notice_msg = sprintf( __( 'Nonce token validation failed for term action "%1$s".', 'wpsso' ), $action_value );
+
+					$this->p->notice->err( $notice_msg );
+
+				} elseif ( ! $this->user_can_edit( $mod[ 'id' ], $mod[ 'term_tax_id' ] ) ) {
+
+					$notice_msg = sprintf( __( 'Insufficient privileges for term ID %1$d action "%2$s".', 'wpsso' ), $mod[ 'id' ], $action_value );
+
+					$this->p->notice->err( $notice_msg );
 
 				} else {
 
-					$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
-
-					switch ( $action_name ) {
+					switch ( $action_value ) {
 
 						default:
 
-							do_action( 'wpsso_load_meta_page_term_' . $action_name, $this->query_term_id );
+							do_action( 'wpsso_load_meta_page_term_' . $action_value, $mod[ 'id' ], $mod[ 'tax_slug' ] );
 
 							break;
 					}
@@ -870,7 +879,7 @@ if ( ! class_exists( 'WpssoTerm' ) ) {
 			/*
 			 * Keep the original 800px width for the form table and allow metaboxes to take the screen width.
 			 */
-			echo '<style type="text/css">';
+			echo '<style>';
 			echo 'div.wrap form#edittag { max-width:none; }';
 			echo 'div.wrap form#edittag table.form-table { max-width:800px; }';
 			echo '</style>' . "\n";

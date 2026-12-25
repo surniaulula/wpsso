@@ -74,7 +74,7 @@ if ( ! class_exists( 'WpssoMedia' ) ) {
 			/*
 			 * Hide the "suggested image dimensions" as they are less than the minimum we suggest here.
 			 */
-			echo '<style type="text/css">p.suggested-dimensions{ display:none; }</style>' . "\n";
+			echo '<style>p.suggested-dimensions{ display:none; }</style>' . "\n";
 		}
 
 		/*

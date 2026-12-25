@@ -819,7 +819,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( false === $update ) {
 
-					if ( isset( $post_obj->post_status ) && 'auto-draft' === $post_obj->post_status ) {
+					if ( $post_obj instanceof WP_Post && isset( $post_obj->post_status ) && 'auto-draft' === $post_obj->post_status ) {
 
 						if ( ! empty( $this->p->options[ 'plugin_add_to_' . $post_obj->post_type ] ) ) {
 
@@ -1066,16 +1066,15 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				$this->p->debug->log( 'calling get_post_object( $use_post = true )' );
 			}
 
-			$post_obj = SucomUtilWP::get_post_object( $use_post = true );
-			$post_id  = empty( $post_obj->ID ) ? 0 : $post_obj->ID;
+			$mod = $this->get_mod( $use_post = true );
 
-			if ( ! $post_obj instanceof WP_Post ) {
+			if ( ! $mod[ 'wp_obj' ] instanceof WP_Post ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					if ( is_object( $post_obj ) ) {
+					if ( is_object( $mod[ 'wp_obj' ] ) ) {
 
-						$this->p->debug->log( 'exiting early: ' . get_class( $post_obj ) . ' object is not an instance of WP_Post' );
+						$this->p->debug->log( 'exiting early: ' . get_class( $mod[ 'wp_obj' ] ) . ' object is not an instance of WP_Post' );
 
 					} else $this->p->debug->log( 'exiting early: post object is not an object' );
 				}
@@ -1098,11 +1097,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			 *	If the post type is 'revision'.
 			 *	If the post status is 'trash'.
 			 */
-			if ( ! $this->post_can_have_meta( $post_obj ) ) {
+			if ( ! $this->post_can_have_meta( $mod[ 'wp_obj' ] ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: post id ' . $post_id . ' invalid for metadata' );
+					$this->p->debug->log( 'exiting early: post id ' . $mod[ 'id' ] . ' invalid for metadata' );
 				}
 
 				return;
@@ -1111,7 +1110,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: post id ' . $post_id . ' is being trashed' );
+					$this->p->debug->log( 'exiting early: post id ' . $mod[ 'id' ] . ' is being trashed' );
 				}
 
 				return;
@@ -1120,17 +1119,15 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'exiting early: post id ' . $post_id . ' is being deleted' );
+					$this->p->debug->log( 'exiting early: post id ' . $mod[ 'id' ] . ' is being deleted' );
 				}
 
 				return;
 			}
 
-			$mod = $this->get_mod( $post_id );
-
 			if ( $this->p->debug->enabled ) {
 
-				$this->p->debug->log( 'post id = ' . $post_id );
+				$this->p->debug->log( 'post id = ' . $mod[ 'id' ] );
 				$this->p->debug->log( 'home url = ' . get_option( 'home' ) );
 				$this->p->debug->log( 'locale current = ' . SucomUtilWP::get_locale() );
 				$this->p->debug->log( 'locale default = ' . SucomUtilWP::get_locale( 'default' ) );
@@ -1145,11 +1142,11 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 					$this->p->debug->log( 'skipping head: doing block editor for metabox' );
 				}
 
-			} elseif ( empty( $this->p->options[ 'plugin_add_to_' . $post_obj->post_type ] ) ) {
+			} elseif ( empty( $this->p->options[ 'plugin_add_to_' . $mod[ 'post_type' ] ] ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'skipping head: metabox not enabled for post type ' . $post_obj->post_type );
+					$this->p->debug->log( 'skipping head: metabox not enabled for post type ' . $mod[ 'post_type' ] );
 				}
 
 			} else {
@@ -1178,50 +1175,59 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 						$check_head = empty( $this->p->options[ 'plugin_check_head' ] ) ? false : true;
 
-						if ( apply_filters( 'wpsso_check_post_head', $check_head, $post_id, $post_obj ) ) {
+						if ( apply_filters( 'wpsso_check_post_head', $check_head, $mod[ 'id' ] ) ) {
 
 							if ( $this->p->debug->enabled ) {
 
 								$this->p->debug->log( 'checking post head' );
 							}
 
-							$this->check_post_head( $post_id, $post_obj );
+							$this->check_post_head( $mod[ 'id' ], $mod[ 'wp_obj' ] );
 						}
 					}
 				}
 			}
 
 			$action_query = 'wpsso-action';
+			$action_value = SucomUtil::get_request_value( $action_query ) ;		// POST or GET with sanitize_text_field().
+			$action_value = SucomUtil::sanitize_hookname( $action_value );
+			$nonce_value  = SucomUtil::get_request_value( WPSSO_NONCE_NAME ) ;	// POST or GET with sanitize_text_field().
 
-			if ( ! empty( $_GET[ $action_query ] ) ) {
+			$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
 
-				$action_name = SucomUtil::sanitize_hookname( $_GET[ $action_query ] );
+			if ( ! empty( $action_value ) ) {
 
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'found action query: ' . $action_name );
+					$this->p->debug->log( 'post action query value = ' . $action_value );
 				}
 
-				if ( empty( $_GET[ WPSSO_NONCE_NAME ] ) ) {	// WPSSO_NONCE_NAME is an md5() string
+				if ( empty( $nonce_value ) ) {
 
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'nonce token query field missing' );
+						$this->p->debug->log( 'nonce token validation field missing' );
 					}
 
-				} elseif ( ! wp_verify_nonce( $_GET[ WPSSO_NONCE_NAME ], WpssoAdmin::get_nonce_action() ) ) {
+				} elseif ( ! wp_verify_nonce( $nonce_value, WpssoAdmin::get_nonce_action() ) ) {
 
-					$this->p->notice->err( sprintf( __( 'Nonce token validation failed for post action "%1$s".', 'wpsso' ), $action_name ) );
+					$notice_msg = sprintf( __( 'Nonce token validation failed for post action "%1$s".', 'wpsso' ), $action_value );
+
+					$this->p->notice->err( $notice_msg );
+
+				} elseif ( ! $this->user_can_edit( $mod[ 'id' ] ) ) {
+
+					$notice_msg = sprintf( __( 'Insufficient privileges for post ID %1$d action "%2$s".', 'wpsso' ), $mod[ 'id' ], $action_value );
+
+					$this->p->notice->err( $notice_msg );
 
 				} else {
 
-					$_SERVER[ 'REQUEST_URI' ] = remove_query_arg( array( $action_query, WPSSO_NONCE_NAME ) );
-
-					switch ( $action_name ) {
+					switch ( $action_value ) {
 
 						default:
 
-							do_action( 'wpsso_load_meta_page_post_' . $action_name, $post_id, $post_obj );
+							do_action( 'wpsso_load_meta_page_post_' . $action_value, $mod[ 'id' ] );
 
 							break;
 					}
@@ -1343,7 +1349,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			if ( $is_admin ) {
 
 				$this->p->notice->inf( sprintf( __( 'Checking %1$s for duplicate meta tags...', 'wpsso' ),
-					'<a href="' . $check_url . '">' . $check_url_htmlenc . '</a>' ) );
+					'<a href="' . esc_url( $check_url ) . '">' . $check_url_htmlenc . '</a>' ) );
 			}
 
 			/*
@@ -1359,9 +1365,9 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			$webpage_html = $this->p->cache->get( $check_url, $format = 'raw', $cache_type = 'transient', $exp_secs, $pre_ext = '', $curl_opts );
 			$url_mtime    = $this->p->cache->get_url_mtime( $check_url );
 			$html_size    = strlen( $webpage_html );
-			$error_size   = (int) SucomUtil::get_const( 'WPSSO_DUPE_CHECK_ERROR_SIZE', 2500000 );
-			$warning_time = (int) SucomUtil::get_const( 'WPSSO_DUPE_CHECK_WARNING_TIME', 2.5 );
-			$timeout_time = (int) SucomUtil::get_const( 'WPSSO_DUPE_CHECK_TIMEOUT_TIME', 3.0 );
+			$error_size   = SucomUtil::get_const( 'WPSSO_DUPE_CHECK_ERROR_SIZE', 2500000 );
+			$warning_time = SucomUtil::get_const( 'WPSSO_DUPE_CHECK_WARNING_TIME', 2.5 );
+			$timeout_time = SucomUtil::get_const( 'WPSSO_DUPE_CHECK_TIMEOUT_TIME', 3.0 );
 
 			if ( $html_size > $error_size ) {
 
@@ -1376,7 +1382,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				if ( $is_admin && ! $this->p->debug->enabled ) {
 
 					$notice_msg = sprintf( __( 'The webpage HTML retrieved from %1$s is %2$s bytes.', 'wpsso' ),
-						'<a href="' . $check_url . '">' . $check_url_htmlenc . '</a>', $html_size ) . ' ';
+						'<a href="' . esc_url( $check_url ) . '">' . $check_url_htmlenc . '</a>', $html_size ) . ' ';
 
 					$notice_msg .= sprintf( __( 'This exceeds the maximum limit of %1$s bytes imposed by the Google crawler.', 'wpsso' ),
 						$error_size ) . ' ';
@@ -1412,7 +1418,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 					$this->p->notice->warn(
 						sprintf( __( 'Retrieving the webpage HTML for %1$s took %2$s seconds.', 'wpsso' ),
-							'<a href="' . $check_url . '">' . $check_url_htmlenc . '</a>', $url_mtime ) . ' ' .
+							'<a href="' . esc_url( $check_url ) . '">' . $check_url_htmlenc . '</a>', $url_mtime ) . ' ' .
 						sprintf( __( 'This exceeds the recommended limit of %1$s seconds (crawlers often time-out after %2$s seconds).',
 							'wpsso' ), $warning_time, $timeout_time ) . ' ' .
 						__( 'Please consider improving the speed of your site.', 'wpsso' ) . ' ' .
@@ -1430,7 +1436,8 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 				if ( $is_admin ) {
 
-					$this->p->notice->err( sprintf( __( 'Error retrieving content from <a href="%1$s">%1$s</a>.', 'wpsso' ), $check_url ) );
+					$this->p->notice->err( sprintf( __( 'Error retrieving content from <a href="%1$s">%1$s</a>.', 'wpsso' ),
+						esc_url( $check_url ) ) );
 				}
 
 				return;	// Stop here.
@@ -1445,7 +1452,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				if ( $is_admin ) {
 
 					$this->p->notice->err( sprintf( __( 'An %1$s tag was not found in <a href="%2$s">%2$s</a>.', 'wpsso' ),
-						'&lt;html&gt;', $check_url ) );
+						'&lt;html&gt;', esc_url( $check_url ) ) );
 				}
 
 				return;	// Stop here
@@ -1460,7 +1467,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 				if ( $is_admin ) {
 
 					$this->p->notice->err( sprintf( __( 'No %1$s HTML tags were found in <a href="%2$s">%2$s</a>.', 'wpsso' ),
-						'&lt;meta/&gt;', $check_url ) );
+						'&lt;meta/&gt;', esc_url( $check_url ) ) );
 				}
 
 				return;	// Stop here.
@@ -1477,7 +1484,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 					$short_name = $this->p->cf[ 'plugin' ][ 'wpsso' ][ 'short' ];
 
 					$notice_msg = sprintf( __( 'The %1$s meta tags and Schema markup section was not found in <a href="%2$s">%2$s</a>.',
-						'wpsso' ), $short_name, $check_url ) . ' ';
+						'wpsso' ), $short_name, esc_url( $check_url ) ) . ' ';
 
 					$notice_msg .= __( 'Does a caching plugin or service need to be refreshed?', 'wpsso' );
 
@@ -1555,13 +1562,13 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 						$settings_page_url = $this->p->util->get_admin_url( 'general#sucom-tabset_social_search-tab_pinterest' );
 
-						$notice_msg = sprintf( __( 'An error occured parsing the head meta tags from <a href="%1$s">%1$s</a> (no "link" or "meta" HTML tags were found).', 'wpsso' ), $check_url ) . ' ';
+						$notice_msg = sprintf( __( 'An error occurred parsing the head meta tags from <a href="%1$s">%1$s</a> (no "link" or "meta" HTML tags were found).', 'wpsso' ), $check_url ) . ' ';
 
 						$notice_msg .= __( 'The webpage may contain HTML syntax errors preventing PHP from successfully parsing the HTML document.',
 							'wpsso' ) . ' ';
 
 						$notice_msg .= sprintf( __( 'Please review the <a href="%1$s">W3C Markup Validator</a> results and correct any syntax errors.',
-							'wpsso' ), $validator_url ) . ' ';
+							'wpsso' ), esc_url( $validator_url ) ) . ' ';
 
 						$notice_key = 'possible-html-syntax-errors-for-' . $check_url;
 
@@ -1704,18 +1711,21 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 			$admin_bar_class = apply_filters( 'wp_admin_bar_class', 'WP_Admin_Bar' );
 			$ajax_admin_bar  = new $admin_bar_class;
 			$parent_id       = $this->p->page->add_admin_bar_menu_validate( $ajax_admin_bar, $post_obj->ID );
+			$nodes           = $ajax_admin_bar->get_nodes();
+			$menu_class      = 'ab-submenu';
 			$metabox_html    = '';
 
-			if ( empty( $parent_id ) ) {
+			if ( empty( $parent_id ) || ! isset( $nodes[ $parent_id ] ) || ! is_object( $nodes[ $parent_id ] ) ) {
 
 				die( $metabox_html );
 			}
 
-			$nodes       = $ajax_admin_bar->get_nodes();
-			$parent_node = $nodes[ $parent_id ];
-			$menu_class  = 'ab-submenu' . ( empty( $parent_node->meta[ 'class' ] ) ? '' : $parent_node->meta[ 'class' ] );
+			if ( ! empty( $nodes[ $parent_id ]->meta[ 'class' ] ) ) {
 
-			$metabox_html .= '<ul id="' . esc_attr( 'wp-admin-bar-' . $parent_node->id . '-default' ) . '"';
+				$menu_class  .= $nodes[ $parent_id ]->meta[ 'class' ];
+			}
+
+			$metabox_html .= '<ul id="' . esc_attr( 'wp-admin-bar-' . $nodes[ $parent_id ]->id . '-default' ) . '"';
 			$metabox_html .= $menu_class ? ' class="' . esc_attr( trim( $menu_class ) ) . '"' : '';
 			$metabox_html .= '>';
 

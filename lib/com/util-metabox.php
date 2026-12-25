@@ -159,7 +159,7 @@ if ( ! class_exists( 'SucomUtilMetabox' ) ) {
 
 			$custom_style_css = self::minify_css( $custom_style_css, $metabox_id );
 
-			return '<style type="text/css">' . $custom_style_css . '</style>';
+			return '<style>' . $custom_style_css . '</style>';
 		}
 	}
 }

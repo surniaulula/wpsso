@@ -618,7 +618,7 @@ if ( ! class_exists( 'WpssoStyle' ) ) {
 
 					$banners = $this->p->cf[ 'plugin' ][ $ext ][ 'assets' ][ 'banners' ];
 
-					echo '<style type="text/css">' . "\n";
+					echo '<style>' . "\n";
 
 					/*
 					 * Banner image array keys are 'low' and 'high'.
@@ -641,7 +641,7 @@ if ( ! class_exists( 'WpssoStyle' ) ) {
 			}
 
 			echo '
-				<style type="text/css">
+				<style>
 
 					/*
 					 * Hide the plugin name overlay.
