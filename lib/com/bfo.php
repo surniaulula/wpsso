@@ -38,8 +38,6 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 		/*
 		 * Wildcard method callbacks are added after each filter hook to check the output buffer for a non-empty string.
-		 *
-		 * The urlencoded wildcard suffix is used to extract the previous / reference hook priority and name.
 		 */
 		public function __call( $method_name, $args ) {
 

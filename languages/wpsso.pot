@@ -2926,44 +2926,44 @@ msgid "Zimbabwe"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:5 gettext/gettext-lib-com.php:24
-#: gettext/gettext-lib-com.php:61 lib/com/bfo.php:297 lib/com/cache.php:95
+#: gettext/gettext-lib-com.php:61 lib/com/bfo.php:295 lib/com/cache.php:95
 #: lib/com/notice.php:72
 msgid "%s Notice"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:6 gettext/gettext-lib-com.php:25
-#: gettext/gettext-lib-com.php:62 lib/com/bfo.php:300 lib/com/cache.php:100
+#: gettext/gettext-lib-com.php:62 lib/com/bfo.php:298 lib/com/cache.php:100
 #: lib/com/notice.php:77
 msgid "Notice"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:7 lib/com/bfo.php:314
+#: gettext/gettext-lib-com.php:7 lib/com/bfo.php:312
 msgid ""
 "The \"%1$s\" hook with priority %2$d in the \"%3$s\" filter has incorrectly "
 "sent output to the webpage."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:8 lib/com/bfo.php:317
+#: gettext/gettext-lib-com.php:8 lib/com/bfo.php:315
 msgid ""
 "Unlike WordPress actions, WordPress filters must always return their text, "
 "not echo it to the webpage output."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:9 lib/com/bfo.php:320
+#: gettext/gettext-lib-com.php:9 lib/com/bfo.php:318
 msgid ""
 "Please contact the author of that filter and report this issue as a coding "
 "error."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:10 lib/com/bfo.php:322
+#: gettext/gettext-lib-com.php:10 lib/com/bfo.php:320
 msgid "Incorrect webpage output:"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:11 lib/com/bfo.php:323
+#: gettext/gettext-lib-com.php:11 lib/com/bfo.php:321
 msgid "BEGIN OUTPUT"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:12 lib/com/bfo.php:324
+#: gettext/gettext-lib-com.php:12 lib/com/bfo.php:322
 msgid "END OUTPUT"
 msgstr ""
 
