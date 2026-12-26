@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.4-rc.1 (2026/12/25)**
+**Version 22.10.4-rc.2 (2026/12/25)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -443,7 +443,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.4-rc.1 =
+= 22.10.4-rc.2 =
 
 (2026/12/25) Version 22.10.0 code review (cont.): Added capability check/sanitation for settings export/imports and settings/post/term/user page actions.
 
