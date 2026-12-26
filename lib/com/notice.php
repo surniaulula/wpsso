@@ -130,7 +130,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 		 */
 		public function clear( $msg_type = '', $notice_key = false, $user_id = null ) {
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
+			$current_uid = get_current_user_id();	// Always returns an integer.
 
 			if ( is_array( $user_id ) ) {
 
@@ -138,11 +138,11 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 			} else {
 
-				$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
+				$user_id = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
 
 				if ( empty( $user_id ) ) {	// User ID is 0 (cron user, for example).
 
-					return false;
+					return;
 				}
 
 				$clear_uids = array( $user_id );
@@ -175,7 +175,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				/*
 				 * Save the notice cache now.
 				 */
-				if ( $cur_uid !== $user_id ) {
+				if ( $current_uid !== $user_id ) {
 
 					$this->update_notice_cache( $user_id );
 				}
@@ -363,8 +363,8 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 		public function reset_dismissed( $user_id = null ) {
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
 
 			if ( $user_id ) {
 
@@ -379,8 +379,8 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				return false;
 			}
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
 
 			if ( empty( $user_id ) ) {	// User ID is 0 (cron user, for example).
 
@@ -1006,8 +1006,8 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				return false;
 			}
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
 
 			if ( empty( $user_id ) ) {	// User ID is 0 (cron user, for example).
 
@@ -1093,7 +1093,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 			/*
 			 * Save the notice cache now.
 			 */
-			if ( $cur_uid !== $user_id ) {
+			if ( $current_uid !== $user_id ) {
 
 				$this->update_notice_cache( $user_id );
 			}
@@ -1116,9 +1116,9 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 		 */
 		private function load_notice_cache( $user_id = null ) {
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
-			$result  = $this->get_notice_cache( $user_id );	// Always returns an array.
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
+			$result      = $this->get_notice_cache( $user_id );	// Always returns an array.
 
 			if ( ! empty( $result ) ) {
 
@@ -1179,17 +1179,16 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 		private function update_notice_cache( $user_id = null ) {
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
-			$update  = true;
-			$result  = false;
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
+			$result      = false;
 
 			if ( empty( $user_id ) ) {	// User ID is 0 (cron user, for example).
 
 				return false;
 			}
 
-			if ( $cur_uid !== $user_id ) {
+			if ( $current_uid !== $user_id ) {
 
 				$this->load_notice_cache( $user_id );	// Read and merge notices from transient cache.
 			}
@@ -1203,9 +1202,9 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 
 		private function get_notice_cache( $user_id = null ) {
 
-			$cur_uid = get_current_user_id();	// Always returns an integer.
-			$user_id = is_numeric( $user_id ) ? (int) $user_id : $cur_uid;	// $user_id can be true, false, null, or numeric.
-			$result  = array();
+			$current_uid = get_current_user_id();	// Always returns an integer.
+			$user_id     = is_numeric( $user_id ) ? (int) $user_id : $current_uid;	// $user_id can be true, false, null, or numeric.
+			$result      = array();
 
 			if ( ! empty( $user_id ) ) {	// Nothing to do.
 
@@ -1339,7 +1338,7 @@ if ( ! class_exists( 'SucomNotice' ) ) {
 				$match_md5 = md5( $matches[ 0 ] );
 
 				/*
-				 * Remove the "show once" text if it has already been shown, or remove it from dismisible and
+				 * Remove the "show once" text if it has already been shown, or remove it from dismissible and
 				 * dismissed notices, so it can be shown in a later notice.
 				 */
 				if ( isset( $show_once[ $match_md5 ] ) || ( $is_dismissible && $this->is_dismissed( $payload[ 'notice_key' ] ) ) ) {

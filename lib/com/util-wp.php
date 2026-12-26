@@ -318,7 +318,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 			if ( $post_id > 0 ) {	// The 'page_for_posts' option post ID.
 
-				if ( is_numeric( $use_post ) && (int) $post_id === $use_post ) {
+				if ( is_numeric( $use_post ) && (int) $post_id === (int) $use_post ) {
 
 					$is_home_posts = true;
 
@@ -770,7 +770,9 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 		private static function table_row_id_exists( $table, $row_id ) {
 
-			if ( $table && is_numeric( $row_id ) && $row_id > 0 ) {
+			$allow_tables = array( 'comments', 'posts', 'terms', 'users' );	// Just in case.
+
+			if ( $table && isset( $allow_tables[ $table ] ) && is_numeric( $row_id ) && $row_id > 0 ) {
 
 				static $local_cache = array();
 
@@ -1530,7 +1532,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			if ( empty( $roles ) ) {
 
 				return array();
-			};
+			}
 
 			if ( empty( $blog_id ) ) {
 
@@ -2241,7 +2243,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			 *
 			 * Returns (array|false) metadata cache for the specified objects, or false on failure.
 			 *
-			 * The returned array includes an additional array dimension with $obj_id as an elememt.
+			 * The returned array includes an additional array dimension with $obj_id as an element.
 			 *
 			 * Example:
 			 *
@@ -2358,7 +2360,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		}
 
 		/*
-		 * Update an options array element, if the array key does not exit, or its value is different.
+		 * Update an options array element, if the array key does not exist, or its value is different.
 		 *
 		 * Use $protect = true to prevent overwriting an existing value.
 		 */
@@ -2408,7 +2410,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 		}
 
 		/*
-		 * Update a site options array element, if the array key does not exit, or its value is different.
+		 * Update a site options array element, if the array key does not exist, or its value is different.
 		 *
 		 * Use $protect = true to prevent overwriting an existing value.
 		 */
@@ -2694,7 +2696,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 			 */
 			if ( ! $is_multisite ) {
 
-				if ( ! $is_multisite && defined( 'WP_SITEURL' ) && WP_SITEURL ) {
+				if ( defined( 'WP_SITEURL' ) && WP_SITEURL ) {
 
 					$url = untrailingslashit( WP_SITEURL );
 

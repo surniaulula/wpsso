@@ -130,7 +130,7 @@ if ( ! class_exists( 'SucomUtilOptions' ) ) {
 				 * The default language for the WordPress site may have changed in the past, so if we're using the
 				 * default, check for a locale version of the default language.
 				 */
-				if ( isset( $opts[ $key_locale ] ) ) {
+				if ( is_array( $opts ) && isset( $opts[ $key_locale ] ) ) {
 
 					return $key_locale;
 				}
@@ -144,7 +144,7 @@ if ( ! class_exists( 'SucomUtilOptions' ) ) {
 		/*
 		 * Returns a localized option value or null.
 		 *
-		 * Note that for non-existing keys or empty value strings, this methods returns the default non-localized value.
+		 * Note that for non-existing keys or empty value strings, this method returns the default non-localized value.
 		 *
 		 * $mixed = 'default' | 'current' | post ID | $mod array
 		 */

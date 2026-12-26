@@ -225,10 +225,6 @@ if ( ! class_exists( 'SucomPlugin' ) ) {
 
 				return $local_cache[ $plugin_base ];
 
-			} elseif ( empty( $plugin_base ) ) {	// Just in case.
-
-				return $local_cache[ $plugin_base ] = false;
-
 			} elseif ( ! self::is_plugin_installed( $plugin_base ) ) {
 
 				return $local_cache[ $plugin_base ] = false;

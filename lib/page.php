@@ -824,9 +824,10 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 					$this->p->debug->log( 'using WP_Query query_vars to get post mods' );
 				}
 
-				global $wp_query;
+				global $wp_query, $post;
 
 				$saved_wp_query = $wp_query;	// Save the original WP_Query so we can create a new query based on 'query_vars'.
+				$saved_post     = $post;
 
 				$wp_query = new WP_Query( $mod[ 'query_vars' ] );	// Create a new query based on 'query_vars'.
 
@@ -850,8 +851,6 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 
 						the_post();	// Defines the $post global.
 
-						global $post;
-
 						if ( $this->p->debug->enabled ) {
 
 							$this->p->debug->log( '#' . $have_num . ': getting mod for post ID ' . $post->ID );
@@ -873,6 +872,10 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 				}
 
 				$wp_query = $saved_wp_query;	// Restore the original WP_Query.
+
+				wp_reset_postdata();	// Reset post data using the restored $wp_query.
+
+				$post = $saved_post;	// Restore $post last so wp_reset_postdata() can't overwrite it.
 
 			} elseif ( isset( $mod[ 'obj' ] ) && is_object( $mod[ 'obj' ] ) ) {
 
@@ -946,7 +949,6 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			$caption_max_len = $this->sanitize_max_len( $caption_max_len );		// Returns max integer for numeric, string, or array value.
 			$mod             = $this->maybe_get_mod( $mod );			// Returns $mod array if not provided.
 			$caption_text    = $this->maybe_get_opt_multi( $mod, $md_key );		// Returns null or custom value.
-			$is_custom       = empty( $caption_text ) ? false : true;
 
 			/*
 			 * If there's no custom caption text, then go ahead and generate the caption text value.
@@ -1123,7 +1125,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 				/*
 				 * If we have a page number, reduce the max length by the separator, page number, and two spaces.
 				 */
-				$adj_max_len = empty( $page_number_transl ) ? $max_len : $max_len - strlen ( $title_sep ) - strlen( $page_number_transl ) - 2;
+				$adj_max_len = empty( $page_number_transl ) ? $max_len : $max_len - strlen( $title_sep ) - strlen( $page_number_transl ) - 2;
 
 				/*
 				 * If we have any hashtags, further reduce the max title length by the hashtags and one space.
@@ -1294,6 +1296,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			$dots      = $this->maybe_get_ellipsis();					// Returns default ellipsis (decoded).
 			$text      = $this->maybe_get_opt_multi( $mod, $md_key );			// Returns null or custom value.
 			$is_custom = empty( $text ) ? false : true;
+			$hashtags  = '';
 
 			/*
 			 * If there's no custom text, then go ahead and generate the text value.
@@ -2053,7 +2056,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 			}
 
 			/*
-			 * Save content to non-persistant cache.
+			 * Save content to non-persistent cache.
 			 */
 			if ( $cache_exp_secs > 0 ) {
 
@@ -2106,8 +2109,7 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 				$this->p->debug->mark();
 			}
 
-			$keywords  = '';
-			$is_custom = false;
+			$keywords = '';
 
 			/*
 			 * Check for custom keywords if a metadata index key is provided.
@@ -2119,8 +2121,6 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 					$keywords = $mod[ 'obj' ]->get_options_multi( $mod[ 'id' ], $md_key );
 
 					if ( ! empty( $keywords ) ) {
-
-						$is_custom = false;
 
 						if ( $this->p->debug->enabled ) {
 
@@ -2377,15 +2377,23 @@ if ( ! class_exists( 'WpssoPage' ) ) {
 		 */
 		private function maybe_get_title_sep( $title_sep = null ) {
 
-			if ( null === $title_sep ) {	// Use the default from settings if null.
+			if ( null === $title_sep ) {	// Use the values from settings if null.
 
-				if ( isset( $this->p->options[ 'og_title_sep' ] ) ) {	// Just in case.
+				if ( isset( $this->p->options[ 'og_title_sep' ] ) ) {
 
-					$title_sep = html_entity_decode( $this->p->options[ 'og_title_sep' ], ENT_QUOTES, $this->charset );
-				}
+					$title_sep = $this->p->options[ 'og_title_sep' ];
+
+				} else $title_sep = $this->p->opt->get_defaults( 'og_title_sep' );
+
+			/*
+			 * See WpssoOptions->check_value() for 'textured' value sanitation.
+			 */
+			} elseif ( '' !== $title_sep ) {
+
+				$title_sep = trim( wptexturize( ' ' . wp_strip_all_tags( $title_sep ) ) . ' ' );
 			}
 
-			return wp_strip_all_tags( $title_sep );	// Just in case.
+			return $title_sep;	// Just in case.
 		}
 
 		/*

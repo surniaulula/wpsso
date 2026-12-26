@@ -150,7 +150,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 				'sanitize_callback' => null,	// Executed much too frequently by WordPress.
 				'auth_callback'     => null,
 				'show_in_rest'      => false,
-				'revisions_enabled' => 'post' === $object_type? true : false,	// Can only be used when the object type is 'post'.
+				'revisions_enabled' => 'post' === $object_type ? true : false,	// Can only be used when the object type is 'post'.
 			) );
 
 			/*
@@ -426,9 +426,12 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'og_vid_stream_url'      => '',
 					'og_vid_width'           => '',
 					'og_vid_height'          => '',
-					'og_vid_upload_date'     => $def_media_info[ 'og_vid_upload_date' ] ? $def_media_info[ 'og_vid_upload_date' ] : '',
-					'og_vid_upload_time'     => $def_media_info[ 'og_vid_upload_time' ] ? $def_media_info[ 'og_vid_upload_time' ] : 'none',
-					'og_vid_upload_timezone' => $def_media_info[ 'og_vid_upload_timezone' ] ? $def_media_info[ 'og_vid_upload_timezone' ] : $def_timezone,
+					'og_vid_upload_date'     => isset( $def_media_info[ 'og_vid_upload_date' ] ) ?
+						$def_media_info[ 'og_vid_upload_date' ] : '',
+					'og_vid_upload_time'     => isset( $def_media_info[ 'og_vid_upload_time' ] ) ?
+						$def_media_info[ 'og_vid_upload_time' ] : 'none',
+					'og_vid_upload_timezone' => isset( $def_media_info[ 'og_vid_upload_timezone' ] ) ?
+						$def_media_info[ 'og_vid_upload_timezone' ] : $def_timezone,
 					'pin_img_id'             => '',
 					'pin_img_id_lib'         => 'wp',
 					'pin_img_url'            => '',
@@ -532,15 +535,22 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'schema_text'            => '',						// Full Text.
 					'schema_keywords_csv'    => '',						// Keywords.
 					'schema_lang'            => $def_lang,					// Language.
-					'schema_family_friendly' => $opts[ 'schema_def_family_friendly' ],	// Family Friendly.
+					'schema_family_friendly' => isset( $opts[ 'schema_def_family_friendly' ] ) ?
+						$opts[ 'schema_def_family_friendly' ] : 'none',			// Family Friendly.
 					'schema_copyright_year'  => '',						// Copyright Year.
 					'schema_license_url'     => '',						// License URL.
-					'schema_pub_org_id'      => $opts[ 'schema_def_pub_org_id' ],		// Publisher Organization.
-					'schema_pub_person_id'   => $opts[ 'schema_def_pub_person_id' ],	// Publisher Person.
-					'schema_prov_org_id'     => $opts[ 'schema_def_prov_org_id' ],		// Provider Organization.
-					'schema_prov_person_id'  => $opts[ 'schema_def_prov_person_id' ],	// Provider Person.
-					'schema_fund_org_id'     => $opts[ 'schema_def_fund_org_id' ],		// Funder Organization.
-					'schema_fund_person_id'  => $opts[ 'schema_def_fund_person_id' ],	// Funder Person.
+					'schema_pub_org_id'      => isset( $opts[ 'schema_def_pub_org_id' ] ) ?
+						$opts[ 'schema_def_pub_org_id' ] : 'site',			// Publisher Organization.
+					'schema_pub_person_id'   => isset( $opts[ 'schema_def_pub_person_id' ] ) ?
+						$opts[ 'schema_def_pub_person_id' ] : 'none',			// Publisher Person.
+					'schema_prov_org_id'     => isset( $opts[ 'schema_def_prov_org_id' ] ) ?
+						$opts[ 'schema_def_prov_org_id' ] : 'none',			// Provider Organization.
+					'schema_prov_person_id'  => isset( $opts[ 'schema_def_prov_person_id' ] ) ?
+						$opts[ 'schema_def_prov_person_id' ] : 'none',			// Provider Person.
+					'schema_fund_org_id'     => isset( $opts[ 'schema_def_fund_org_id' ] ) ?
+						$opts[ 'schema_def_fund_org_id' ] : 'none',			// Funder Organization.
+					'schema_fund_person_id'  => isset( $opts[ 'schema_def_fund_person_id' ] ) ?
+						$opts[ 'schema_def_fund_person_id' ] : 'none',			// Funder Person.
 					'schema_ispartof_url_0'  => '',						// Is Part of URLs.
 					'schema_ispartof_url_1'  => '',						// Is Part of URLs.
 					'schema_ispartof_url_2'  => '',						// Is Part of URLs.
@@ -575,7 +585,8 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					/*
 					 * Schema Book.
 					 */
-					'schema_book_author_type'      => $opts[ 'schema_def_book_author_type' ],	// Book Author Type.
+					'schema_book_author_type'      => isset( $opts[ 'schema_def_book_author_type' ] ) ?
+						$opts[ 'schema_def_book_author_type' ] : 'person',			// Book Author Type.
 					'schema_book_author_name'      => '',						// Book Author Name.
 					'schema_book_author_url'       => '',						// Book Author URL.
 					'schema_book_pub_date'         => '',						// Book Published Date (Y-m-d).
@@ -585,7 +596,8 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'schema_book_created_time'     => 'none',					// Book Created Time (H:i).
 					'schema_book_created_timezone' => $def_timezone,				// Book Created Timezone.
 					'schema_book_edition'          => '',						// Book Edition.
-					'schema_book_format'           => $opts[ 'schema_def_book_format' ],		// Book Format.
+					'schema_book_format'           => isset( $opts[ 'schema_def_book_format' ] ) ?
+						$opts[ 'schema_def_book_format' ] : 'none',				// Book Format.
 					'schema_book_pages'            => '',						// Book Pages.
 					'schema_book_isbn'             => '',						// Book ISBN.
 					'schema_book_offer_0'          => '',
@@ -620,26 +632,34 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					/*
 					 * Schema Event.
 					 */
-					'schema_event_lang'                  => $def_lang,						// Event Language.
-					'schema_event_attendance'            => $opts[ 'schema_def_event_attendance' ],			// Event Attendance.
-					'schema_event_online_url'            => '',							// Event Online URL.
-					'schema_event_location_id'           => $opts[ 'schema_def_event_location_id' ],		// Event Venue.
-					'schema_event_performer_org_id'      => $opts[ 'schema_def_event_performer_org_id' ],		// Performer Organization.
-					'schema_event_performer_person_id'   => $opts[ 'schema_def_event_performer_person_id' ],	// Performer Person.
-					'schema_event_organizer_org_id'      => $opts[ 'schema_def_event_organizer_org_id' ],		// Organizer Organization.
-					'schema_event_organizer_person_id'   => $opts[ 'schema_def_event_organizer_person_id' ],	// Organizer Person.
-					'schema_event_fund_org_id'           => $opts[ 'schema_def_event_fund_org_id' ],		// Funder Organization.
-					'schema_event_fund_person_id'        => $opts[ 'schema_def_event_fund_person_id' ],		// Funder Person.
-					'schema_event_status'                => 'https://schema.org/EventScheduled',			// Event Status.
-					'schema_event_start_date'            => '',							// Event Start Date (Y-m-d).
-					'schema_event_start_time'            => 'none',							// Event Start Time (H:i).
-					'schema_event_start_timezone'        => $def_timezone,						// Event Start Timezone.
-					'schema_event_end_date'              => '',							// Event End Date (Y-m-d).
-					'schema_event_end_time'              => 'none',							// Event End Time (H:i).
-					'schema_event_end_timezone'          => $def_timezone,						// Event End Timezone.
-					'schema_event_previous_date'         => '',							// Event Previous Start Date (Y-m-d).
-					'schema_event_previous_time'         => 'none',							// Event Previous Start Time (H:i).
-					'schema_event_previous_timezone'     => $def_timezone,						// Event Previous Start Timezone.
+					'schema_event_lang'                  => $def_lang,							// Event Language.
+					'schema_event_attendance'            => isset( $opts[ 'schema_def_event_attendance' ] ) ?
+						$opts[ 'schema_def_event_attendance' ] : 'https://schema.org/OfflineEventAttendanceMode',	// Event Attendance.
+					'schema_event_online_url'            => '',								// Event Online URL.
+					'schema_event_location_id'           => isset( $opts[ 'schema_def_event_location_id' ] ) ?
+						$opts[ 'schema_def_event_location_id' ] : 'none',						// Event Venue.
+					'schema_event_performer_org_id'      => isset( $opts[ 'schema_def_event_performer_org_id' ] ) ?
+						$opts[ 'schema_def_event_performer_org_id' ] : 'none',						// Performer Organization.
+					'schema_event_performer_person_id'   => isset( $opts[ 'schema_def_event_performer_person_id' ] ) ?
+						$opts[ 'schema_def_event_performer_person_id' ] : 'none',					// Performer Person.
+					'schema_event_organizer_org_id'      => isset( $opts[ 'schema_def_event_organizer_org_id' ] ) ?
+						$opts[ 'schema_def_event_organizer_org_id' ] : 'none',						// Organizer Organization.
+					'schema_event_organizer_person_id'   => isset( $opts[ 'schema_def_event_organizer_person_id' ] ) ?
+						$opts[ 'schema_def_event_organizer_person_id' ] : 'none',					// Organizer Person.
+					'schema_event_fund_org_id'           => isset( $opts[ 'schema_def_event_fund_org_id' ] ) ?
+						$opts[ 'schema_def_event_fund_org_id' ] : 'none',						// Funder Organization.
+					'schema_event_fund_person_id'        => isset( $opts[ 'schema_def_event_fund_person_id' ] ) ?
+						$opts[ 'schema_def_event_fund_person_id' ] : 'none',						// Funder Person.
+					'schema_event_status'                => 'https://schema.org/EventScheduled',	// Event Status.
+					'schema_event_start_date'            => '',					// Event Start Date (Y-m-d).
+					'schema_event_start_time'            => 'none',					// Event Start Time (H:i).
+					'schema_event_start_timezone'        => $def_timezone,				// Event Start Timezone.
+					'schema_event_end_date'              => '',					// Event End Date (Y-m-d).
+					'schema_event_end_time'              => 'none',					// Event End Time (H:i).
+					'schema_event_end_timezone'          => $def_timezone,				// Event End Timezone.
+					'schema_event_previous_date'         => '',					// Event Previous Start Date (Y-m-d).
+					'schema_event_previous_time'         => 'none',					// Event Previous Start Time (H:i).
+					'schema_event_previous_timezone'     => $def_timezone,				// Event Previous Start Timezone.
 					'schema_event_offer_0'               => '',
 					'schema_event_offer_1'               => '',
 					'schema_event_offer_2'               => '',
@@ -660,12 +680,12 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'schema_event_offer_avail_2'         => 'https://schema.org/InStock',
 					'schema_event_offer_avail_3'         => 'https://schema.org/InStock',
 					'schema_event_offer_avail_4'         => 'https://schema.org/InStock',
-					'schema_event_offers_start_date'     => '',							// Event Offers Start Date (Y-m-d).
-					'schema_event_offers_start_time'     => 'none',							// Event Offers Start Time (H:i).
-					'schema_event_offers_start_timezone' => $def_timezone,						// Event Offers Start Timezone.
-					'schema_event_offers_end_date'       => '',							// Event Offers End Date (Y-m-d).
-					'schema_event_offers_end_time'       => 'none',							// Event Offers End Time (H:i).
-					'schema_event_offers_end_timezone'   => $def_timezone,						// Event Offers End Timezone.
+					'schema_event_offers_start_date'     => '',		// Event Offers Start Date (Y-m-d).
+					'schema_event_offers_start_time'     => 'none',		// Event Offers Start Time (H:i).
+					'schema_event_offers_start_timezone' => $def_timezone,	// Event Offers Start Timezone.
+					'schema_event_offers_end_date'       => '',		// Event Offers End Date (Y-m-d).
+					'schema_event_offers_end_time'       => 'none',		// Event Offers End Time (H:i).
+					'schema_event_offers_end_timezone'   => $def_timezone,	// Event Offers End Timezone.
 
 					/*
 					 * Schema How-To.
@@ -708,14 +728,17 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					/*
 					 * Schema JobPosting.
 					 */
-					'schema_job_title'                => '',					// Job Title.
-					'schema_job_hiring_org_id'        => $opts[ 'schema_def_job_hiring_org_id' ],	// Job Hiring Organization.
-					'schema_job_location_id'          => $opts[ 'schema_def_job_location_id' ],	// Job Location.
-					'schema_job_location_type'        => $opts[ 'schema_def_job_location_type' ],	// Job Location Type.
-					'schema_job_salary'               => '',					// Job Base Salary.
-					'schema_job_salary_currency'      => $def_currency,				// Job Base Salary Currency.
-					'schema_job_salary_period'        => 'year',					// Job Base Salary per Year, Month, Week, Hour.
-					'schema_job_empl_type_FULL_TIME'  => 0,						// Job Employment Type.
+					'schema_job_title'                => '',						// Job Title.
+					'schema_job_hiring_org_id'        => isset( $opts[ 'schema_def_job_hiring_org_id' ] ) ?
+						$opts[ 'schema_def_job_hiring_org_id' ] : 'none',				// Job Hiring Organization.
+					'schema_job_location_id'          => isset( $opts[ 'schema_def_job_location_id' ] ) ?
+						$opts[ 'schema_def_job_location_id' ] : 'none',					// Job Location.
+					'schema_job_location_type'        => isset( $opts[ 'schema_def_job_location_type' ] ) ?
+						$opts[ 'schema_def_job_location_type' ] : 'none',				// Job Location Type.
+					'schema_job_salary'               => '',						// Job Base Salary.
+					'schema_job_salary_currency'      => $def_currency,					// Job Base Salary Currency.
+					'schema_job_salary_period'        => 'year',						// Job Base Salary per Year, Month, Week, Hour.
+					'schema_job_empl_type_FULL_TIME'  => 0,							// Job Employment Type.
 					'schema_job_empl_type_PART_TIME'  => 0,
 					'schema_job_empl_type_CONTRACTOR' => 0,
 					'schema_job_empl_type_TEMPORARY'  => 0,
@@ -723,9 +746,9 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'schema_job_empl_type_VOLUNTEER'  => 0,
 					'schema_job_empl_type_PER_DIEM'   => 0,
 					'schema_job_empl_type_OTHER'      => 0,
-					'schema_job_expire_date'          => '',					// Job Posting Expires Date (Y-m-d).
-					'schema_job_expire_time'          => 'none',					// Job Posting Expires Time (H:i).
-					'schema_job_expire_timezone'      => $def_timezone,				// Job Posting Expires Timezone.
+					'schema_job_expire_date'          => '',		// Job Posting Expires Date (Y-m-d).
+					'schema_job_expire_time'          => 'none',		// Job Posting Expires Time (H:i).
+					'schema_job_expire_timezone'      => $def_timezone,	// Job Posting Expires Timezone.
 
 					/*
 					 * Schema CreativeWork > LearningResource.
@@ -849,10 +872,12 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					/*
 					 * Schema Review.
 					 */
-					'schema_review_rating'          => '0.0',					// Review Rating.
-					'schema_review_rating_min'      => $opts[ 'schema_def_review_rating_min' ],	// Review Rating From.
-					'schema_review_rating_max'      => $opts[ 'schema_def_review_rating_max' ],	// Review Rating To.
-					'schema_review_rating_alt_name' => '',						// Rating Alt Name.
+					'schema_review_rating'          => '0.0',						// Review Rating.
+					'schema_review_rating_min'      => isset( $opts[ 'schema_def_review_rating_min' ] ) ?
+						$opts[ 'schema_def_review_rating_min' ] : 0.5,					// Review Rating From.
+					'schema_review_rating_max'      => isset( $opts[ 'schema_def_review_rating_max' ] ) ?
+						 $opts[ 'schema_def_review_rating_max' ] : 5.0,					// Review Rating To.
+					'schema_review_rating_alt_name' => '',							// Rating Alt Name.
 
 					/*
 					 * Schema Review Subject (aka Item Reviewed).
@@ -861,8 +886,9 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					'schema_review_item_desc'         => '',	// Subject Description.
 					'schema_review_item_img_id'       => '',
 					'schema_review_item_img_url'      => '',
-					'schema_review_item_url'          => '',					// Subject Webpage URL.
-					'schema_review_item_type'         => $opts[ 'schema_def_review_item_type' ],	// Subject Schema Type.
+					'schema_review_item_url'          => '',						// Subject Webpage URL.
+					'schema_review_item_type'         => isset( $opts[ 'schema_def_review_item_type' ] ) ?
+						$opts[ 'schema_def_review_item_type' ] : 'product',				// Subject Schema Type.
 					'schema_review_item_sameas_url_0' => '',
 					'schema_review_item_sameas_url_1' => '',
 					'schema_review_item_sameas_url_2' => '',
@@ -984,8 +1010,10 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 					/*
 					 * Schema Service.
 					 */
-					'schema_service_prov_org_id'          => $opts[ 'schema_def_service_prov_org_id' ],	// Provider Organization.
-					'schema_service_prov_person_id'       => $opts[ 'schema_def_service_prov_person_id' ],	// Provider Person.
+					'schema_service_prov_org_id'          => isset( $opts[ 'schema_def_service_prov_org_id' ] ) ?
+						$opts[ 'schema_def_service_prov_org_id' ] : 'none',				// Provider Organization.
+					'schema_service_prov_person_id'       => isset( $opts[ 'schema_def_service_prov_person_id' ] ) ?
+						$opts[ 'schema_def_service_prov_person_id' ] : 'none',				// Provider Person.
 					'schema_service_award_0'              => '',						// Service Award.
 					'schema_service_award_1'              => '',						// Service Award.
 					'schema_service_award_2'              => '',						// Service Award.
@@ -3639,9 +3667,12 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 
 			$md_opts = static::get_meta( $obj_id, $meta_key, $single = true );	// Use static method from child.
 
-			if ( array_key_exists( $opts_key, $md_opts ) ) {
+			if ( is_array( $md_opts ) ) {	// Can be empty string or false.
 
-				return $md_opts[ $opts_key ];
+				if ( array_key_exists( $opts_key, $md_opts ) ) {
+
+					return $md_opts[ $opts_key ];
+				}
 			}
 
 			return null;	// No value.
@@ -3665,7 +3696,7 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		}
 
 		/*
-		 * Update a metadata options array element, if the array key does not exit, or its value is different.
+		 * Update a metadata options array element, if the array key does not exist, or its value is different.
 		 *
 		 * This method reads the $meta_key options array from the WordPress metadata table, updates the array element value
 		 * (if different), then saves the array back to the WordPress metadata table (if the array has changed). Because of
@@ -3703,8 +3734,8 @@ if ( ! class_exists( 'WpssoAbstractWpMeta' ) ) {
 		}
 
 		/*
-		 * Always call this method as static delete_meta(), and not selfdelete_meta(), to execute the method via the child
-		 * class instead of the parent class. This method can also be called via $mod[ 'obj' ]delete_meta().
+		 * Always call this method as static delete_meta(), and not self::delete_meta(), to execute the method via the
+		 * child class instead of the parent class. This method can also be called via $mod[ 'obj' ]delete_meta().
 		 */
 		public static function delete_meta( $obj_id, $meta_key ) {
 

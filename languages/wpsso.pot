@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.4-rc.1\n"
+"Project-Id-Version: WPSSO Core 22.10.4-rc.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -6973,60 +6973,60 @@ msgctxt "metadata title"
 msgid "%s Metadata"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1522
+#: lib/abstract/wp-meta.php:1550
 msgid "checking meta tags"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1593
+#: lib/abstract/wp-meta.php:1621
 msgctxt "metabox tab"
 msgid "Edit General"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1597
+#: lib/abstract/wp-meta.php:1625
 msgctxt "metabox tab"
 msgid "Edit Schema"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1600 lib/messages.php:290
+#: lib/abstract/wp-meta.php:1628 lib/messages.php:290
 msgctxt "metabox tab"
 msgid "Edit Media"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1604
+#: lib/abstract/wp-meta.php:1632
 msgctxt "metabox tab"
 msgid "Edit Visibility"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1605
+#: lib/abstract/wp-meta.php:1633
 msgctxt "metabox tab"
 msgid "Preview Social"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1606
+#: lib/abstract/wp-meta.php:1634
 msgctxt "metabox tab"
 msgid "Preview oEmbed"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1607
+#: lib/abstract/wp-meta.php:1635
 msgctxt "metabox tab"
 msgid "Validators"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1988
+#: lib/abstract/wp-meta.php:2016
 msgid "Nonce token validation failed for the submitted form (update ignored)."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2297
+#: lib/abstract/wp-meta.php:2325
 msgid "Another review cannot be the subject of a review."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2299 lib/abstract/wp-meta.php:2312
+#: lib/abstract/wp-meta.php:2327 lib/abstract/wp-meta.php:2340
 msgid ""
 "Please select a Schema type for the review subject that describes the "
 "subject being reviewed."
 msgstr ""
 
-#: lib/abstract/wp-meta.php:2310
+#: lib/abstract/wp-meta.php:2338
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr ""
 
@@ -7668,7 +7668,7 @@ msgctxt "module name"
 msgid "comment"
 msgstr ""
 
-#: lib/comment.php:477
+#: lib/comment.php:480
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr ""
 
@@ -9920,7 +9920,7 @@ msgid ""
 "image_make_intermediate_size/"
 msgstr ""
 
-#: lib/media.php:1803 lib/register.php:311 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:305 lib/util-cache.php:481
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
 #: lib/util.php:3594
 msgid "%s warning:"
@@ -13677,7 +13677,7 @@ msgid ""
 "WooCommerce</a>."
 msgstr ""
 
-#: lib/messages.php:483 lib/register.php:320
+#: lib/messages.php:483 lib/register.php:314
 msgid ""
 "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is "
 "outdated, unsupported, possibly insecure</a>, and may lack important updates "
@@ -14888,11 +14888,11 @@ msgctxt "option value"
 msgid "Daily archive for %%query_month%% %%query_day%%, %%query_year%%."
 msgstr ""
 
-#: lib/page.php:1079 lib/util-inline.php:469
+#: lib/page.php:1081 lib/util-inline.php:469
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: lib/page.php:1083
+#: lib/page.php:1085
 msgid "Page %1$d"
 msgstr ""
 
@@ -15072,93 +15072,93 @@ msgstr ""
 msgid "Invalid user ID."
 msgstr ""
 
-#: lib/register.php:313 lib/register.php:321
+#: lib/register.php:307 lib/register.php:315
 msgid "%1$s requires %2$s version %3$s or higher and has been deactivated."
 msgstr ""
 
-#: lib/register.php:323
+#: lib/register.php:317
 msgid "Please upgrade %1$s before trying to re-activate the %2$s plugin."
 msgstr ""
 
-#: lib/register.php:332
+#: lib/register.php:326
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:333
+#: lib/register.php:327
 msgid "Page Tag"
 msgstr ""
 
-#: lib/register.php:334
+#: lib/register.php:328
 msgctxt "admin menu name"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:335
+#: lib/register.php:329
 msgid "All Page Tags"
 msgstr ""
 
-#: lib/register.php:336
+#: lib/register.php:330
 msgid "Edit Page Tag"
 msgstr ""
 
-#: lib/register.php:337
+#: lib/register.php:331
 msgid "View Page Tag"
 msgstr ""
 
-#: lib/register.php:338
+#: lib/register.php:332
 msgid "Update Page Tag"
 msgstr ""
 
-#: lib/register.php:339
+#: lib/register.php:333
 msgid "Add New Page Tag"
 msgstr ""
 
-#: lib/register.php:340
+#: lib/register.php:334
 msgid "New Page Tag Name"
 msgstr ""
 
-#: lib/register.php:341
+#: lib/register.php:335
 msgid "Parent Page Tag"
 msgstr ""
 
-#: lib/register.php:342
+#: lib/register.php:336
 msgid "Parent Page Tag:"
 msgstr ""
 
-#: lib/register.php:343
+#: lib/register.php:337
 msgid "Search Page Tags"
 msgstr ""
 
-#: lib/register.php:344
+#: lib/register.php:338
 msgid "Popular Page Tags"
 msgstr ""
 
-#: lib/register.php:345
+#: lib/register.php:339
 msgid "Separate page tags with commas"
 msgstr ""
 
-#: lib/register.php:346
+#: lib/register.php:340
 msgid "Add or remove page tags"
 msgstr ""
 
-#: lib/register.php:347
+#: lib/register.php:341
 msgid "Choose from the most used"
 msgstr ""
 
-#: lib/register.php:348
+#: lib/register.php:342
 msgid "No page tags found."
 msgstr ""
 
-#: lib/register.php:349
+#: lib/register.php:343
 msgid "← Back to page tags"
 msgstr ""
 
-#: lib/register.php:353
+#: lib/register.php:347
 msgctxt "taxonomy label"
 msgid "Page Tags"
 msgstr ""
 
-#: lib/register.php:364
+#: lib/register.php:358
 msgctxt "taxonomy description"
 msgid "Tags for the page post type."
 msgstr ""
@@ -16490,115 +16490,115 @@ msgid ""
 "affecting performance."
 msgstr ""
 
-#: lib/util.php:4021
+#: lib/util.php:4012
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr ""
 
-#: lib/util.php:4022
+#: lib/util.php:4013
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr ""
 
-#: lib/util.php:4026
+#: lib/util.php:4017
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
-#: lib/util.php:4027
+#: lib/util.php:4018
 msgctxt "validator type"
 msgid "Microdata"
 msgstr ""
 
-#: lib/util.php:4031
+#: lib/util.php:4022
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr ""
 
-#: lib/util.php:4032
+#: lib/util.php:4023
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr ""
 
-#: lib/util.php:4036
+#: lib/util.php:4027
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr ""
 
-#: lib/util.php:4037
+#: lib/util.php:4028
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr ""
 
-#: lib/util.php:4041
+#: lib/util.php:4032
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr ""
 
-#: lib/util.php:4042
+#: lib/util.php:4033
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr ""
 
-#: lib/util.php:4046
+#: lib/util.php:4037
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr ""
 
-#: lib/util.php:4047
+#: lib/util.php:4038
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr ""
 
-#: lib/util.php:4051
+#: lib/util.php:4042
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
-#: lib/util.php:4052
+#: lib/util.php:4043
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr ""
 
-#: lib/util.php:4056
+#: lib/util.php:4047
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr ""
 
-#: lib/util.php:4057
+#: lib/util.php:4048
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr ""
 
-#: lib/util.php:4061
+#: lib/util.php:4052
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr ""
 
-#: lib/util.php:4062
+#: lib/util.php:4053
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr ""
 
-#: lib/util.php:4067
+#: lib/util.php:4058
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4068
+#: lib/util.php:4059
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4138
+#: lib/util.php:4129
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4150
+#: lib/util.php:4141
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 

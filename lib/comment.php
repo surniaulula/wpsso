@@ -405,13 +405,16 @@ if ( ! class_exists( 'WpssoComment' ) ) {
 
 		public function refresh_cache_insert_comment( $comment_id, $comment ) {
 
-			if ( ! empty( $comment->comment_approved ) ) {
+			if ( $comment instanceof WP_Comment ) {
 
-				if ( ! empty( $comment->comment_post_ID ) ) {
+				if ( ! empty( $comment->comment_approved ) ) {
 
-					if ( isset( $this->p->post ) ) {	// Just in case.
+					if ( ! empty( $comment->comment_post_ID ) ) {
 
-						$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+						if ( isset( $this->p->post ) ) {	// Just in case.
+
+							$this->p->post->refresh_cache( $comment->comment_post_ID );	// Refresh the cache for a single post ID.
+						}
 					}
 				}
 			}

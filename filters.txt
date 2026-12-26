@@ -75,7 +75,7 @@
 
 'wpsso_cropped_image_filepath' ( $new_filepath, $filepath, $size_info )
 
-'wpsso_description' ( $desc_text, $mod, $num_hashtags, $md_key )
+'wpsso_description' ( $desc_text, $mod, $num_hashtags, $md_key, $is_custom )
 
 'wpsso_description_seed' ( '', $mod, $num_hashtags, $md_key )
 
@@ -371,7 +371,7 @@
 
 'wpsso_term_url' ( $url, $mod )
 
-'wpsso_text' ( $text, $mod, $num_hashtags, $md_key )
+'wpsso_text' ( $text, $mod, $num_hashtags, $md_key, $is_custom )
 
 'wpsso_the_content' ( $content, $mod, $md_key )
 
@@ -393,7 +393,7 @@
 
 'wpsso_title_seed' ( '', $mod, $num_hashtags, $md_key, $title_sep )
 
-'wpsso_title' ( $title_text, $mod, $num_hashtags, $md_key, $title_sep )	// Example $md_key value: 'og_title', 'schema_title', 'schema_title_alt', 'schema_title_bc'.
+'wpsso_title' ( $title_text, $mod, $num_hashtags, $md_key, $title_sep, $is_custom )	// Example $md_key = 'og_title', 'schema_title', 'schema_title_alt', 'schema_title_bc'
 
 'wpsso_user_image_ids' ( array $ids, $size_name, $user_id )
 

@@ -1151,7 +1151,7 @@ if ( ! class_exists( 'WpssoUser' ) ) {
 							}
 						}
 
-						$_POST[ $cm_name_value ] = $value;
+						$_POST[ $cm_name_value ] = $value;	// Update $_POST for saving.
 					}
 				}
 			}

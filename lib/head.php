@@ -1144,7 +1144,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 				case 'og:video':
 
 					/*
-					 * The previous two switch blocks would have set all three meta tags aready, so only
+					 * The previous two switch blocks would have set all three meta tags already, so only
 					 * proceed if we have a value, and it does not match the last secure url (empty or not) or
 					 * the last insecure url (empty or not).
 					 */
@@ -1182,11 +1182,6 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 
 				$log_prefix = $parts[ 1 ] . ' ' . $parts[ 2 ] . ' ' . $parts[ 3 ];
 
-				if ( $this->p->debug->enabled ) {
-
-					$this->p->debug->log( $log_prefix . ' = "' . $parts[ 5 ] . '"' );
-				}
-
 				if ( '' === $parts[ 5 ] || null === $parts[ 5 ] ) {	// Allow for 0.
 
 					if ( $this->p->debug->enabled ) {
@@ -1206,6 +1201,15 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 					}
 
 					continue;
+				
+				} elseif ( is_bool( $parts[ 5 ] ) ) {	// Boolean values are converted to their string equivalent.
+
+					$parts[ 5 ] = $parts[ 5 ] ? 'true' : 'false';
+				}
+
+				if ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( $log_prefix . ' = "' . $parts[ 5 ] . '"' );
 				}
 
 				/*
@@ -1217,14 +1221,6 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 					$match_name = preg_replace( '/^.*\./', '', $parts[ 3 ] );
 
 				} else $match_name = $parts[ 3 ];
-
-				/*
-				 * Boolean values are converted to their string equivalent.
-				 */
-				if ( is_bool( $parts[ 5 ] ) ) {
-
-					$parts[ 5 ] = $parts[ 5 ] ? 'true' : 'false';
-				}
 
 				switch ( $match_name ) {
 
@@ -1295,7 +1291,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 					 */
 					default:
 
-						$parts[ 5 ] = htmlentities( $parts[ 5 ], ENT_QUOTES, $charset, $double_encode = false );
+						$parts[ 5 ] = htmlentities( (string) $parts[ 5 ], ENT_QUOTES, $charset, $double_encode = false );
 
 						break;
 				}

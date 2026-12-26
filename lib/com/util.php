@@ -451,7 +451,7 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 				} else $imploded .= $value . $glue;
 			}
 
-			return strlen( $glue ) ? rtrim( $imploded, $glue ) : $glue;
+			return strlen( $glue ) ? rtrim( $imploded, $glue ) : $imploded;
 		}
 
 		/*
@@ -2380,7 +2380,12 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 		 */
 		public static function get_request_value( $key, $method = 'ANY', $default = '' ) {
 
-			switch ( 'ANY' === $method ? $_SERVER[ 'REQUEST_METHOD' ] : $method ) {
+			if ( 'ANY' === $method ) {
+
+				$method = isset( $_SERVER[ 'REQUEST_METHOD' ] ) ? $_SERVER[ 'REQUEST_METHOD' ] : 'NONE';
+			}
+
+			switch ( $method ) {
 
 				case 'POST':
 
@@ -2525,12 +2530,8 @@ if ( ! class_exists( 'SucomUtil' ) ) {
 
 			if ( function_exists( 'htmlentities' ) && function_exists( 'mb_encode_numericentity' ) ) {	// Just in case.
 
-				/*
-				 * Use call_user_func_array() to pass $html by reference.
-				 */
-				call_user_func_array( 'htmlentities', array( &$html, ENT_QUOTES, 'UTF-8', $double_encode = false ) );
-
-				call_user_func_array( 'mb_encode_numericentity', array( &$html, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' ) );
+				$html = htmlentities( $html, ENT_QUOTES, 'UTF-8', $double_encode = false );
+				$html = mb_encode_numericentity( $html, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' );
 			}
 		}
 
