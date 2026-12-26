@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: WPSSO Core 22.10.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-24 21:51-0700\n"
+"PO-Revision-Date: 2026-12-25 22:27-0700\n"
 "Last-Translator: JS Morisset <jsm@surniaulula.com>\n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -6679,58 +6679,58 @@ msgctxt "metadata title"
 msgid "%s Metadata"
 msgstr "Métadonnées %s"
 
-#: lib/abstract/wp-meta.php:1522
+#: lib/abstract/wp-meta.php:1550
 msgid "checking meta tags"
 msgstr "vérification des balises méta"
 
-#: lib/abstract/wp-meta.php:1593
+#: lib/abstract/wp-meta.php:1621
 msgctxt "metabox tab"
 msgid "Edit General"
 msgstr "Modifier général"
 
-#: lib/abstract/wp-meta.php:1597
+#: lib/abstract/wp-meta.php:1625
 msgctxt "metabox tab"
 msgid "Edit Schema"
 msgstr "Modifier Schéma"
 
-#: lib/abstract/wp-meta.php:1600 lib/messages.php:290
+#: lib/abstract/wp-meta.php:1628 lib/messages.php:290
 msgctxt "metabox tab"
 msgid "Edit Media"
 msgstr "Modifier médias"
 
-#: lib/abstract/wp-meta.php:1604
+#: lib/abstract/wp-meta.php:1632
 msgctxt "metabox tab"
 msgid "Edit Visibility"
 msgstr "Modifier visibilité"
 
-#: lib/abstract/wp-meta.php:1605
+#: lib/abstract/wp-meta.php:1633
 msgctxt "metabox tab"
 msgid "Preview Social"
 msgstr "Aperçu social"
 
-#: lib/abstract/wp-meta.php:1606
+#: lib/abstract/wp-meta.php:1634
 msgctxt "metabox tab"
 msgid "Preview oEmbed"
 msgstr "Aperçu oEmbed"
 
-#: lib/abstract/wp-meta.php:1607
+#: lib/abstract/wp-meta.php:1635
 msgctxt "metabox tab"
 msgid "Validators"
 msgstr "Validateurs"
 
-#: lib/abstract/wp-meta.php:1988
+#: lib/abstract/wp-meta.php:2016
 msgid "Nonce token validation failed for the submitted form (update ignored)."
 msgstr "La validation du jeton nonce pour le formulaire soumis a échoué (mise à jour ignorée)."
 
-#: lib/abstract/wp-meta.php:2297
+#: lib/abstract/wp-meta.php:2325
 msgid "Another review cannot be the subject of a review."
 msgstr "Une autre critique ne peut pas faire l'objet d'une critique."
 
-#: lib/abstract/wp-meta.php:2299 lib/abstract/wp-meta.php:2312
+#: lib/abstract/wp-meta.php:2327 lib/abstract/wp-meta.php:2340
 msgid "Please select a Schema type for the review subject that describes the subject being reviewed."
 msgstr "Veuillez sélectionner un type de Schéma pour le sujet de critique qui décrit le sujet critiqué."
 
-#: lib/abstract/wp-meta.php:2310
+#: lib/abstract/wp-meta.php:2338
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr "Une autre critique de déclaration ne peut pas faire l'objet d'une critique de déclaration."
 
@@ -7123,184 +7123,184 @@ msgid "Localized option values [%1$s] will be used for webpages and content in t
 msgstr "Les valeurs d'option localisées [%1$s] seront utilisées pour les pages Web et le contenu dans cette langue."
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1336
+#: lib/admin.php:1338
 msgid "Profile updated."
 msgstr "Profil mis à jour."
 
 #. translators: %s is the Premium add-on short name.
-#: lib/admin.php:1456
+#: lib/admin.php:1459
 msgid "Upgrade to %s"
 msgstr "Passer à %s"
 
-#: lib/admin.php:1468
+#: lib/admin.php:1471
 msgctxt "submit button"
 msgid "Get %s"
 msgstr "Obtenir %s"
 
-#: lib/admin.php:1554
+#: lib/admin.php:1557
 msgctxt "submit button"
 msgid "Save Profile Settings"
 msgstr "Enregistrer réglages du profil"
 
-#: lib/admin.php:1556
+#: lib/admin.php:1559
 msgctxt "submit button"
 msgid "Save Plugin Settings"
 msgstr "Enregistrer réglages d'extension"
 
-#: lib/admin.php:1680
+#: lib/admin.php:1683
 msgid "The %s plugin is not active and/or not found."
 msgstr "L'extension %s n'est pas active et/ou introuvable."
 
-#: lib/admin.php:1710
+#: lib/admin.php:1713
 msgid "Fetching %s notifications..."
 msgstr "Récupération des notifications %s..."
 
-#: lib/admin.php:1822
+#: lib/admin.php:1825
 msgctxt "option comment"
 msgid "in %s"
 msgstr "en %s"
 
-#: lib/admin.php:1838
+#: lib/admin.php:1841
 msgctxt "option label (very short)"
 msgid "Site Use"
 msgstr "Util. par site"
 
-#: lib/admin.php:1859
+#: lib/admin.php:1862
 msgid "Return to %s"
 msgstr "Retour à %s"
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1890
+#: lib/admin.php:1893
 msgid "Plugin <strong>activated</strong>."
 msgstr "Extension <strong>activé</strong>."
 
 #. translators: %1$s is the URL, %2$s is the short plugin name.
-#: lib/admin.php:1911
+#: lib/admin.php:1914
 msgid "You may <a href=\"%1$s\">refresh the update information for %2$s and its add-ons</a> to check if newer versions are available."
 msgstr "Vous pouvez <a href=\"%1$s\">actualiser les informations de mise à jour pour %2$s et ses ajouts</a> afin de vérifier si des versions plus récentes sont disponibles."
 
 #. translators: %1$s is the URL.
-#: lib/admin.php:1920
+#: lib/admin.php:1923
 msgid "You may <a href=\"%1$s\">refresh the update information for WordPress (plugins, themes and translations)</a> to check if newer versions are available."
 msgstr "Vous pouvez <a href=\"%1$s\">actualiser les informations de mise jour pour WordPress (extensions, thèmes et traductions)</a> afin de vérifier si des versions plus récentes sont disponibles."
 
-#: lib/admin.php:1962
+#: lib/admin.php:1965
 msgid "Insufficient privileges to export plugin settings."
 msgstr "Privilèges insuffisants pour exporter les réglages de l’extension."
 
-#: lib/admin.php:2047
+#: lib/admin.php:2050
 msgid "Insufficient privileges to import plugin settings."
 msgstr "Privilèges insuffisants pour importer les réglages d’extension."
 
-#: lib/admin.php:2055
+#: lib/admin.php:2058
 msgctxt "upload error"
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
 msgstr "Le fichier téléversé dépasse la directive upload_max_filesize dans le fichier php.ini."
 
-#: lib/admin.php:2056
+#: lib/admin.php:2059
 msgctxt "upload error"
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
 msgstr "Le fichier téléversé dépasse la directive MAX_FILE_SIZE définie dans le formulaire HTML."
 
-#: lib/admin.php:2057
+#: lib/admin.php:2060
 msgctxt "upload error"
 msgid "The uploaded file was only partially uploaded."
 msgstr "Le fichier a été transféré de manière incomplète."
 
-#: lib/admin.php:2058
+#: lib/admin.php:2061
 msgctxt "upload error"
 msgid "No file was uploaded."
 msgstr "Aucun fichier n’a été téléversé."
 
-#: lib/admin.php:2059
+#: lib/admin.php:2062
 msgctxt "upload error"
 msgid "Missing a temporary folder."
 msgstr "Dossier temporaire manquant."
 
-#: lib/admin.php:2060
+#: lib/admin.php:2063
 msgctxt "upload error"
 msgid "Error writing to target directory."
 msgstr "Error writing to target directory."
 
-#: lib/admin.php:2061
+#: lib/admin.php:2064
 msgctxt "upload error"
 msgid "A PHP extension stopped the file upload."
 msgstr "Une extension PHP a interrompu le téléversement du fichier."
 
-#: lib/admin.php:2081
+#: lib/admin.php:2084
 msgctxt "upload error"
 msgid "The %1$s settings file is larger than the maximum of %2$d bytes allowed."
 msgstr "Le fichier de réglages %1$s est plus volumineux que le maximum autorisé de %2$d octets."
 
-#: lib/admin.php:2088
+#: lib/admin.php:2091
 msgctxt "upload error"
 msgid "The uploaded file path and/or name is invalid."
 msgstr "Le chemin et/ou le nom du fichier importé est invalide."
 
-#: lib/admin.php:2101
+#: lib/admin.php:2104
 msgctxt "upload error"
 msgid "The %1$s settings archive file appears to be empty or corrupted."
 msgstr "Le fichier d’archive des réglages %1$s semble être vide ou corrompu."
 
-#: lib/admin.php:2111
+#: lib/admin.php:2114
 msgctxt "upload error"
 msgid "The %1$s settings could not be decoded into a settings array."
 msgstr "Les réglages %1$s n’ont pas pu être décodés en un tableau de réglages."
 
-#: lib/admin.php:2128
+#: lib/admin.php:2131
 msgid "Import of plugin and add-on settings is complete."
 msgstr "L'importation des réglages d'extension et ajouts est terminée."
 
-#: lib/admin.php:2133
+#: lib/admin.php:2136
 msgid "Import of plugin and add-on settings has failed."
 msgstr "L'importation des réglages d'extension et ajouts a échoué."
 
-#: lib/admin.php:2585
+#: lib/admin.php:2588
 msgctxt "plugin action link"
 msgid "Plugin Details and Update"
 msgstr "Détails de l'extension et mise à jour"
 
-#: lib/admin.php:2586
+#: lib/admin.php:2589
 msgctxt "plugin action link"
 msgid "Add-on Details and Update"
 msgstr "Détails de l'ajout et mise à jour"
 
-#: lib/admin.php:2591
+#: lib/admin.php:2594
 msgctxt "plugin action link"
 msgid "Plugin Details"
 msgstr "Détails de l'extension"
 
-#: lib/admin.php:2592
+#: lib/admin.php:2595
 msgctxt "plugin action link"
 msgid "Add-on Details"
 msgstr "Détails de l'ajout"
 
-#: lib/admin.php:2603
+#: lib/admin.php:2606
 msgctxt "plugin action link"
 msgid "Plugin Details and Install"
 msgstr "Détails de l'extension et installer"
 
-#: lib/admin.php:2604
+#: lib/admin.php:2607
 msgctxt "plugin action link"
 msgid "Add-on Details and Install"
 msgstr "Détails de l'ajout et installer"
 
-#: lib/admin.php:2610
+#: lib/admin.php:2613
 msgctxt "plugin action link"
 msgid "About Page"
 msgstr "Page à propos"
 
-#: lib/admin.php:2617
+#: lib/admin.php:2620
 msgctxt "plugin action link"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: lib/admin.php:2624
+#: lib/admin.php:2627
 msgctxt "plugin action link"
 msgid "%s Support"
 msgstr "Soutien %s"
 
-#: lib/admin.php:2631
+#: lib/admin.php:2634
 msgctxt "plugin action link"
 msgid "Community Forum"
 msgstr "Forum communautaire"
@@ -7310,7 +7310,7 @@ msgctxt "module name"
 msgid "comment"
 msgstr "commentaire"
 
-#: lib/comment.php:477
+#: lib/comment.php:480
 msgid "Insufficient privileges to edit comment ID %1$s."
 msgstr "Privilèges insuffisants pour modifier le commentaire ID %1$s."
 
@@ -9476,7 +9476,7 @@ msgstr "Corruption possible de %1$s détecté - le chemin du fichier d'image ple
 msgid "https://developer.wordpress.org/reference/functions/image_make_intermediate_size/"
 msgstr "https://developer.wordpress.org/reference/functions/image_make_intermediate_size/"
 
-#: lib/media.php:1803 lib/register.php:317 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:305 lib/util-cache.php:481
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
 #: lib/util.php:3594
 msgid "%s warning:"
@@ -12384,7 +12384,7 @@ msgstr "Les critiques de produits de WooCommerce ne sont pas compatibles avec l'
 msgid "Please choose another %1$s or <a href=\"%2$s\">disable product reviews in WooCommerce</a>."
 msgstr "Veuillez choisir un autre %1$s ou <a href=\"%2$s\">désactiver les critiques de produits dans WooCommerce</a>."
 
-#: lib/messages.php:483 lib/register.php:326
+#: lib/messages.php:483 lib/register.php:314
 msgid "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is outdated, unsupported, possibly insecure</a>, and may lack important updates and features."
 msgstr "Vous utilisez la version %2$s de %1$s - <a href=\"%3$s\">cette version de %1$s est obsolète, non supportée, peut-être insécure</a> et pourrait manquer certaines mises à jour et caractéristiques importantes."
 
@@ -13484,11 +13484,11 @@ msgctxt "option value"
 msgid "Daily archive for %%query_month%% %%query_day%%, %%query_year%%."
 msgstr "Archive quotidienne pour %%query_month%% %%query_day%%, %%query_year%%."
 
-#: lib/page.php:1079 lib/util-inline.php:469
+#: lib/page.php:1081 lib/util-inline.php:469
 msgid "Page %1$d of %2$d"
 msgstr "Page %1$d de %2$d"
 
-#: lib/page.php:1083
+#: lib/page.php:1085
 msgid "Page %1$d"
 msgstr "Page %1$d"
 
@@ -13643,93 +13643,93 @@ msgstr "Privilèges insuffisants pour modifier %1$s ID %2$s."
 msgid "Invalid user ID."
 msgstr "ID d'utilisateur invalide."
 
-#: lib/register.php:319 lib/register.php:327
+#: lib/register.php:307 lib/register.php:315
 msgid "%1$s requires %2$s version %3$s or higher and has been deactivated."
 msgstr "%1$s nécessite %2$s version %3$s ou supérieure et a été désactivé."
 
-#: lib/register.php:329
+#: lib/register.php:317
 msgid "Please upgrade %1$s before trying to re-activate the %2$s plugin."
 msgstr "SVP mettre à jour %1$s avant d'essayer de réactiver l'extension %2$s."
 
-#: lib/register.php:338
+#: lib/register.php:326
 msgid "Page Tags"
 msgstr "Étiquettes de page"
 
-#: lib/register.php:339
+#: lib/register.php:327
 msgid "Page Tag"
 msgstr "Étiquette de page"
 
-#: lib/register.php:340
+#: lib/register.php:328
 msgctxt "admin menu name"
 msgid "Page Tags"
 msgstr "Étiquettes de page"
 
-#: lib/register.php:341
+#: lib/register.php:329
 msgid "All Page Tags"
 msgstr "Toutes les étiquettes de page"
 
-#: lib/register.php:342
+#: lib/register.php:330
 msgid "Edit Page Tag"
 msgstr "Modifier l'étiquette de page"
 
-#: lib/register.php:343
+#: lib/register.php:331
 msgid "View Page Tag"
 msgstr "Afficher l'étiquette de page"
 
-#: lib/register.php:344
+#: lib/register.php:332
 msgid "Update Page Tag"
 msgstr "Mettre à jour l'étiquette de page"
 
-#: lib/register.php:345
+#: lib/register.php:333
 msgid "Add New Page Tag"
 msgstr "Ajouter une nouvelle étiquette de page"
 
-#: lib/register.php:346
+#: lib/register.php:334
 msgid "New Page Tag Name"
 msgstr "Nom de la nouvelle étiquette de page"
 
-#: lib/register.php:347
+#: lib/register.php:335
 msgid "Parent Page Tag"
 msgstr "Étiquette de page parente"
 
-#: lib/register.php:348
+#: lib/register.php:336
 msgid "Parent Page Tag:"
 msgstr "Étiquette de page parente:"
 
-#: lib/register.php:349
+#: lib/register.php:337
 msgid "Search Page Tags"
 msgstr "Rechercher des étiquettes de page"
 
-#: lib/register.php:350
+#: lib/register.php:338
 msgid "Popular Page Tags"
 msgstr "Étiquettes de page populaires"
 
-#: lib/register.php:351
+#: lib/register.php:339
 msgid "Separate page tags with commas"
 msgstr "Séparez les étiquettes de page par des virgules"
 
-#: lib/register.php:352
+#: lib/register.php:340
 msgid "Add or remove page tags"
 msgstr "Ajouter ou supprimer des étiquettes de page"
 
-#: lib/register.php:353
+#: lib/register.php:341
 msgid "Choose from the most used"
 msgstr "Choisir parmi les plus utilisées"
 
-#: lib/register.php:354
+#: lib/register.php:342
 msgid "No page tags found."
 msgstr "Aucune étiquettes de page trouvée."
 
-#: lib/register.php:355
+#: lib/register.php:343
 msgid "← Back to page tags"
 msgstr "← Retour aux étiquettes de page"
 
-#: lib/register.php:359
+#: lib/register.php:347
 msgctxt "taxonomy label"
 msgid "Page Tags"
 msgstr "Étiquettes de page"
 
-#: lib/register.php:370
+#: lib/register.php:358
 msgctxt "taxonomy description"
 msgid "Tags for the page post type."
 msgstr "Étiquettes pour le type de publication de page."
@@ -15017,115 +15017,115 @@ msgstr "Vous devriez envisager de revoir les fonctions d'extension et de thème 
 msgid "Activating the %1$s plugin and enabling the %2$s option (to apply the filter consistently) may provide more information on the specific hooks or PHP code affecting performance."
 msgstr "L'activation de l'extension %1$s et l'activation de l'option %2$s (pour appliquer le filtre de manière cohérente) peuvent fournir plus d'informations sur les crochets spécifiques ou le code PHP affectant les performances."
 
-#: lib/util.php:4021
+#: lib/util.php:4012
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr "Débogueur de partage Facebook"
 
-#: lib/util.php:4022
+#: lib/util.php:4013
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr "Open Graph"
 
-#: lib/util.php:4026
+#: lib/util.php:4017
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr "Outil de débogage des microdonnées Facebook"
 
-#: lib/util.php:4027
+#: lib/util.php:4018
 msgctxt "validator type"
 msgid "Microdata"
 msgstr "Microdonnées"
 
-#: lib/util.php:4031
+#: lib/util.php:4022
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr "Test AMP de Google"
 
-#: lib/util.php:4032
+#: lib/util.php:4023
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr "Balisage AMP"
 
-#: lib/util.php:4036
+#: lib/util.php:4027
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr "PageSpeed Insights de Google"
 
-#: lib/util.php:4037
+#: lib/util.php:4028
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr "Vitesse de page"
 
-#: lib/util.php:4041
+#: lib/util.php:4032
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr "Test de résultats enrichis Google"
 
-#: lib/util.php:4042
+#: lib/util.php:4033
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr "Résultats riches"
 
-#: lib/util.php:4046
+#: lib/util.php:4037
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr "Inspecteur d'article LinkedIn"
 
-#: lib/util.php:4047
+#: lib/util.php:4038
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr "Données oEmbed"
 
-#: lib/util.php:4051
+#: lib/util.php:4042
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr "Validateur Pinterest épingles riches"
 
-#: lib/util.php:4052
+#: lib/util.php:4043
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr "Épingles riches"
 
-#: lib/util.php:4056
+#: lib/util.php:4047
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr "Validateur de balisage de Schéma"
 
-#: lib/util.php:4057
+#: lib/util.php:4048
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr "Balisage de Schéma"
 
-#: lib/util.php:4061
+#: lib/util.php:4052
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr "Vérificateur de carte X (Twitter)"
 
-#: lib/util.php:4062
+#: lib/util.php:4053
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr "Carte X (Twitter)"
 
-#: lib/util.php:4067
+#: lib/util.php:4058
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr "Validateur W3C de balisage"
 
-#: lib/util.php:4068
+#: lib/util.php:4059
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr "Balisage HTML"
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4138
+#: lib/util.php:4129
 msgid "%1$s for this %2$s"
 msgstr "%1$s pour cet %2$s"
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4150
+#: lib/util.php:4141
 msgid "%1$s for %2$s ID %3$d"
 msgstr "%1$s pour %2$s ID %3$d"
 
