@@ -1722,8 +1722,6 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 			}
 
-			SucomUtil::mb_convert_encoding_utf8_html_entities( $html );
-
 			/*
 			 * U = Invert greediness of quantifiers, so they are NOT greedy by default, but become greedy if followed by ?.
 			 * m = The "^" and "$" constructs match newlines and the complete subject string.
