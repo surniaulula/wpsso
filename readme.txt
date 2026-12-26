@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.5-dev.2 (2026/12/26)**
+**Version 22.10.5-rc.1 (2026/12/26)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -461,7 +461,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.5-dev.2 =
+= 22.10.5-rc.1 =
 
 (2026/12/26) Version 22.10.0 code review (cont.): Updated SucomBFO hook-output checking with Closure/__invoke naming and lookup-map cleanup.
 
