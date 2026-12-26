@@ -15,7 +15,7 @@
  * Requires At Least: 6.0
  * Tested Up To: 7.2
  * WC Tested Up To: 11.4.1
- * Version: 22.10.4-rc.2
+ * Version: 22.10.4
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
  *
