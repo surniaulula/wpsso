@@ -441,24 +441,6 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* WordPress v6.0 (recommended v7.1.5).
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
-**Version 22.8.3 (2026/12/08)**
-
-* **New Features**
-	* None.
-* **Improvements**
-	* None.
-* **Bugfixes**
-	* Fixed validation of uploaded image ID strings as numbers.
-	* Fixed XSS vulnerability in `SucomUtil::get_url()` (props KAIS0ps).
-* **Developer Notes**
-	* Replaced `Number.isInteger()` by `!isNaN()`.
-	* Added extra sanitation to the `SucomUtil::get_url()` method.
-	* Added `JSON_HEX_TAG` flag by default to `WpssoUtil->json_format()` method.
-* **Requires At Least**
-	* PHP v7.4.33 (recommended v8.2.36).
-	* WordPress v6.0 (recommended v7.1.5).
-	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
-
 == Upgrade Notice ==
 
 = 22.10.5 =
@@ -484,8 +466,4 @@ Please note that we've started a complete code review starting with WPSSO Core v
 = 22.9.0 =
 
 (2026/12/20) Removed the "Basic Options" and "All Options" toggle on setting pages. Updated default notification timeouts.
-
-= 22.8.3 =
-
-(2026/12/08) Fixed validation of uploaded image ID strings as numbers.
 
