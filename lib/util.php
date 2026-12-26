@@ -3412,7 +3412,10 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $max_nums;
 		}
 
-		public function safe_apply_filters( array $args, array $mod = array(), $mtime_max = 0, $use_bfo = false ) {
+		/*
+		 * $wrap_filter will be true for 'the_content' filters when the WPSSO_CONTENT_BLOCK_FILTER_OUTPUT constant is true.
+		 */
+		public function safe_apply_filters( array $args, array $mod = array(), $mtime_max = 0, $wrap_filter = false ) {
 
 			if ( $this->p->debug->enabled ) {
 
@@ -3475,7 +3478,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			/*
 			 * Load the Block Filter Output (BFO) filters to block and show an error for incorrectly coded filters.
 			 */
-			if ( $use_bfo ) {
+			if ( $wrap_filter ) {
 
 				$classname = apply_filters( 'wpsso_load_lib', false, 'com/bfo', 'SucomBFO' );
 
@@ -3657,7 +3660,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			/*
 			 * Remove the Block Filter Output (BFO) filters.
 			 */
-			if ( $use_bfo ) {
+			if ( $wrap_filter ) {
 
 				$bfo_obj->remove_all_hooks( array( $filter_name ) );
 			}

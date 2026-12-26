@@ -772,7 +772,7 @@ if ( ! class_exists( 'SucomUtilWP' ) ) {
 
 			$allow_tables = array( 'comments', 'posts', 'terms', 'users' );	// Just in case.
 
-			if ( $table && isset( $allow_tables[ $table ] ) && is_numeric( $row_id ) && $row_id > 0 ) {
+			if ( $table && in_array( $table, $allow_tables ) && is_numeric( $row_id ) && $row_id > 0 ) {
 
 				static $local_cache = array();
 

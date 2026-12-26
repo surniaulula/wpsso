@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			),
 			'plugin' => array(
 				'wpsso' => array(			// Plugin acronym.
-					'version'     => '22.10.4',	// Plugin version.
+					'version'     => '22.10.5-dev.1',	// Plugin version.
 					'opt_version' => '1050',	// Increment when changing default option values.
 					'short'       => 'WPSSO Core',	// Short plugin name.
 					'name'        => 'WPSSO Core',
@@ -1729,7 +1729,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					 * Advanced Settings > Integration.
 					 */
 					'plugin_title_tag'               => 'seo_title',	// Webpage Title Tag.
-					'plugin_filter_content'          => 0,			// Use Filtered Content.
+					'plugin_filter_content'          => 1,			// Use Filtered Content.
 					'plugin_filter_excerpt'          => 0,			// Use Filtered Excerpt.
 					'plugin_page_excerpt'            => 0,			// Enable Excerpt for Pages.
 					'plugin_page_tags'               => 0,			// Enable Tags for Pages.
@@ -1738,7 +1738,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 					'plugin_inherit_images'          => 1,			// Inherit Custom Images.
 					'plugin_attached_images'         => 1,			// Consider Attached Images.
 					'plugin_content_images'          => 0,			// Consider Content Images.
-					'plugin_check_img_dims'          => 1,			// Image Dimension Checks.
+					'plugin_check_img_dims'          => 0,			// Image Dimension Checks.
 					'plugin_prevent_thumb_conflicts' => 0,			// Prevent Thumbnail Conflicts.
 					'plugin_upscale_images'          => 1,			// Upscale Media Library Images.
 					'plugin_upscale_pct_max'         => 20,			// Maximum Image Upscale Percent.
@@ -5175,7 +5175,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			$var_const[ 'WPSSO_CACHE_REFRESH_MAX_TIME' ]      = 1800;		// 30 mins by default.
 			$var_const[ 'WPSSO_CACHE_SELECT_JSON_EXP_SECS' ]  = WEEK_IN_SECONDS;	// JS URLs for Schema types, article sections, and product categories.
 			$var_const[ 'WPSSO_CACHE_URL' ]                   = self::get_cache_url();
-			$var_const[ 'WPSSO_CONTENT_BLOCK_FILTER_OUTPUT' ] = true;		// Monitor and fix incorrectly coded filter hooks.
+			$var_const[ 'WPSSO_CONTENT_BLOCK_FILTER_OUTPUT' ] = true;		// Use SucomBFO to monitor and fix incorrectly coded filter hooks.
 			$var_const[ 'WPSSO_CONTENT_FILTERS_MAX_TIME' ]    = 1.50;		// Issue a warning if the content filter takes longer than 1.5 second.
 			$var_const[ 'WPSSO_CONTENT_IMAGES_MAX' ]          = 5;			// Maximum number of images extracted from the content.
 			$var_const[ 'WPSSO_DUPE_CHECK_HEADER_COUNT' ]     = 3;			// Maximum number of times to check for duplicates.

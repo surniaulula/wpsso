@@ -1201,7 +1201,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 					}
 
 					continue;
-				
+
 				} elseif ( is_bool( $parts[ 5 ] ) ) {	// Boolean values are converted to their string equivalent.
 
 					$parts[ 5 ] = $parts[ 5 ] ? 'true' : 'false';

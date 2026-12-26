@@ -12,13 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( 'SucomBFO' ) ) {
 
-	class SucomBFO {
+	class SucomBFO {	// Block Filter Output (BFO).
 
-		private $p;	// Plugin class object.
-		private $plugin_id    = 'sucom';
-		private $text_domain  = 'sucom';
-		private $label_transl = '';
-		private $bfo_check_id = 'check_output_buffer';	// String id to detect our check callback using __call().
+		private $p;						// Plugin class object.
+		private $plugin_id       = 'sucom';
+		private $text_domain     = 'sucom';
+		private $label_transl    = '';
+		private $bfo_check_id    = 'check_output_buffer';	// String id to detect our check callback using __call().
+		private $check_callbacks = array(); 			// [check_id] => array( 'prio' => int, 'name' => string )
+		private $check_refs      = array(); 			// [filter_name][hook_prio][check_ref] => check_id
+		private $check_counter   = 0;
 
 		/*
 		 * The SucomBFO common library class may be called by more than one plugin, so track which filters have been hooked
@@ -36,7 +39,7 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 		/*
 		 * Wildcard method callbacks are added after each filter hook to check the output buffer for a non-empty string.
 		 *
-		 * The urlencoded wildcard suffix is used to extract the previous / reference hook prority and name.
+		 * The urlencoded wildcard suffix is used to extract the previous / reference hook priority and name.
 		 */
 		public function __call( $method_name, $args ) {
 
@@ -71,8 +74,7 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 		}
 
 		/*
-		 * Loop through each filter name in the $filter_names argument and add remove the start, check, and stop output
-		 * hooks.
+		 * Loop through each filter name in the $filter_names argument and remove the start, check, and stop output hooks.
 		 */
 		public function remove_all_hooks( array $filter_names = array( 'the_content' ) ) {
 
@@ -124,7 +126,10 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 						$this->remove_check_output_hooks( $filter_name );
 					}
 
-					add_filter( $filter_name, array( $this, 'stop_output_buffer' ), PHP_INT_MAX, 1 );
+					if ( ! has_filter( $filter_name, array( $this, 'stop_output_buffer' ), PHP_INT_MAX ) ) {
+
+						add_filter( $filter_name, array( $this, 'stop_output_buffer' ), PHP_INT_MAX, 1 );
+					}
 				}
 			}
 
@@ -156,13 +161,17 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 					$new_hook_group = array();	// Create a new group to insert a check after each hook.
 
-					foreach ( $hook_group as $hook_ref => $hook_info ) {
+					foreach ( $hook_group as $hook_ref => $hook_args ) {
 
-						$new_hook_group[ $hook_ref ] = $hook_info;	// Add the original callback first, followed by the check.
+						$new_hook_group[ $hook_ref ] = $hook_args;	// Add the original callback first, followed by the check.
 
-						$hook_name = self::get_filter_hook_function( $hook_info );
+						$hook_name = self::get_filter_hook_name( $hook_args );
 
 						if ( $hook_name === '' ) {	// Just in case.
+
+							continue;
+
+						} elseif ( strpos( $hook_name, __CLASS__ . '->' ) === 0 ) {	// Exclude our own class methods from being checked.
 
 							continue;
 
@@ -175,15 +184,23 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 							continue;
 						}
 
-						$check_ref = $hook_ref . $bfo_check_str;	// Include the previous hook ref for visual clue.
+						$check_id  = ++$this->check_counter;
+						$check_ref = $hook_ref . $bfo_check_str;
 
-						$check_arg = urlencode( '[' . $hook_prio . ']' . $hook_name );	// Include previous hook priority and name.
+						if ( ! empty( $this->p->debug->enabled ) ) {
+
+							$this->p->debug->log( 'adding check #' . $check_id . ' for ' . $hook_name . ' prio ' . $hook_prio );
+						}
+
+						$this->check_callbacks[ $check_id ] = array(
+							'prio' => (int) $hook_prio,
+							'name' => $hook_name,
+						);
+
+						$this->check_refs[ $filter_name ][ $hook_prio ][ $check_ref ] = $check_id;
 
 						$new_hook_group[ $check_ref ] = array(
-							'function' => array(
-								$this,
-								$this->bfo_check_id . '_' . $check_arg	// Hooks the __call() method.
-							),
+							'function' => array( $this, $this->bfo_check_id . '_' . $check_id ),
 							'accepted_args' => 1,
 						);
 					}
@@ -195,6 +212,9 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 		/*
 		 * Remove the output check hooks if/when a filter is applied a second time.
+		 *
+		 * Note that both the WordPress callback entry and the $check_refs / $check_callbacks mappings are pruned so
+		 * repeated filter runs don't retain stale entries.
 		 */
 		private function remove_check_output_hooks( $filter_name ) {
 
@@ -204,15 +224,33 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 				$bfo_check_str = '_' . __CLASS__ . '::' . $this->bfo_check_id;
 
-				foreach ( $wp_filter[ $filter_name ]->callbacks as $hook_prio => &$hook_group ) {	// Use reference to modify $hook_group.
+				foreach ( $wp_filter[ $filter_name ]->callbacks as $hook_prio => &$hook_group ) {
 
 					foreach ( $hook_group as $hook_ref => $hook_info ) {
 
 						if ( false !== strpos( $hook_ref, $bfo_check_str ) ) {
 
+							if ( isset( $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ] ) ) {
+
+								$check_id = $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ];
+
+								unset( $this->check_callbacks[ $check_id ] );
+								unset( $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ] );
+							}
+
 							unset( $hook_group[ $hook_ref ] );
 						}
 					}
+
+					if ( empty( $this->check_refs[ $filter_name ][ $hook_prio ] ) ) {
+
+						unset( $this->check_refs[ $filter_name ][ $hook_prio ] );
+					}
+				}
+
+				if ( empty( $this->check_refs[ $filter_name ] ) ) {
+
+					unset( $this->check_refs[ $filter_name ] );
 				}
 			}
 		}
@@ -222,7 +260,7 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 		 */
 		private function set_config( $plugin = null, $plugin_id = null, $text_domain = null, $label_transl = null ) {
 
-			if ( $plugin !== null ) {
+			if ( null !== $plugin ) {
 
 				$this->p =& $plugin;
 
@@ -232,7 +270,7 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 				}
 			}
 
-			if ( $plugin_id !== null ) {
+			if ( null !== $plugin_id ) {
 
 				$this->plugin_id = $plugin_id;
 
@@ -241,28 +279,25 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 				$this->plugin_id = $this->p->id;
 			}
 
-			if ( $text_domain !== null ) {
+			if ( null !== $text_domain ) {
 
 				$this->text_domain = $text_domain;
 
-			} elseif ( ! empty( $this->p->cf[ 'plugin' ][ $this->plugin_id ][ 'text_domain' ] ) ) {
+			} elseif ( isset( $this->p->cf[ 'plugin' ][ $this->plugin_id ][ 'text_domain' ] ) ) {
 
 				$this->text_domain = $this->p->cf[ 'plugin' ][ $this->plugin_id ][ 'text_domain' ];
 			}
 
-			if ( $label_transl !== null ) {
+			if ( null !== $label_transl ) {
 
 				$this->label_transl = $label_transl;	// Argument is already translated.
 
-			} elseif ( ! empty( $this->p->cf[ 'menu' ][ 'title' ] ) ) {
+			} elseif ( isset( $this->p->cf[ 'menu' ][ 'title' ] ) ) {
 
 				$this->label_transl = sprintf( __( '%s Notice', $this->text_domain ),
 					_x( $this->p->cf[ 'menu' ][ 'title' ], 'menu title', $this->text_domain ) );
 
-			} else {
-
-				$this->label_transl = __( 'Notice', $this->text_domain );
-			}
+			} else $this->label_transl = __( 'Notice', $this->text_domain );
 		}
 
 		/*
@@ -272,10 +307,9 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 			$output = ob_get_contents();
 
-			/*
-			 * Check if the previous hook has contributed some output.
-			 */
-			if ( $output !== '' ) {
+			if ( '' !== $output ) {	// Check if the previous hook has contributed some output.
+
+				$error_pre  = sprintf( '%s error:', __METHOD__ );
 
 				$error_text = __( 'The "%1$s" hook with priority %2$d in the "%3$s" filter has incorrectly sent output to the webpage.',
 					$this->text_domain ) . ' ';
@@ -283,52 +317,29 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 				$error_text .= __( 'Unlike WordPress actions, WordPress filters must always return their text, not echo it to the webpage output.',
 					$this->text_domain ) . ' ';
 
-				$error_text .= __( 'Please contact the author of that filter and report this issue as a coding error.',
-					$this->text_domain );
+				$error_text .= __( 'Please contact the author of that filter and report this issue as a coding error.', $this->text_domain );
 
-				if ( preg_match( '/^' . $this->bfo_check_id . '_\[([0-9]+)\](.+)$/', urldecode( $method_name ), $matches ) ) {
+				$output_msg = __( 'Incorrect webpage output:', $this->text_domain ) . "\n" .
+					'-----' . __( 'BEGIN OUTPUT', $this->text_domain ) . '-----' . "\n" . print_r( $output, true ) . "\n" .
+					'-----' . __( 'END OUTPUT', $this->text_domain ) . '-----' . "\n";
 
-					$error_pre = sprintf( '%s error:', __METHOD__ );
+				$check_id_pattern = '/^' . preg_quote( $this->bfo_check_id, '/' ) . '_([0-9]+)$/';
 
-					$error_msg = sprintf( $error_text, $matches[ 2 ], $matches[ 1 ], current_filter() );
+				/*
+				 * Note that $check_id starts at 1 (++$check_counter), so a ! empty( $matches[ 1 ] ) check safely
+				 * rejects 0 as well as non-numeric/missing captures.
+				 */
+				if ( preg_match( $check_id_pattern, $method_name, $matches ) && ! empty( $matches[ 1 ] ) &&
+					( $check_id = (int) $matches[ 1 ] ) && isset( $this->check_callbacks[ $check_id ] ) ) {
 
-					/*
-					 * Filters are rarely applied on the admin / back-end side, but if they are, then take
-					 * advantage of this and show a notice. :)
-					 */
-					if ( is_admin() ) {
+					$hook_prio = $this->check_callbacks[ $check_id ][ 'prio' ];
+					$hook_name = $this->check_callbacks[ $check_id ][ 'name' ];
+					$error_msg = sprintf( $error_text, $hook_name, $hook_prio, current_filter() );
 
-						if ( isset( $this->p->notice ) ) {
+					if ( ! empty( $this->p->debug->enabled ) ) {
 
-							/*
-							 * Add notice only if the admin notices have not already been shown.
-							 */
-							if ( $this->p->notice->is_admin_pre_notices() ) {
-
-								$this->p->notice->err( $error_msg );
-							}
-
-						} else {
-
-							$lib_dir = trailingslashit( realpath( dirname( __FILE__ ) ) );
-
-							require_once $lib_dir . 'com/notice.php';	// Load the SucomNotice class.
-
-							$notice = new SucomNotice( $this->p, $this->plugin_id, $this->text_domain, $this->label_transl );
-
-							/*
-							 * Add notice only if the admin notices have not already been shown.
-							 */
-							if ( $notice->is_admin_pre_notices() ) {
-
-								$notice->err( $error_msg );
-							}
-						}
+						$this->p->debug->log( 'output detected from hook ' . $hook_name . ' prio ' . $hook_prio );
 					}
-
-					$output_msg = __( 'Incorrect webpage output:', $this->text_domain ) . "\n" .
-						'-----' . __( 'BEGIN OUTPUT', $this->text_domain ) . '-----' . "\n" . print_r( $output, true ) . "\n" .
-						'-----' . __( 'END OUTPUT', $this->text_domain ) . '-----' . "\n";
 
 					/*
 					 * Use SucomUtil::safe_error_log() if available to define the debug.log path and prevent
@@ -339,6 +350,53 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 						SucomUtil::safe_error_log( $error_pre . ' ' . $error_msg . "\n" . $output_msg );
 
 					} else error_log( $error_pre . ' ' . $error_msg . "\n" . $output_msg );
+
+					/*
+					 * Filters are rarely applied on the admin / back-end side, but if they are, then take
+					 * advantage of this and show a notice. :)
+					 */
+					if ( is_admin() ) {
+
+						if ( isset( $this->p->notice ) ) {
+
+							if ( $this->p->notice->is_admin_pre_notices() ) {
+
+								$this->p->notice->err( $error_msg );
+							}
+
+						} else {
+
+							$lib_dir = trailingslashit( realpath( dirname( __FILE__ ) ) );
+
+							if ( file_exists( $lib_dir . 'notice.php' ) ) {
+
+								require_once $lib_dir . 'notice.php';
+							}
+
+							if ( class_exists( 'SucomNotice' ) ) {
+
+								$notice = new SucomNotice( $this->p, $this->plugin_id, $this->text_domain, $this->label_transl );
+
+								if ( $notice->is_admin_pre_notices() ) {
+
+									$notice->err( $error_msg );
+								}
+							}
+						}
+					}
+
+				} else {
+
+					if ( ! empty( $this->p->debug->enabled ) ) {
+
+						$this->p->debug->log( 'output detected from unidentifiable hook' );
+					}
+
+					if ( method_exists( 'SucomUtil', 'safe_error_log' ) ) {
+
+						SucomUtil::safe_error_log( $error_pre . ' ' . $output_msg );
+
+					} else error_log( $error_pre . ' ' . $output_msg );
 				}
 
 				ob_clean();	// Clean the output buffer for the next hook check.
@@ -347,40 +405,63 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 			return $value;
 		}
 
-		private static function get_filter_hook_function( array $hook_info ) {
+		/*
+		 * Returns a human-readable callback name for a WordPress filter hook entry,
+		 * including string functions, [object|class, method] arrays, Closures, and
+		 * invokable objects.
+		 */
+		private function get_filter_hook_name( $hook_args ) {
 
-			$hook_name = '';
+			$callback = isset( $hook_args[ 'function' ] ) ? $hook_args[ 'function' ] : null;
 
-			if ( isset( $hook_info[ 'function' ] ) ) {
+			if ( is_string( $callback ) ) {
 
-				if ( is_array( $hook_info[ 'function' ] ) ) {
+				return $callback;
 
-					$class_name    = '';
-					$function_name = '';
+			} elseif ( is_array( $callback ) ) {
 
-					if ( is_object( $hook_info[ 'function' ][ 0 ] ) ) {
+				if ( isset( $callback[ 0 ], $callback[ 1 ] ) ) {	// Just in case.
 
-						$class_name = get_class( $hook_info[ 'function' ][ 0 ] );
+					if ( is_object( $callback[ 0 ] ) ) {
 
-					} elseif ( is_string( $hook_info[ 'function' ][ 0 ] ) ) {
+						$class_name = get_class( $callback[ 0 ] );
 
-						$class_name = $hook_info[ 'function' ][ 0 ];
+						return $class_name . '->' . $callback[ 1 ];
+
+					} elseif ( is_string( $callback[ 0 ] ) ) {
+
+						return $callback[ 0 ] . '::' . $callback[ 1 ];
 					}
-
-					if ( is_string( $hook_info[ 'function' ][ 1 ] ) ) {
-
-						$function_name = $hook_info[ 'function' ][ 1 ];
-					}
-
-					$hook_name = $class_name . '::' . $function_name;
-
-				} elseif ( is_string( $hook_info[ 'function' ] ) ) {
-
-					$hook_name = $hook_info[ 'function' ];
 				}
+
+			} elseif ( $callback instanceof Closure ) {
+
+				/*
+				 * Note that ReflectionFunction is wrapped in try/catch so reflection failures fall back to
+				 * 'Closure' rather than aborting filter execution.
+				 */
+				try {
+
+					$ref = new ReflectionFunction( $callback );
+
+					return sprintf(
+						'Closure (%s:%d-%d)',
+						$ref->getFileName(),
+						$ref->getStartLine(),
+						$ref->getEndLine()
+					);
+
+				} catch ( ReflectionException $e ) {
+
+					return 'Closure';
+				}
+
+			} elseif ( is_object( $callback ) && method_exists( $callback, '__invoke' ) ) {
+
+				return get_class( $callback ) . '::__invoke';
 			}
 
-			return $hook_name;
+			return '';
 		}
 	}
 }
