@@ -1423,7 +1423,24 @@ if ( ! class_exists( 'WpssoIntegEcomWooCommerce' ) ) {
 
 				$var_mod = $this->p->page->get_mod( $product_id );
 
-				$var_opts = $var_mod[ 'obj' ]->get_options( $var_mod[ 'id' ] );
+				if ( isset( $var_mod[ 'obj' ] ) && is_object( $var_mod[ 'obj' ] ) ) {
+				
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'getting options for variation ' . $var_mod[ 'name' ] . ' id ' . $var_mod[ 'id' ] );
+					}
+
+					$var_opts = $var_mod[ 'obj' ]->get_options( $var_mod[ 'id' ] );
+
+				} else {
+
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'no variation object - cannot get options for variation' );
+					}
+
+					$var_opts = array();
+				}
 
 				/*
 				 * Variation product attributes.
@@ -1459,7 +1476,7 @@ if ( ! class_exists( 'WpssoIntegEcomWooCommerce' ) ) {
 				 */
 				if ( $this->p->debug->enabled ) {
 
-					$this->p->debug->log( 'applying filters "wpsso_import_custom_fields" for variation id ' . $product_id . ' metadata' );
+					$this->p->debug->log( 'applying filters "wpsso_import_custom_fields" for variation id ' . $product_id . ' options' );
 				}
 
 				$var_opts = apply_filters( 'wpsso_import_custom_fields', $var_opts, $mod, $var_wp_meta, $alt_opts );
@@ -1484,19 +1501,26 @@ if ( ! class_exists( 'WpssoIntegEcomWooCommerce' ) ) {
 				 * Overwrite parent options with those of the child, allowing only undefined child options to be
 				 * inherited from the parent.
 				 */
-				if ( $this->p->debug->enabled ) {
+				if ( isset( $var_mod[ 'obj' ] ) && is_object( $var_mod[ 'obj' ] ) ) {
 
-					$this->p->debug->log( 'inheriting variable parent metadata options' );
+					if ( $this->p->debug->enabled ) {
+
+						$this->p->debug->log( 'inheriting parent options for variation ' . $var_mod[ 'name' ] . ' id ' . $var_mod[ 'id' ] );
+					}
+
+					$product_parent_opts = $var_mod[ 'obj' ]->get_inherited_md_opts( $var_mod );
+
+					if ( ! empty( $product_parent_opts ) ) {
+
+						$var_opts = SucomUtil::array_merge_recursive_distinct( $product_parent_opts, $var_opts );
+					}
+
+					unset( $product_parent_opts );
+
+				} elseif ( $this->p->debug->enabled ) {
+
+					$this->p->debug->log( 'no variation object - cannot inherit parent options for variation' );
 				}
-
-				$product_parent_opts = $var_mod[ 'obj' ]->get_inherited_md_opts( $var_mod );
-
-				if ( ! empty( $product_parent_opts ) ) {
-
-					$var_opts = SucomUtil::array_merge_recursive_distinct( $product_parent_opts, $var_opts );
-				}
-
-				unset( $product_parent_opts );
 
 				/*
 				 * Add custom fields meta data to the Open Graph meta tags.
