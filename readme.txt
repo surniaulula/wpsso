@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.6 (2026/12/28)**
+**Version 22.10.7 (2026/12/28)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -285,6 +285,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* Fixed `SucomForm->get_input_image_url_locale()` arguments for return call.
 	* Fixed `SucomForm->get_no_input_image_upload_locale()` arguments for return call.
 	* Fixed `SucomForm->get_no_input_image_url_locale()` arguments for return call.
+	* Fixed qQtip2 jQuery library syntax (to be replaced soon).
 * **Developer Notes**
 	* Improved `SucomBitly` error handling.
 	* Improved `SucomCache->maybe_throttle_host()` iteration.
@@ -484,7 +485,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.6 =
+= 22.10.7 =
 
 (2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
 
