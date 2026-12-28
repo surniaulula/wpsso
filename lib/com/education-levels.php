@@ -14,9 +14,6 @@ if ( ! class_exists( 'SucomEducationLevels' ) ) {
 
 	class SucomEducationLevels {
 
-		/*
-		 * See https://developers.google.com/search/docs/appearance/structured-data/learning-video#learning-video-[videoobject,-learningresource].
-		 */
 		private static $levels = array(
 			'[generic]' => array(
 				'Beginner',
@@ -1062,33 +1059,53 @@ if ( ! class_exists( 'SucomEducationLevels' ) ) {
 			),
 		);
 
-		public static function get( $key = false ) {
+		private static $levels_assoc = null;
 
-			$levels = array();
+		/*
+		 * See SucomForm->get_select_education_level().
+		 */
+		public static function get( $key = null ) {
 
-			foreach ( self::$levels as $country => $arr ) {
+			/*
+			 * Create an associative array, for example:
+			 *
+			 * [Algeria] => Array (
+			 *	[Lower Secondary School (DZ)] => Lower Secondary School
+			 *	[Grade 8 (DZ)] => Grade 8
+			 *	[Grade 9 (DZ)] => Grade 9
+			 *	[Upper Secondary School (DZ)] => Upper Secondary School
+			 *	[Grade 10 (DZ)] => Grade 10
+			 *	[Grade 11 (DZ)] => Grade 11
+			 *	[Grade 12 (DZ)] => Grade 12
+			 *	[Higher Education (DZ)] => Higher Education
+			 * )
+			 */
+			if ( null === self::$levels_assoc ) {
 
-				$grades = array();
+				foreach ( self::$levels as $country => $arr ) {
 
-				foreach ( $arr as $num => $value ) {
+					$grades = array();
 
-					$grades[ $value ] = preg_replace( '/ \([A-Z\-]+\)$/', '', $value );
+					foreach ( $arr as $num => $value ) {
+
+						$grades[ $value ] = preg_replace( '/ \([A-Z\-]+\)$/', '', $value );
+					}
+
+					self::$levels_assoc[ $country ] = $grades;
 				}
-
-				$levels[ $country ] = $grades;
 			}
 
-			if ( false !== $key ) {
+			if ( is_string( $key ) ) {
 
-				if ( ! isset( $levels[ $key ] ) ) {
+				if ( isset( self::$levels_assoc[ $key ] ) ) {
 
-					return $levels[ 'Generic' ];
+					return self::$levels_assoc[ $key ];
 				}
 
-				return $levels[ $key ];
+				return self::$levels[ '[generic]' ];
 			}
 
-			return $levels;
+			return self::$levels_assoc;
 		}
 	}
 }

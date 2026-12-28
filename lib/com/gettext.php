@@ -16,6 +16,8 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 
 		/*
 		 * Translate HTML headers, paragraphs, list items, and blockquotes.
+		 *
+		 * See WpssoAdmin->get_ext_file_content().
 		 */
 		public static function get_html_transl( $html, $text_domain ) {
 
@@ -31,15 +33,23 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 			return $html;
 		}
 
+		public static function echo_x( $str, $context, $text_domain ) {
+			
+			echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', self::esc( $str ), self::esc( $context ), self::esc( $text_domain ) ) . "\n";
+		}
+
+		public static function esc( $str ) {
+
+			return str_replace( array( '\\', '\'' ), array( '\\\\', '\\\'' ), (string) $str );
+		}
+
 		public static function show_html_php( $html, $text_domain ) {
 
 			$gettext = self::parse_html( $html, $text_domain );
 
 			foreach ( $gettext as $match => $arr ) {
 
-				$arr[ 'text' ] = str_replace( '\'', '\\\'', $arr[ 'text' ] );
-
-				echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', $arr[ 'text' ], $arr[ 'context' ], $arr[ 'text_domain' ] ) . "\n";
+				self::echo_x( $arr[ 'text' ], $arr[ 'context' ], $arr[ 'text_domain' ] );
 			}
 		}
 
@@ -54,7 +64,7 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 						continue;
 					}
 
-					self::show_lib_php( $val, $context, $text_domain );
+					self::show_lib_php( $val, $context, $text_domain );	// Recurse.
 				}
 
 				return;
@@ -67,7 +77,11 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 
 				return;
 
-			} elseif ( 0 === strpos( $mixed, '/' ) ) {	// Regular expression.
+			} elseif ( ! is_string( $mixed ) ) {	// Just in case.
+
+				return;
+
+			} elseif ( 0 === strpos( $mixed, '/' ) ) {	// Regular expression or path.
 
 				return;
 
@@ -76,27 +90,25 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 				return;
 			}
 
-			$mixed = str_replace( '\'', '\\\'', $mixed );
-
-			echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', $mixed, $context, $text_domain ) . "\n";
+			self::echo_x( $mixed, $context, $text_domain );
 
 			/*
 			 * Include values without their comment / qualifier (for example, 'Adult (13 years old or more)').
 			 */
 			if ( 'option value' === $context ) {
 
-				if ( false !== ( $pos = strpos( $mixed, '(' ) ) ) {
+				if ( $pos = strpos( $mixed, '(' ) ) {	// Not false and greater than 0.
 
 					$mixed = trim( substr( $mixed, 0, $pos ) );
 
-					echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', $mixed, $context, $text_domain ) . "\n";
+					self::echo_x( $mixed, $context, $text_domain );
 				}
 
 				if ( 0 === strpos( $mixed, '[' ) ) {
 
 					$mixed = trim( $mixed, '[]' );
 
-					echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', $mixed, $context, $text_domain ) . "\n";
+					self::echo_x( $mixed, $context, $text_domain );
 				}
 			}
 		}
@@ -107,7 +119,7 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 
 			foreach ( array(
 				'/(<h[0-9][^>]*>)(.*)(<\/h[0-9]>)/Uis'         => 'html header',
-				'/(<p>|<p [^>]*>)(.*)(<\/p>)/Uis'              => 'html paragraph',	// Get paragraphs before list items.
+				'/(<p>|<p\s+[^>]*>)(.*)(<\/p>)/Uis'              => 'html paragraph',	// Get paragraphs before list items.
 				'/(<li[^>]*>)(.*)(<\/li>)/Uis'                 => 'html list item',
 				'/(<blockquote[^>]*>)(.*)(<\/blockquote>)/Uis' => 'html blockquote',
 			) as $pattern => $context ) {

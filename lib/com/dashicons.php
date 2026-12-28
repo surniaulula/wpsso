@@ -14,7 +14,14 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 
 	class SucomDashicons {
 
-		private static $dashicons = array(
+		/*
+		 * Last reviewed and updated on 2026/12/28.
+		 *
+		 * Note that on array_flip() collisions: Several slugs appear more than once in $by_num (e.g., performance,
+		 * googleplus, editor-table, warning, filter, layout, thumbs-up, and the controls-* entries), so reverse lookups by
+		 * name will keep the last codepoint for those slugs.
+		 */
+		private static $by_num = array(
 			100 => 'admin-appearance',
 			101 => 'admin-comments',
 			102 => 'admin-home',
@@ -28,12 +35,15 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 			110 => 'admin-users',
 			111 => 'admin-generic',
 			112 => 'admin-network',
+			113 => 'update-alt',
+			114 => 'performance', // Also mapped at 311.
 			115 => 'welcome-view-site',
 			116 => 'welcome-widgets-menus',
 			117 => 'welcome-comments',
 			118 => 'welcome-learn-more',
 			119 => 'welcome-write-blog',
 			120 => 'wordpress',
+			121 => 'exit',
 			122 => 'format-quote',
 			123 => 'format-aside',
 			125 => 'format-chat',
@@ -46,6 +56,7 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 			134 => 'align-center',
 			135 => 'align-left',
 			136 => 'align-right',
+			137 => 'align-wide',
 			138 => 'align-none',
 			139 => 'arrow-right',
 			140 => 'arrow-down',
@@ -63,13 +74,15 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 			159 => 'marker',
 			160 => 'lock',
 			161 => 'format-gallery',
+			162 => 'block-default',
 			163 => 'list-view',
-			164 => 'exerpt-view',
+			164 => 'excerpt-view',
 			165 => 'image-crop',
 			166 => 'image-rotate-left',
 			167 => 'image-rotate-right',
 			168 => 'image-flip-vertical',
 			169 => 'image-flip-horizontal',
+			170 => 'cover-image',
 			171 => 'undo',
 			172 => 'redo',
 			173 => 'post-status',
@@ -126,6 +139,7 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 			240 => 'share-alt',
 			242 => 'share-alt2',
 			301 => 'twitter',
+			302 => 'twitter-alt',
 			303 => 'rss',
 			304 => 'facebook',
 			305 => 'facebook-alt',
@@ -171,33 +185,158 @@ if ( ! class_exists( 'SucomDashicons' ) ) {
 			348 => 'info',
 			459 => 'star-half',
 			460 => 'minus',
+			461 => 'googleplus', // Legacy alias.
 			462 => 'googleplus',
 			463 => 'update',
 			464 => 'edit',
 			465 => 'email',
 			466 => 'email-alt',
+			467 => 'email-alt2',
 			468 => 'sos',
 			469 => 'clock',
 			470 => 'smartphone',
 			471 => 'tablet',
 			472 => 'desktop',
 			473 => 'testimonial',
+			474 => 'editor-break',
+			475 => 'editor-code',
+			476 => 'editor-paragraph',
+			478 => 'text',
+			479 => 'tagcloud',
+			480 => 'archive',
+			481 => 'clipboard',
+			482 => 'microphone',
+			483 => 'universal-access',
+			484 => 'nametag',
+			486 => 'tickets',
+			487 => 'heart',
+			488 => 'megaphone',
+			489 => 'schedule',
+			490 => 'media-archive',
+			491 => 'media-audio',
+			492 => 'media-code',
+			493 => 'media-default',
+			494 => 'media-document',
+			495 => 'media-interactive',
+			496 => 'media-spreadsheet',
+			497 => 'media-text',
+			498 => 'media-video',
+			499 => 'playlist-audio',
+			500 => 'playlist-video',
+			501 => 'controls-play',
+			502 => 'controls-pause',
+			503 => 'controls-forward',
+			504 => 'controls-skipforward',
+			505 => 'controls-back',
+			506 => 'controls-skipback',
+			507 => 'controls-repeat',
+			508 => 'controls-volumeon',
+			509 => 'controls-volumeoff',
+			510 => 'external',
+			511 => 'carrot',
+			512 => 'building',
+			513 => 'store',
+			514 => 'album',
+			515 => 'controls-repeat',
+			516 => 'controls-back',
+			517 => 'controls-forward',
+			518 => 'controls-play',
+			519 => 'controls-pause',
+			520 => 'thumbs-up',
+			521 => 'thumbs-down',
+			522 => 'layout',
+			523 => 'paperclip',
+			524 => 'tickets-alt',
+			525 => 'index-card',
+			526 => 'money',
+			527 => 'warning',
+			528 => 'unlock',
+			529 => 'thumbs-up',
+			530 => 'hidden',
+			531 => 'image-rotate',
+			532 => 'move',
+			533 => 'filter',
+			534 => 'warning',
+			535 => 'editor-table',
+			536 => 'filter',
+			537 => 'sticky',
+			538 => 'layout',
+			539 => 'laptop',
+			540 => 'admin-customizer',
+			541 => 'admin-multisite',
+			542 => 'buddicons-activity',
+			543 => 'buddicons-bbpress-logo',
+			544 => 'buddicons-buddypress-logo',
+			545 => 'buddicons-community',
+			'10a' => 'insert',
+			'10b' => 'table-col-after',
+			'10c' => 'table-col-before',
+			'10d' => 'table-col-delete',
+			'10e' => 'table-row-after',
+			'10f' => 'table-row-before',
+			'11a' => 'table-row-delete',
+			'12a' => 'align-full-width',
+			'12b' => 'editor-table',
+			'12c' => 'database',
+			'12d' => 'database-add',
+			'12e' => 'database-export',
+			'12f' => 'database-import',
+			'13a' => 'database-remove',
+			'13b' => 'database-view',
+			'13c' => 'fullscreen-alt',
+			'13d' => 'fullscreen-exit-alt',
+			'13e' => 'games',
+			'13f' => 'hourglass',
+			'14a' => 'money-alt',
+			'14b' => 'pets',
+			'14c' => 'privacy',
+			'14d' => 'superhero',
+			'14e' => 'superhero-alt',
+			'14f' => 'twitch',
+			'15a' => 'whatsapp',
+			'15b' => 'xing',
+			'15c' => 'youtube',
+			'15d' => 'pdf',
+			'15e' => 'shortcode',
+			'15f' => 'heading',
+			'16a' => 'html',
+			'16b' => 'button',
+			'16c' => 'food',
 		);
 
+		private static $by_name = null;
+
+		/*
+		 * Return the full array when $key is null.
+		 */
 		public static function get( $key = null ) {
 
 			if ( is_numeric( $key ) ) {
 
-				return isset( self::$dashicons[ $key ] ) ? self::$dashicons[ $key ] : false;
+				return isset( self::$by_num[ $key ] ) ? self::$by_num[ $key ] : false;
 
 			} elseif ( is_string( $key ) ) {
 
-				$by_name = array_flip( self::$dashicons );
+				if ( ctype_xdigit( $key ) ) {	// Hex string.
+
+					return isset( self::$by_num[ $key ] ) ? self::$by_num[ $key ] : false;
+				}
+
+				if ( null === self::$by_name ) {	// Only define the array once.
+
+					/*
+					 * Note that on array_flip() collisions: Several slugs appear more than once in $by_num
+					 * (e.g., performance, googleplus, editor-table, warning, filter, layout, thumbs-up, and
+					 * the controls-* entries), so reverse lookups by name will keep the last codepoint for
+					 * those slugs.
+					 */
+					self::$by_name = array_flip( self::$by_num );
+				}
 
 				return isset( self::$by_name[ $key ] ) ? self::$by_name[ $key ] : false;
 			}
 
-			return self::$dashicons;
+			return null === $key ? self::$by_num : array();
 		}
 	}
 }

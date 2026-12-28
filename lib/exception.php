@@ -26,7 +26,7 @@ if ( ! class_exists( 'WpssoErrorException' ) ) {
 
 		protected $p;
 
-		public function __construct( $errstr = '', $errcode = null, $severity = E_ERROR, $filename = __FILE__, $lineno = __LINE__, ?Exception $previous = null ) {
+		public function __construct( $errstr = '', $errcode = null, $severity = E_ERROR, $filename = __FILE__, $lineno = __LINE__, ?\Throwable $previous = null ) {
 
 			$this->p = Wpsso::get_instance();
 
@@ -38,7 +38,7 @@ if ( ! class_exists( 'WpssoErrorException' ) ) {
 			parent::__construct( $errstr, $errcode, $severity, $filename, $lineno, $previous );	// Calls SucomErrorException::__construct().
 		}
 
-		public function errorMessage( $ret = false ) {
+		public function errorMessage() {
 
 			/*
 			 * getMessage();	// Message of exception.
@@ -56,7 +56,10 @@ if ( ! class_exists( 'WpssoErrorException' ) ) {
 				$this->p->debug->log( $errstr );
 			}
 
-			$this->p->notice->err( $errstr );
+			if ( $this->p->notice->enabled ) {
+			
+				$this->p->notice->err( $errstr );
+			}
 		}
 	}
 }

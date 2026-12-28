@@ -1424,7 +1424,7 @@ if ( ! class_exists( 'WpssoIntegEcomWooCommerce' ) ) {
 				$var_mod = $this->p->page->get_mod( $product_id );
 
 				if ( isset( $var_mod[ 'obj' ] ) && is_object( $var_mod[ 'obj' ] ) ) {
-				
+
 					if ( $this->p->debug->enabled ) {
 
 						$this->p->debug->log( 'getting options for variation ' . $var_mod[ 'name' ] . ' id ' . $var_mod[ 'id' ] );

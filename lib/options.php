@@ -772,7 +772,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 
 			foreach ( $opt_prefixes as $opt_pre => $img_width ) {
 
-				if ( ! isset( $opts[ $opt_pre . '_img_height' ] ) ) {	// Just in case;
+				if ( ! isset( $opts[ $opt_pre . '_img_height' ] ) ) {	// Just in case.
 
 					continue;
 				}

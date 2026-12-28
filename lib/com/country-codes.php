@@ -15,6 +15,8 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 	class SucomCountryCodes {
 
 		/*
+		 * Last reviewed and updated on 2026/12/28.
+		 *
 		 * See https://en.wikipedia.org/wiki/ISO_3166-1.
 		 */
 		private static $countries = array(
@@ -148,7 +150,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'BTN',
 				'numeric' => '064',
 			),
-			'Bolivia (Plurinational State of)' => array(
+			'Bolivia, Plurinational State of' => array(
 				'alpha2'  => 'BO',
 				'alpha3'  => 'BOL',
 				'numeric' => '068',
@@ -273,7 +275,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'COG',
 				'numeric' => '178',
 			),
-			'Congo (Democratic Republic of the)' => array(
+			'Congo, Democratic Republic of the' => array(
 				'alpha2'  => 'CD',
 				'alpha3'  => 'COD',
 				'numeric' => '180',
@@ -313,7 +315,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'CYP',
 				'numeric' => '196',
 			),
-			'Czech Republic' => array(
+			'Czechia' => array(
 				'alpha2'  => 'CZ',
 				'alpha3'  => 'CZE',
 				'numeric' => '203',
@@ -538,7 +540,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'IDN',
 				'numeric' => '360',
 			),
-			'Iran (Islamic Republic of)' => array(
+			'Iran, Islamic Republic of' => array(
 				'alpha2'  => 'IR',
 				'alpha3'  => 'IRN',
 				'numeric' => '364',
@@ -603,12 +605,12 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'KIR',
 				'numeric' => '296',
 			),
-			'Korea (Democratic People\'s Republic of)' => array(
+			'Korea, Democratic People\'s Republic of' => array(
 				'alpha2'  => 'KP',
 				'alpha3'  => 'PRK',
 				'numeric' => '408',
 			),
-			'Korea (Republic of)' => array(
+			'Korea, Republic of' => array(
 				'alpha2'  => 'KR',
 				'alpha3'  => 'KOR',
 				'numeric' => '410',
@@ -673,7 +675,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'MAC',
 				'numeric' => '446',
 			),
-			'Macedonia (the former Yugoslav Republic of)' => array(
+			'North Macedonia' => array(
 				'alpha2'  => 'MK',
 				'alpha3'  => 'MKD',
 				'numeric' => '807',
@@ -738,12 +740,12 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'MEX',
 				'numeric' => '484',
 			),
-			'Micronesia (Federated States of)' => array(
+			'Micronesia, Federated States of' => array(
 				'alpha2'  => 'FM',
 				'alpha3'  => 'FSM',
 				'numeric' => '583',
 			),
-			'Moldova (Republic of)' => array(
+			'Moldova, Republic of' => array(
 				'alpha2'  => 'MD',
 				'alpha3'  => 'MDA',
 				'numeric' => '498',
@@ -1083,7 +1085,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'SJM',
 				'numeric' => '744',
 			),
-			'Swaziland' => array(
+			'Eswatini' => array(
 				'alpha2'  => 'SZ',
 				'alpha3'  => 'SWZ',
 				'numeric' => '748',
@@ -1103,7 +1105,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'SYR',
 				'numeric' => '760',
 			),
-			'Taiwan, Province of China[a]' => array(
+			'Taiwan, Province of China' => array(
 				'alpha2'  => 'TW',
 				'alpha3'  => 'TWN',
 				'numeric' => '158',
@@ -1153,7 +1155,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'TUN',
 				'numeric' => '788',
 			),
-			'Turkey' => array(
+			'Türkiye' => array(
 				'alpha2'  => 'TR',
 				'alpha3'  => 'TUR',
 				'numeric' => '792',
@@ -1218,7 +1220,7 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 				'alpha3'  => 'VUT',
 				'numeric' => '548',
 			),
-			'Venezuela (Bolivarian Republic of)' => array(
+			'Venezuela, Bolivarian Republic of' => array(
 				'alpha2'  => 'VE',
 				'alpha3'  => 'VEN',
 				'numeric' => '862',
@@ -1267,10 +1269,21 @@ if ( ! class_exists( 'SucomCountryCodes' ) ) {
 
 		private static $codes = array();
 
+		private static $valid_key = array(
+			'alpha2'  => true,
+			'alpha3'  => true,
+			'numeric' => true,
+		);
+
 		/*
 		 * $key = 'alpha2', 'alpha3', or 'numeric'.
 		 */
 		public static function get( $key ) {
+
+			if ( ! is_string( $key ) || empty( self::$valid_key[ $key ] ) ) {	// Nothing to do.
+
+				return array();	// Return an empty array.
+			}
 
 			if ( ! isset( self::$codes[ $key ] ) ) {
 

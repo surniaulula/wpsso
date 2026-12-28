@@ -46,6 +46,10 @@ if ( ! class_exists( 'SuextYourls' ) ) {
 	     */
 	    private $lastResponse;
 
+		private $curl_connect_timeout = 10;	// CURLOPT_CONNECTTIMEOUT: The number of seconds to wait while trying to connect.
+		private $curl_timeout         = 20;	// CURLOPT_TIMEOUT:        The maximum number of seconds to allow cURL functions to execute.
+		private $curl_max_redirs      = 10;	// CURLOPT_MAXREDIRS:      The maximum amount of HTTP redirections to follow.
+
 	    /**
 	     * Class constructor
 	     *
@@ -144,29 +148,25 @@ if ( ! class_exists( 'SuextYourls' ) ) {
 
 		        curl_setopt( $ch, CURLOPT_URL, $url );
 		        curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1 );
-			curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, 5 );
-			curl_setopt( $ch, CURLOPT_TIMEOUT, 15 );
+			curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, $this->curl_connect_timeout );
+			curl_setopt( $ch, CURLOPT_TIMEOUT, $this->curl_timeout );
 
-			/**
-			 * When negotiating a TLS or SSL connection, the server sends a
-			 * certificate indicating its identity. Curl verifies whether the
-			 * certificate is authentic, i.e. that you can trust that the server is
-			 * who the certificate says it is. This trust is based on a chain of
-			 * digital signatures, rooted in certification authority (CA)
-			 * certificates you supply. curl uses a default bundle of CA
-			 * certificates (the path for that is determined at build time) and you
-			 * can specify alternate certificates with the CURLOPT_CAINFO option or
-			 * the CURLOPT_CAPATH option.
+			/*
+			 * When negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. Curl
+			 * verifies whether the certificate is authentic, i.e. that you can trust that the server is who the
+			 * certificate says it is. This trust is based on a chain of digital signatures, rooted in certification
+			 * authority (CA) certificates you supply. curl uses a default bundle of CA certificates (the path for that
+			 * is determined at build time) and you can specify alternate certificates with the CURLOPT_CAINFO option
+			 * or the CURLOPT_CAPATH option.
 			 *
 			 * See https://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYPEER.html
 			 */
 		        curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, 1 );
 
-			/**
-			 * When CURLOPT_SSL_VERIFYHOST is 2, that certificate must indicate
-			 * that the server is the server to which you meant to connect, or the
-			 * connection fails. Simply put, it means it has to have the same name
-			 * in the certificate as is in the URL you operate against.
+			/*
+			 * When CURLOPT_SSL_VERIFYHOST is 2, that certificate must indicate that the server is the server to which
+			 * you meant to connect, or the connection fails. Simply put, it means it has to have the same name in the
+			 * certificate as is in the URL you operate against.
 			 *
 			 * See https://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html
 			 */
@@ -177,16 +177,18 @@ if ( ! class_exists( 'SuextYourls' ) ) {
 			 */
 			curl_setopt( $ch, CURLOPT_HTTPHEADER, array( 'Expect:' ) );
 
+			/*
+			 * CURLOPT_FOLLOWLOCATION and CURLOPT_MAXREDIRS cannot be set when safe_mode or open_basedir are true.
+			 */
 			if ( ! ini_get('safe_mode') && ! ini_get('open_basedir') ) {
 
 				curl_setopt( $ch, CURLOPT_FOLLOWLOCATION, 1 );
-				curl_setopt( $ch, CURLOPT_MAXREDIRS, 10 );
+				curl_setopt( $ch, CURLOPT_MAXREDIRS, $this->curl_max_redirs );
 			}
 
 		        $response    = $this->lastResponse = curl_exec( $ch );
 			$curl_errnum = curl_errno( $ch );
 			$curl_errmsg = curl_error( $ch );	// See https://curl.se/libcurl/c/libcurl-errors.html.
-			$ssl_verify  = (int) curl_getinfo( $ch, CURLINFO_SSL_VERIFYRESULT );	// See https://www.php.net/manual/en/function.curl-getinfo.php.
 			$http_code   = (int) curl_getinfo( $ch, CURLINFO_HTTP_CODE );
 
 			curl_close( $ch );

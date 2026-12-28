@@ -89,7 +89,6 @@ if ( ! class_exists( 'SucomErrorException' ) ) {
 				82 => 'CURLE_SSL_CRL_BADFILE',
 				83 => 'CURLE_SSL_ISSUER_ERROR',
 				84 => 'CURLE_FTP_PRET_FAILED',
-				84 => 'CURLE_FTP_PRET_FAILED',
 				85 => 'CURLE_RTSP_CSEQ_ERROR',
 				86 => 'CURLE_RTSP_SESSION_ERROR',
 				87 => 'CURLE_FTP_BAD_FILE_LIST',
@@ -204,11 +203,11 @@ if ( ! class_exists( 'SucomErrorException' ) ) {
 			),
 		);
 
-		public function __construct( $errstr = '', $errcode = null, $severity = E_ERROR, $filename = __FILE__, $lineno = __LINE__, ?Exception $previous = null ) {
+		public function __construct( $errstr = '', $errcode = null, $severity = E_ERROR, $filename = __FILE__, $lineno = __LINE__, ?\Throwable $previous = null ) {
 
-			if ( isset( self::$codes[ 'http' ][ $errcode ] ) ) {
+			if ( is_numeric( $errcode ) && isset( self::$codes[ 'http' ][ (int) $errcode ] ) ) {
 
-				$errstr = trim( $errstr . ' HTTP ' . $errcode . ' ' . self::$codes[ 'http' ][ $errcode ] . '.' );
+				$errstr = trim( $errstr . ' HTTP ' . $errcode . ' ' . self::$codes[ 'http' ][ (int) $errcode ] . '.' );
 			}
 
 			parent::__construct( $errstr, $errcode, $severity, $filename, $lineno, $previous );	// Calls ErrorException::__construct().
@@ -216,9 +215,9 @@ if ( ! class_exists( 'SucomErrorException' ) ) {
 
 		public static function http_error( $errcode, $context = '' ) {
 
-			if ( isset( self::$codes[ 'http' ][ $errcode ] ) ) {
+			if ( is_numeric( $errcode ) && isset( self::$codes[ 'http' ][ (int) $errcode ] ) ) {
 
-				$http_error = $errcode . ' ' . self::$codes[ 'http' ][ $errcode ];
+				$http_error = $errcode . ' ' . self::$codes[ 'http' ][ (int) $errcode ];
 
 				header( 'HTTP/1.1 ' . $http_error );	// Must be HTTP/1.1 for error code and error message.
 
@@ -238,7 +237,10 @@ if ( ! class_exists( 'SucomErrorException' ) ) {
 					echo '</html>';
 				}
 
-			} else header( 'HTTP/1.0 ' . $errcode );
+			} else {
+			
+				header( 'HTTP/1.0 ' . $errcode );
+			}
 
 			exit();
 		}

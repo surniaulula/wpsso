@@ -647,7 +647,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			if ( ! empty( $media_info ) && is_array( $media_info ) ) {	// Just in case.
 
-				if ( $media_info[ $name_prefix . '_date' ] && $media_info[ $name_prefix . '_time' ] && $media_info[ $name_prefix . '_timezone' ] ) {
+				if ( ! empty( $media_info[ $name_prefix . '_date' ] ) &&
+					! empty( $media_info[ $name_prefix . '_time' ] ) &&
+					! empty( $media_info[ $name_prefix . '_timezone' ] ) ) {
 
 					$holder_date = $media_info[ $name_prefix . '_date' ];
 
@@ -705,7 +707,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$html .= empty( $input_class ) ? '' : ' class="' . $input_class . '"';	// Already sanitized.
 			$html .= empty( $input_id ) ? '' : ' id="text_' . $input_id . '"';	// Already sanitized.
 			$html .= empty( $el_attr ) ? '' : ' ' . trim( $el_attr );
-			$html .= is_numeric( $tabidx ) ? '' : ' tabindex="' . esc_attr( $tabidx ) . '"';
+			$html .= is_numeric( $tabidx ) ? ' tabindex="' . esc_attr( $tabidx ) . '"' : '';
 
 			foreach ( $len as $key => $val ) {
 
@@ -956,7 +958,8 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			if ( ! empty( $media_info ) && is_array( $media_info ) ) {	// Just in case.
 
-				if ( $media_info[ $name_prefix . '_width' ] && $media_info[ $name_prefix . '_height' ] ) {
+				if ( ! empty( $media_info[ $name_prefix . '_width' ] ) &&
+					! empty( $media_info[ $name_prefix . '_height' ] ) ) {
 
 					$holder_width  = $media_info[ $name_prefix . '_width' ];
 					$holder_height = $media_info[ $name_prefix . '_height' ];
@@ -1022,8 +1025,14 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 				if ( ! isset( $values[ $this->defaults[ $name ] ] ) ) {
 
-					if ( $is_assoc ) { $values[ $this->defaults[ $name ] ] = $this->defaults[ $name ]; }
-					else { $values[] = $this->defaults[ $name ]; }
+					if ( $is_assoc ) { 
+					
+						$values[ $this->defaults[ $name ] ] = $this->defaults[ $name ];
+					
+					} else {
+					
+						$values[] = $this->defaults[ $name ];
+					}
 				}
 			}
 
@@ -1226,7 +1235,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 							$html .= '<script>';
 							$html .= 'jQuery( \'#select_' . $input_id . '\' ).on( \'focus\', function(){';
-							$html .= 'jQuery( \'' . $show_id . '\' ).show();';
+							$html .= 'jQuery( \'' . esc_js( $show_id ) . '\' ).show();';
 							$html .= '});';
 							$html .= '</script>' . "\n";
 						}
@@ -1240,21 +1249,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 						break;
 
 					case 'on_focus_get_ajax':
-
-						break;
-
-					case 'on_change_redirect':
-
-						$redirect_url = add_query_arg( array( $name => '%%' . $name . '%%' ),
-							SucomUtil::get_prot() . '://' . $_SERVER[ 'SERVER_NAME' ] . $_SERVER[ 'REQUEST_URI' ] );
-
-						$redirect_url_encoded = SucomUtil::esc_url_encode( $redirect_url );
-
-						$html .= '<script>';
-						$html .= 'jQuery( \'#select_' . $input_id . '\' ).on( \'change\', function(){';
-						$html .= 'sucomSelectChangeRedirect( \'' . esc_js( $name ) . '\', this.value, \'' . $redirect_url_encoded . '\' );';
-						$html .= '});';
-						$html .= '</script>' . "\n";
 
 						break;
 
@@ -1665,7 +1659,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 					$el_attr = 'onFocus="if ( jQuery(\'input#text_' . $input_id_prev . '\').val().length )' .
 						' { jQuery(\'div#multi_' . $input_id_next . '\').show(); } else' .
-						' if ( ! jQuery(\'input#textarea_' . $input_id . '\').val().length )' .
+						' if ( ! jQuery(\'input#text_' . $input_id . '\').val().length )' .
 						' { jQuery(\'input#text_' . $input_id_prev . '\').focus(); }"';
 				}
 
@@ -1866,7 +1860,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 									} elseif ( ! empty( $event_args[ 'json_var' ] ) ) {
 
-										$event_json_var = '_' . $event_args[ 'json_var' ];
+										$event_json_var .= '_' . $event_args[ 'json_var' ];
 									}
 
 									$event_json_var .= '_' . md5( serialize( $select_options ) );
@@ -2244,7 +2238,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			$name_prefix = SucomUtilOptions::get_key_locale( $name_prefix, $this->options );
 
-			return $this->get_input_image_upload( $name_prefix, $holder = '', $is_disabled = false, $el_attr = '' );
+			return $this->get_input_image_upload( $name_prefix, $holder, $is_disabled, $el_attr );
 		}
 
 		public function get_input_image_url_locale( $name_prefix, $url = '', $is_disabled = false ) {
@@ -2258,7 +2252,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			$name_prefix = SucomUtilOptions::get_key_locale( $name_prefix, $this->options );
 
-			return $this->get_input_video_url( $name_prefix, $primary_suffix = 'embed', $url, $is_disabled );
+			return $this->get_input_video_url( $name_prefix, $url, $is_disabled );
 		}
 
 		public function get_select_locale( $name, $values = array(), $css_class = '', $css_id = '',
@@ -2308,7 +2302,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 *	get_no_input_image_upload()
 		 *	get_no_input_video_dimensions()
 		 *	get_no_input_value()
-		 *	get_no_radio()
 		 *	get_no_select()
 		 *	get_no_select_country()
 		 *	get_no_select_country_options()
@@ -2479,7 +2472,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_no_input_image_crop_area( $name, $add_none = false ) {
 
-			return $this->get_input_image_crop_area( $name, $add_none = false, $is_disabled = true );
+			return $this->get_input_image_crop_area( $name, $add_none, $is_disabled = true );
 		}
 
 		public function get_no_input_image_dimensions( $name ) {
@@ -2544,11 +2537,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			}
 
 			return $html;
-		}
-
-		public function get_no_radio( $name, $values = array(), $css_class = '', $css_id = '', $is_assoc = null ) {
-
-			return $this->get_radio( $name, $values, $css_class, $css_id, $is_assoc, $is_disabled = true );
 		}
 
 		public function get_no_select( $name, $values = array(), $css_class = '', $css_id = '',
@@ -2708,7 +2696,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_no_input_video_url_locale( $name_prefix, $url = '' ) {
 
-			return $this->get_input_video_url_locale( $name_prefix, $primary_suffix = 'embed', $url, $is_disabled = true );
+			return $this->get_input_video_url_locale( $name_prefix, $url, $is_disabled = true );
 		}
 
 		public function get_no_select_locale( $name, $values = array(), $css_class = '', $css_id = '',

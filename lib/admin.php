@@ -663,8 +663,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				$parsed_args[ 'headers' ] = array();
 
 			/*
-			 * WordPress allows passing headers as a string -- fix that issue here so we can update the 'headers' array
-			 * properly.
+			 * WordPress allows passing headers as a string. Fix that issue here so we can update the 'headers' array.
 			 *
 			 * See https://core.trac.wordpress.org/browser/tags/5.7.1/src/wp-includes/class-http.php#L310.
 			 */

@@ -16,28 +16,25 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 		private $p;	// Plugin class object.
 
-		private $plugin_id    = 'sucom';
-		private $plugin_ucid  = 'SUCOM';
-		private $text_domain  = 'sucom';
-		private $label_transl = '';
+		private $plugin_id            = 'sucom';
+		private $plugin_ucid          = 'SUCOM';
+		private $text_domain          = 'sucom';
+		private $label_transl         = '';
+		private $curl_connect_timeout = 10;		// CURLOPT_CONNECTTIMEOUT: The number of seconds to wait while trying to connect.
+		private $curl_timeout         = 20;		// CURLOPT_TIMEOUT:        The maximum number of seconds to allow cURL functions to execute.
+		private $curl_max_redirs      = 10;		// CURLOPT_MAXREDIRS:      The maximum amount of HTTP redirections to follow.
+		private $url_get_mtimes       = array();	// Associative array of URL fetch times (true, false, or microtime).
+		private $ignored              = array(
+			'expires'  => DAY_IN_SECONDS,
+			'loaded'   => false,
+			'for_secs' => 600,			// Ignore failed URLs for 10 mins by default.
+			'urls'     => array(),
+		);
 
 		public $base_dir = '';
 		public $base_url = '/cache/';
-
 		public $default_file_cache_exp   = DAY_IN_SECONDS;
 		public $default_object_cache_exp = DAY_IN_SECONDS;
-
-		public $curl_connect_timeout = 5;	// The number of seconds to wait while trying to connect. Use 0 to wait indefinitely.
-		public $curl_timeout         = 10;	// The maximum number of seconds to allow cURL functions to execute.
-		public $curl_max_redirs      = 10;	// The maximum amount of HTTP redirections to follow.
-
-		private $url_get_mtimes = array();	// Associative array of URL fetch times (true, false, or microtime).
-		private $ignored        = array(
-			'expires'  => DAY_IN_SECONDS,
-			'loaded'   => false,
-			'for_secs' => 600,	// Ignore failed URLs for 10 mins by default.
-			'urls'     => array(),
-		);
 
 		public function __construct( $plugin = null, $plugin_id = null, $text_domain = null, $label_transl = null ) {
 
@@ -128,7 +125,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 			/*
 			 * Retrieve the list of ignored URLs cached, while keeping the existing 'expires' and 'for_secs' array values.
 			 */
-			if ( isset( $cache_ret[ 'urls' ] ) ) {
+			if ( is_array( $cache_ret ) && isset( $cache_ret[ 'urls' ] ) ) {
 
 				$this->ignored[ 'urls' ] = $cache_ret[ 'urls' ];
 
@@ -305,7 +302,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 				/*
 				 * Combine all strings into one error notice.
 				 */
-				$this->p->notice->err( $errors );
+				if ( ! empty( $this->p->notice->enabled ) ) {
+
+					$this->p->notice->err( $errors );
+				}
 			}
 
 			if ( $this->p->debug->enabled ) {
@@ -396,7 +396,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 		 *
 		 * If $cache_exp_secs is null, then use the default expiration time.
 		 *
-		 * If $cache_exp_secs is false, then get but do not save the data.
+		 * If $cache_exp_secs is false, then do get() but do not save/retrieve the data from cache.
 		 *
 		 * Note that PHP v7.1 or better is required to get the image size of WebP images.
 		 */
@@ -492,7 +492,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 					$notice_pre = sprintf( '%s error:', __METHOD__ );
 					$notice_msg = sprintf( __( 'Error removing cache file %s.', $this->text_domain ), $cache_file );
 
-					$this->p->notice->err( $notice_msg );
+					if ( ! empty( $this->p->notice->enabled ) ) {
+
+						$this->p->notice->err( $notice_msg );
+					}
 
 					SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 				}
@@ -506,12 +509,12 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 				if ( file_exists( $cache_file ) ) {
 
-					$file_mod_time = filemtime( $cache_file );
-
 					if ( $this->p->debug->enabled ) {
 
-						$this->p->debug->log( 'cache data sucessfully saved' );
+						$this->p->debug->log( 'cache data successfully saved' );
 					}
+
+					$file_mod_time = filemtime( $cache_file );
 
 					$cache_url = add_query_arg( 'modtime', $file_mod_time, $cache_url );
 
@@ -543,13 +546,16 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 						$cache_files[ $file_ext ][ 'count' ]++;
 
-						$cache_files[ $file_ext ][ 'size' ] += filesize( $cache_file );
+						$cache_files[ $file_ext ][ 'size' ] += filesize( $cache_file );	// In bytes.
 					}
 				}
 			}
 
 			closedir( $dh );
 
+			/*
+			 * Finish by converting sizes from bytes to MB.
+			 */
 			foreach ( $cache_files as $ext => &$info ) {
 
 				$info[ 'size' ] = $info[ 'size' ] / 1024 / 1024;
@@ -561,7 +567,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 		/*
 		 * If $cache_exp_secs is null, then use the default expiration time.
 		 *
-		 * If $cache_exp_secs is false, then get but do not save the data.
+		 * If $cache_exp_secs is false, then allow get() but do not save/retrieve the data from cache.
 		 */
 		public function get( $url, $cache_format = 'url', $cache_type = 'file', $cache_exp_secs = null, $cache_pre_ext = '', $curl_opts = array() ) {
 
@@ -584,7 +590,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 				$notice_pre = sprintf( '%s error:', __METHOD__ );
 				$notice_msg = __( 'PHP cURL library missing - contact your hosting provider to have the cURL library installed.', $this->text_domain );
 
-				$this->p->notice->err( $notice_msg );
+				if ( ! empty( $this->p->notice->enabled ) ) {
+
+					$this->p->notice->err( $notice_msg );
+				}
 
 				SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
@@ -687,7 +696,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 							$notice_pre = sprintf( '%s error:', __METHOD__ );
 							$notice_msg = sprintf( __( 'Error removing cache file %s.', $this->text_domain ), $cache_file );
 
-							$this->p->notice->err( $notice_msg );
+							if ( ! empty( $this->p->notice->enabled ) ) {
+
+								$this->p->notice->err( $notice_msg );
+							}
 
 							SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 						}
@@ -719,8 +731,8 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 			curl_setopt( $ch, CURLOPT_URL, $url_nofrag );
 			curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1 );
-			curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, $this->curl_connect_timeout );	// 10 seconds (default is 300 seconds).
-			curl_setopt( $ch, CURLOPT_TIMEOUT, $this->curl_timeout );	// 15 seconds (default is no timeout).
+			curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, $this->curl_connect_timeout );
+			curl_setopt( $ch, CURLOPT_TIMEOUT, $this->curl_timeout );
 
 			/*
 			 * When negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. Curl
@@ -748,6 +760,9 @@ if ( ! class_exists( 'SucomCache' ) ) {
 			 */
 			curl_setopt( $ch, CURLOPT_HTTPHEADER, array( 'Expect:' ) );
 
+			/*
+			 * CURLOPT_FOLLOWLOCATION and CURLOPT_MAXREDIRS cannot be set when safe_mode or open_basedir are true.
+			 */
 			if ( ! ini_get( 'safe_mode' ) && ! ini_get( 'open_basedir' ) ) {
 
 				curl_setopt( $ch, CURLOPT_FOLLOWLOCATION, 1 );
@@ -783,14 +798,14 @@ if ( ! class_exists( 'SucomCache' ) ) {
 			}
 
 			/*
-			 * Define cURL options provided by the $curl_opts method arguent (empty by default).
+			 * Define cURL options provided by the $curl_opts method argument (empty by default).
 			 *
 			 * Example:
 			 *
 			 *	$curl_opts = array(
 			 *		'CURLOPT_USERAGENT'      => 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
 			 *		'CURLOPT_COOKIELIST'     => 'ALL',		// Erases all cookies held in memory.
-			 *		'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// Internal curl option.
+			 *		'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// A custom SucomCache cURL option used to throttle host connections.
 			 *	);
 			 */
 			if ( ! empty( $curl_opts ) ) {
@@ -799,7 +814,16 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 					if ( 0 === strpos( $opt_key, 'CURLOPT_' ) ) {	// Just in case.
 
-						if ( 'CURLOPT_CACHE_THROTTLE' === $opt_key ) continue;	// Internal curl option.
+						/*
+						 * A custom SucomCache cURL option used to throttle host connections.
+						 *
+						 * Handled by $this->maybe_throttle_host() to maybe throttle connections for
+						 * specific hosts, like YouTube for example.
+						 */
+						if ( 'CURLOPT_CACHE_THROTTLE' === $opt_key ) {
+
+							continue;
+						}
 
 						if ( $this->p->debug->enabled ) {
 
@@ -820,7 +844,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 			$cache_data  = curl_exec( $ch );
 			$mtime_total = microtime( $get_float = true ) - $mtime_start;
 			$curl_errnum = curl_errno( $ch );
-			$curl_errmsg = curl_error( $ch );	// See https://curl.se/libcurl/c/libcurl-errors.html.
+			$curl_errmsg = curl_error( $ch );					// See https://curl.se/libcurl/c/libcurl-errors.html.
 			$ssl_verify  = (int) curl_getinfo( $ch, CURLINFO_SSL_VERIFYRESULT );	// See https://www.php.net/manual/en/function.curl-getinfo.php.
 			$http_code   = (int) curl_getinfo( $ch, CURLINFO_HTTP_CODE );
 
@@ -858,7 +882,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 						if ( $this->p->debug->enabled ) {
 
-							$this->p->debug->log( 'cache data sucessfully saved' );
+							$this->p->debug->log( 'cache data successfully saved' );
 						}
 					}
 				}
@@ -889,7 +913,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 		/*
 		 * If $cache_exp_secs is null, then use the default expiration time.
 		 *
-		 * If $cache_exp_secs is false, then get but do not save the data.
+		 * If $cache_exp_secs is false, then do get() but do not save/retrieve the data from cache.
 		 */
 		public function get_cache_data( $cache_salt, $cache_type = 'file', $cache_exp_secs = null, $cache_pre_ext = '' ) {
 
@@ -945,7 +969,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Cache file %s is not readable.', $this->text_domain ), $cache_file );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
@@ -958,7 +985,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 
 						@unlink( $cache_file );
 
-					} elseif ( ! $fz = filesize( $cache_file ) ) {	// Check if file size is greater then 0.
+					} elseif ( ! $fz = filesize( $cache_file ) ) {	// Check if file size is greater than 0.
 
 						if ( $this->p->debug->enabled ) {
 
@@ -977,7 +1004,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Failed to open the cache file %s for reading.', $this->text_domain ), $cache_file );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
@@ -1011,7 +1041,7 @@ if ( ! class_exists( 'SucomCache' ) ) {
 		/*
 		 * If $cache_exp_secs is null, then use the default expiration time.
 		 *
-		 * If $cache_exp_secs is false, then get but do not save the data.
+		 * If $cache_exp_secs is false, then do get() but do not save/retrieve the data from cache.
 		 */
 		public function save_cache_data( $cache_salt, $cache_data = '', $cache_type = 'file', $cache_exp_secs = null, $cache_pre_ext = '' ) {
 
@@ -1085,7 +1115,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Failed to create the %s cache folder.', $this->text_domain ), $this->base_dir );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
@@ -1099,7 +1132,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Cache folder %s is not writable.', $this->text_domain ), $this->base_dir );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
@@ -1113,11 +1149,14 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Failed to open the cache file %s for writing.', $this->text_domain ), $cache_file );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 
-					} elseif ( fwrite( $fh, $cache_data ) ) {
+					} elseif ( fwrite( $fh, $cache_data ) ) {	// $cache_data is not empty here.
 
 						if ( $this->p->debug->enabled ) {
 
@@ -1142,7 +1181,10 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						$notice_pre = sprintf( '%s error:', __METHOD__ );
 						$notice_msg = sprintf( __( 'Failed writing data to cache file %s.', $this->text_domain ), $cache_file );
 
-						$this->p->notice->err( $notice_msg );
+						if ( ! empty( $this->p->notice->enabled ) ) {
+
+							$this->p->notice->err( $notice_msg );
+						}
 
 						SucomUtil::safe_error_log( $notice_pre . ' ' . $notice_msg );
 					}
@@ -1247,6 +1289,8 @@ if ( ! class_exists( 'SucomCache' ) ) {
 						return true;
 					}
 
+					break;
+
 				case 'url':
 				case 'file_path':
 
@@ -1274,31 +1318,38 @@ if ( ! class_exists( 'SucomCache' ) ) {
 		}
 
 		/*
-		 * Maybe throttle connections for specific hosts, like YouTube for example.
+		 * A custom SucomCache cURL option used to throttle host connections, like YouTube for example.
+		 *
+		 * See WpssoMedia->add_og_video_from_url().
 		 */
 		public function maybe_throttle_host( $url, $curl_opts ) {
 
-			if ( ! empty( $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ] ) ) {
+			if ( isset( $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ] ) && (int) $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ] > 0 ) {
 
-				$url_nofrag    = preg_replace( '/#.*$/', '', $url );		// Remove the fragment.
-				$url_host      = wp_parse_url( $url_nofrag, PHP_URL_HOST );
-				$cache_md5_pre = $this->plugin_id . '_!_';			// Preserved on clear cache.
-				$cache_salt    = __METHOD__ . '(url_host:' . $url_host . ')';	// Throttle by host.
-				$cache_id      = $cache_md5_pre . md5( $cache_salt );
+				$url_nofrag     = preg_replace( '/#.*$/', '', $url );		// Remove the fragment.
+				$url_host       = wp_parse_url( $url_nofrag, PHP_URL_HOST );
+				$cache_md5_pre  = $this->plugin_id . '_!_';			// Preserved on clear cache.
+				$cache_salt     = __METHOD__ . '(url_host:' . $url_host . ')';	// Throttle by host.
+				$cache_id       = $cache_md5_pre . md5( $cache_salt );
+				$cache_throttle = (int) $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ];
+				$max_iter       = $cache_throttle;
+				$iter           = 0;
 
-				while ( $cache_ret = get_transient( $cache_id ) ) {
+				while ( $iter < $max_iter && ( $last_time = get_transient( $cache_id ) ) ) {
 
-					if ( $cache_ret + $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ] > time() ) {
+					$iter++;	// Maybe sleep, or try to sleep, a max of CURLOPT_CACHE_THROTTLE times.
+
+					if ( is_numeric( $last_time ) && $last_time + $cache_throttle > time() ) {
 
 						sleep( 1 );
 
-						continue;
+						continue;	// Maybe sleep again.
 					}
 
-					break;
+					break;	// Throttle time has passed, or maximum iteration reached.
 				}
 
-				set_transient( $cache_id, time(), $curl_opts[ 'CURLOPT_CACHE_THROTTLE' ] );
+				set_transient( $cache_id, time(), $cache_throttle );
 			}
 		}
 	}

@@ -49,7 +49,7 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 
 			if ( ! empty( $this->outputs[ 'log' ] ) ) {
 
-				if ( ! isset( $_SESSION ) ) {
+				if ( session_status() !== PHP_SESSION_ACTIVE && ! headers_sent() ) {
 
 					session_start();
 				}
@@ -77,27 +77,27 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 			}
 		}
 
-		public function is_enabled( $name = '' ) {
+		public function is_enabled( $name = null ) {
 
-			if ( ! empty( $name ) ) {
+			if ( null !== $name && is_string( $name ) ) {
 
-				return isset( $this->outputs[ $name ] ) ? $this->outputs[ $name ] : false;
+				return ! empty( $this->outputs[ $name ] ) ? true : false;
 			}
 
-			return $this->enabled = in_array( true, $this->outputs ) ? true : false;	// True if any sybsys is true.
+			return $this->enabled = in_array( true, $this->outputs ) ? true : false;	// True if any subsys is true.
 		}
 
 		public function enable( $name, $state = true ) {
 
 			$prev_state = $this->is_enabled( $name );
 
-			if ( ! empty( $name ) ) {
+			if ( is_string( $name ) ) {
 
 				$this->outputs[ $name ] = $state;
 
 				if ( 'log' === $name ) {
 
-					if ( ! isset( $_SESSION ) ) {
+					if ( session_status() !== PHP_SESSION_ACTIVE && ! headers_sent() ) {
 
 						session_start();
 					}
@@ -180,7 +180,10 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 
 				$this->log( $prefix . ' = ' . trim( print_r( SucomUtil::get_array_pretty( $mixed, $flatten = false ), true ) ), $class_seq, $func_seq );
 
-			} else $this->log( $prefix . ' = ' . $mixed, $class_seq, $func_seq );
+			} else {
+
+				$this->log( $prefix . ' = ' . $mixed, $class_seq, $func_seq );
+			}
 		}
 
 		public function log_size( $prefix, $mixed, $class_seq = 1, $func_seq = false ) {
@@ -249,7 +252,10 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 
 				$log_msg .= sprintf( $this->log_fmt_cols[ 1 ], $func_name ) . ' ';
 
-			} else $log_msg .= sprintf( $this->log_fmt_cols[ 1 ], $func_seq ) . ' ';
+			} else {
+
+				$log_msg .= sprintf( $this->log_fmt_cols[ 1 ], $func_seq ) . ' ';
+			}
 
 			if ( is_multisite() ) {
 
@@ -268,16 +274,17 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 
 			} else $log_msg .= $input;
 
-			if ( $this->outputs[ 'html' ] ) {
+			if ( ! empty( $this->outputs[ 'html' ] ) ) {
 
 				$this->log_buffer[] = $log_msg;
 			}
 
-			if ( $this->outputs[ 'log' ] ) {
+			if ( ! empty( $this->outputs[ 'log' ] ) ) {
 
-				$session_id = session_id();
+				$session_id  = session_id();
+				$remote_addr = isset( $_SERVER[ 'REMOTE_ADDR' ] ) ? $_SERVER[ 'REMOTE_ADDR' ] : 'cli';
 
-				$connection_id = $session_id ? $session_id : $_SERVER[ 'REMOTE_ADDR' ];
+				$connection_id = $session_id ? $session_id : $remote_addr;
 				$connection_id = SucomUtilWP::doing_ajax() ? 'ajax ' . $connection_id : $connection_id;
 				$connection_id = SucomUtilWP::doing_cron() ? 'cron ' . $connection_id : $connection_id;
 
@@ -340,6 +347,11 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 		 */
 		public function mark_caller( $comment = '' ) {
 
+			if ( ! $this->enabled ) {
+
+				return;
+			}
+
 			$stack      = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS );
 			$class_seq  = 2;
 			$class_name = empty( $stack[ $class_seq ][ 'class' ] ) ? '' : $stack[ $class_seq ][ 'class' ];
@@ -380,14 +392,20 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 		 */
 		public function show_html( $data = null, $title = null ) {
 
-			if ( ! $this->is_enabled( 'html' ) ) return;
+			if ( ! $this->is_enabled( 'html' ) ) {
+
+				return;
+			}
 
 			echo $this->get_html( $data, $title, 2 );
 		}
 
 		public function get_html( $data = null, $title = null, $class_seq = 1, $func_seq = false ) {
 
-			if ( ! $this->is_enabled( 'html' ) ) return;
+			if ( ! $this->is_enabled( 'html' ) ) {
+
+				return;
+			}
 
 			if ( false === $func_seq ) {
 
@@ -454,18 +472,17 @@ if ( ! class_exists( 'SucomDebug' ) ) {
 						/*
 						 * Firefox does not allow double-dashes inside comment blocks.
 						 */
-						$val = str_replace( array(
-							'--',
-						), array(
-							'&hyphen;&hyphen;',
-						), $val );
+						$val = str_replace( array( '--' ), array( '&hyphen;&hyphen;' ), $val );
 
 						$html .= $is_assoc ? "\t$key = $val\n" : "\t$val\n";
 
 						unset( $data[ $key ] );	// Optimize memory usage.
 					}
 
-				} else $html .= $data;
+				} else {
+
+					$html .= $data;
+				}
 			}
 
 			$html .= ' -->' . "\n";

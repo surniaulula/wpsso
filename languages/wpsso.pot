@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.5\n"
+"Project-Id-Version: WPSSO Core 22.10.6-dev.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -2926,209 +2926,210 @@ msgid "Zimbabwe"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:5 gettext/gettext-lib-com.php:24
-#: gettext/gettext-lib-com.php:61 lib/com/bfo.php:295 lib/com/cache.php:95
+#: gettext/gettext-lib-com.php:61 lib/com/bfo.php:301 lib/com/cache.php:92
 #: lib/com/notice.php:72
 msgid "%s Notice"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:6 gettext/gettext-lib-com.php:25
-#: gettext/gettext-lib-com.php:62 lib/com/bfo.php:298 lib/com/cache.php:100
+#: gettext/gettext-lib-com.php:62 lib/com/bfo.php:304 lib/com/cache.php:97
 #: lib/com/notice.php:77
 msgid "Notice"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:7 lib/com/bfo.php:312
+#: gettext/gettext-lib-com.php:7 lib/com/bfo.php:318
 msgid ""
 "The \"%1$s\" hook with priority %2$d in the \"%3$s\" filter has incorrectly "
 "sent output to the webpage."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:8 lib/com/bfo.php:315
+#: gettext/gettext-lib-com.php:8 lib/com/bfo.php:321
 msgid ""
 "Unlike WordPress actions, WordPress filters must always return their text, "
 "not echo it to the webpage output."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:9 lib/com/bfo.php:318
+#: gettext/gettext-lib-com.php:9 lib/com/bfo.php:324
 msgid ""
 "Please contact the author of that filter and report this issue as a coding "
 "error."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:10 lib/com/bfo.php:320
+#: gettext/gettext-lib-com.php:10 lib/com/bfo.php:326
 msgid "Incorrect webpage output:"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:11 lib/com/bfo.php:321
+#: gettext/gettext-lib-com.php:11 lib/com/bfo.php:327
 msgid "BEGIN OUTPUT"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:12 lib/com/bfo.php:322
+#: gettext/gettext-lib-com.php:12 lib/com/bfo.php:328
 msgid "END OUTPUT"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:13 lib/com/bitly.php:58
-msgid "Group name \"%s\" not found in the Bitly API response data."
-msgstr ""
-
-#: gettext/gettext-lib-com.php:14 gettext/gettext-lib-com.php:16
-#: gettext/gettext-lib-com.php:18 gettext/gettext-lib-com.php:19
-#: gettext/gettext-lib-com.php:20 gettext/gettext-lib-com.php:21
-#: gettext/gettext-lib-com.php:23 lib/com/bitly.php:60 lib/com/bitly.php:68
-#: lib/com/bitly.php:110 lib/com/bitly.php:170 lib/com/bitly.php:183
-#: lib/com/bitly.php:189 lib/com/bitly.php:202 lib/ext/dlmyapp.php:56
-#: lib/ext/dlmyapp.php:62 lib/ext/dlmyapp.php:74 lib/ext/owly.php:65
-#: lib/ext/owly.php:185 lib/ext/owly.php:191 lib/ext/owly.php:203
-#: lib/ext/owly.php:209 lib/ext/tinyurl.php:126 lib/ext/tinyurl.php:132
-#: lib/ext/yourls.php:200 lib/ext/yourls.php:206 lib/ext/yourls.php:218
+#: gettext/gettext-lib-com.php:13 gettext/gettext-lib-com.php:15
+#: gettext/gettext-lib-com.php:17 gettext/gettext-lib-com.php:19
+#: gettext/gettext-lib-com.php:21 gettext/gettext-lib-com.php:22
+#: lib/com/bitly.php:55 lib/com/bitly.php:62 lib/com/bitly.php:100
+#: lib/com/bitly.php:182 lib/com/bitly.php:203 lib/com/bitly.php:213
+#: lib/ext/dlmyapp.php:93 lib/ext/dlmyapp.php:99 lib/ext/dlmyapp.php:111
+#: lib/ext/owly.php:65 lib/ext/owly.php:185 lib/ext/owly.php:191
+#: lib/ext/owly.php:203 lib/ext/owly.php:209 lib/ext/tinyurl.php:126
+#: lib/ext/tinyurl.php:132 lib/ext/yourls.php:202 lib/ext/yourls.php:208
+#: lib/ext/yourls.php:220
 msgid "%1$s shortener API error: %2$s"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:15 lib/com/bitly.php:66
+#: gettext/gettext-lib-com.php:14 lib/com/bitly.php:56
+msgid "Group name \"%s\" not found in the Bitly API response data."
+msgstr ""
+
+#: gettext/gettext-lib-com.php:16 lib/com/bitly.php:63
 msgid "Groups property missing from the Bitly API response data."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:17 lib/com/bitly.php:108
-msgid "Link property value is empty."
+#: gettext/gettext-lib-com.php:18 lib/com/bitly.php:101
+msgid "Link property value is empty or not a string."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:22 lib/com/bitly.php:200 lib/ext/dlmyapp.php:72
-#: lib/ext/owly.php:201 lib/ext/yourls.php:216
+#: gettext/gettext-lib-com.php:20 gettext/gettext-lib-com.php:23
+#: lib/com/bitly.php:200 lib/com/bitly.php:214 lib/ext/dlmyapp.php:109
+#: lib/ext/owly.php:201 lib/ext/yourls.php:218
 msgid "JSON response decode error code %d."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:26 lib/com/cache.php:235
+#: gettext/gettext-lib-com.php:26 lib/com/cache.php:232
 msgid "Error retrieving %1$s for caching (after %2$.3f seconds)."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:27 lib/com/cache.php:240
+#: gettext/gettext-lib-com.php:27 lib/com/cache.php:237
 msgid "Error retrieving %1$s for caching."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:28 lib/com/cache.php:246
+#: gettext/gettext-lib-com.php:28 lib/com/cache.php:243
 msgid "cURL error code %1$d %2$s."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:29 lib/com/cache.php:252
+#: gettext/gettext-lib-com.php:29 lib/com/cache.php:249
 msgid "SSL verification failed with code %1$d."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:30 lib/com/cache.php:257
+#: gettext/gettext-lib-com.php:30 lib/com/cache.php:254
 msgid "HTTP connection returned code %1$d."
 msgstr ""
 
 #: gettext/gettext-lib-com.php:31 gettext/gettext-lib-com.php:34
-#: lib/com/cache.php:272 lib/com/cache.php:289
+#: lib/com/cache.php:269 lib/com/cache.php:286
 msgid ""
 "The PHP \"%s\" setting is enabled - the PHP cURL library cannot follow URL "
 "redirects."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:32 lib/com/cache.php:275
+#: gettext/gettext-lib-com.php:32 lib/com/cache.php:272
 msgid ""
 "The \"%s\" setting is deprecated since PHP version 5.3 and removed from PHP "
 "since version 5.4."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:33 lib/com/cache.php:278
+#: gettext/gettext-lib-com.php:33 lib/com/cache.php:275
 msgid ""
 "Please contact your hosting provider to have this setting disabled or "
 "install a newer version of PHP."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:35 lib/com/cache.php:292
+#: gettext/gettext-lib-com.php:35 lib/com/cache.php:289
 msgid "Please contact your hosting provider to have this setting disabled."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:36 lib/com/cache.php:297
+#: gettext/gettext-lib-com.php:36 lib/com/cache.php:294
 msgid "The maximum number of URL redirects (%d) may have been exceeded."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:37 lib/com/cache.php:302
+#: gettext/gettext-lib-com.php:37 lib/com/cache.php:299
 msgid ""
 "Additional requests to retrieve this URL will be ignored for another %d "
 "second(s)."
 msgstr ""
 
 #: gettext/gettext-lib-com.php:38 gettext/gettext-lib-com.php:40
-#: lib/com/cache.php:493 lib/com/cache.php:688 lib/util-cache.php:990
+#: lib/com/cache.php:493 lib/com/cache.php:697 lib/util-cache.php:990
 msgid "Error removing cache file %s."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:39 lib/com/cache.php:585
+#: gettext/gettext-lib-com.php:39 lib/com/cache.php:591
 msgid ""
 "PHP cURL library missing - contact your hosting provider to have the cURL "
 "library installed."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:41 lib/com/cache.php:946
+#: gettext/gettext-lib-com.php:41 lib/com/cache.php:970
 msgid "Cache file %s is not readable."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:42 lib/com/cache.php:978
+#: gettext/gettext-lib-com.php:42 lib/com/cache.php:1005
 msgid "Failed to open the cache file %s for reading."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:43 lib/com/cache.php:1086
+#: gettext/gettext-lib-com.php:43 lib/com/cache.php:1116
 msgid "Failed to create the %s cache folder."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:44 lib/com/cache.php:1100
+#: gettext/gettext-lib-com.php:44 lib/com/cache.php:1133
 msgid "Cache folder %s is not writable."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:45 lib/com/cache.php:1114
+#: gettext/gettext-lib-com.php:45 lib/com/cache.php:1150
 msgid "Failed to open the cache file %s for writing."
 msgstr ""
 
-#: gettext/gettext-lib-com.php:46 lib/com/cache.php:1143
+#: gettext/gettext-lib-com.php:46 lib/com/cache.php:1182
 msgid "Failed writing data to cache file %s."
 msgstr ""
 
 #: gettext/gettext-lib-com.php:47 gettext/gettext-lib-com.php:57
-#: lib/com/form.php:786 lib/com/form.php:2468
+#: lib/com/form.php:788 lib/com/form.php:2461
 msgctxt "option comment"
 msgid "days"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:48 gettext/gettext-lib-com.php:58
-#: lib/com/form.php:787 lib/com/form.php:2469
+#: lib/com/form.php:789 lib/com/form.php:2462
 msgctxt "option comment"
 msgid "hours"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:49 gettext/gettext-lib-com.php:59
-#: lib/com/form.php:788 lib/com/form.php:2470
+#: lib/com/form.php:790 lib/com/form.php:2463
 msgctxt "option comment"
 msgid "mins"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:50 gettext/gettext-lib-com.php:60
-#: lib/com/form.php:789 lib/com/form.php:2471
+#: lib/com/form.php:791 lib/com/form.php:2464
 msgctxt "option comment"
 msgid "secs"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:51 lib/com/form.php:824
+#: gettext/gettext-lib-com.php:51 lib/com/form.php:826
 msgctxt "option comment"
 msgid "crop"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:52 lib/com/form.php:827 lib/edit-schema.php:966
+#: gettext/gettext-lib-com.php:52 lib/com/form.php:829 lib/edit-schema.php:966
 #: lib/edit-schema.php:1948
 msgctxt "option comment"
 msgid "from"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:54 lib/com/form.php:837
+#: gettext/gettext-lib-com.php:54 lib/com/form.php:839
 #: lib/media-filters.php:117 lib/media.php:1614 lib/media.php:1765
 #: lib/media.php:3829
 msgid "Media Library"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:56 lib/com/form.php:920 lib/script.php:365
+#: gettext/gettext-lib-com.php:56 lib/com/form.php:922 lib/script.php:365
 msgid "Select Image"
 msgstr ""
 
@@ -3986,7 +3987,7 @@ msgctxt "option value"
 msgid "X (Twitter) @username"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:178 gettext/gettext-lib-config.php:342
+#: gettext/gettext-lib-config.php:178 gettext/gettext-lib-config.php:337
 msgctxt "option value"
 msgid "X"
 msgstr ""
@@ -4236,1514 +4237,1514 @@ msgctxt "option value"
 msgid "(default)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:229
+#: gettext/gettext-lib-config.php:228
 msgctxt "option value"
 msgid "(no images)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:231
+#: gettext/gettext-lib-config.php:229
 msgctxt "option value"
 msgid "(no videos)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:233
+#: gettext/gettext-lib-config.php:230
 msgctxt "option value"
 msgid "(settings value)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:235
+#: gettext/gettext-lib-config.php:231
 msgctxt "option value"
 msgid "(option disabled)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:237
+#: gettext/gettext-lib-config.php:232
 msgctxt "option value"
 msgid "%1$s (default is %2$s)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:238
+#: gettext/gettext-lib-config.php:233
 msgctxt "option value"
 msgid "%1$s"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:239
+#: gettext/gettext-lib-config.php:234
 msgctxt "option value"
 msgid "default is %s"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:240
+#: gettext/gettext-lib-config.php:235
 msgctxt "option value"
 msgid "checked"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:241
+#: gettext/gettext-lib-config.php:236
 msgctxt "option value"
 msgid "unchecked"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:242
+#: gettext/gettext-lib-config.php:237
 msgctxt "option value"
 msgid "Enabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:243
+#: gettext/gettext-lib-config.php:238
 msgctxt "option value"
 msgid "Disabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:244 lib/messages.php:1097
+#: gettext/gettext-lib-config.php:239 lib/messages.php:1097
 msgctxt "option value"
 msgid "enabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:245 lib/messages.php:1098
+#: gettext/gettext-lib-config.php:240 lib/messages.php:1098
 msgctxt "option value"
 msgid "disabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:246
+#: gettext/gettext-lib-config.php:241
 msgctxt "option value"
 msgid "at"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:247
+#: gettext/gettext-lib-config.php:242
 msgctxt "option value"
 msgid "tz"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:248
+#: gettext/gettext-lib-config.php:243
 msgctxt "option value"
 msgid "Post Type"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:249
+#: gettext/gettext-lib-config.php:244
 msgctxt "option value"
 msgid "Taxonomy"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:250
+#: gettext/gettext-lib-config.php:245
 msgctxt "option value"
 msgid "User Profiles"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:251 lib/messages-tooltip-plugin.php:434
+#: gettext/gettext-lib-config.php:246 lib/messages-tooltip-plugin.php:434
 msgctxt "option value"
 msgid "[WordPress Title]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:252
+#: gettext/gettext-lib-config.php:247
 msgctxt "option value"
 msgid "WordPress Title"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:253
+#: gettext/gettext-lib-config.php:248
 msgctxt "option value"
 msgid "SEO Title Tag"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:254
+#: gettext/gettext-lib-config.php:249
 msgctxt "option value"
 msgid "Schema Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:255
+#: gettext/gettext-lib-config.php:250
 msgctxt "option value"
 msgid "Schema Alternate Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:256
+#: gettext/gettext-lib-config.php:251
 msgctxt "option value"
 msgid "First Activation"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:257
+#: gettext/gettext-lib-config.php:252
 msgctxt "option value"
 msgid "If Option Is Empty"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:258
+#: gettext/gettext-lib-config.php:253
 msgctxt "option value"
 msgid "Always Force Value"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:259 gettext/gettext-lib-config.php:263
-#: gettext/gettext-lib-config.php:268 gettext/gettext-lib-config.php:274
-#: gettext/gettext-lib-config.php:279 gettext/gettext-lib-config.php:285
-#: gettext/gettext-lib-config.php:302 gettext/gettext-lib-config.php:318
-#: gettext/gettext-lib-config.php:325 gettext/gettext-lib-config.php:434
-#: gettext/gettext-lib-config.php:446 gettext/gettext-lib-config.php:462
-#: gettext/gettext-lib-config.php:469 gettext/gettext-lib-config.php:473
-#: gettext/gettext-lib-config.php:483 gettext/gettext-lib-config.php:495
-#: gettext/gettext-lib-config.php:500 gettext/gettext-lib-config.php:507
-#: gettext/gettext-lib-config.php:519 gettext/gettext-lib-config.php:525
-#: gettext/gettext-lib-config.php:536 gettext/gettext-lib-config.php:555
-#: gettext/gettext-lib-config.php:563 gettext/gettext-lib-config.php:576
+#: gettext/gettext-lib-config.php:254 gettext/gettext-lib-config.php:258
+#: gettext/gettext-lib-config.php:263 gettext/gettext-lib-config.php:269
+#: gettext/gettext-lib-config.php:274 gettext/gettext-lib-config.php:280
+#: gettext/gettext-lib-config.php:297 gettext/gettext-lib-config.php:313
+#: gettext/gettext-lib-config.php:320 gettext/gettext-lib-config.php:429
+#: gettext/gettext-lib-config.php:441 gettext/gettext-lib-config.php:457
+#: gettext/gettext-lib-config.php:464 gettext/gettext-lib-config.php:468
+#: gettext/gettext-lib-config.php:478 gettext/gettext-lib-config.php:490
+#: gettext/gettext-lib-config.php:495 gettext/gettext-lib-config.php:502
+#: gettext/gettext-lib-config.php:514 gettext/gettext-lib-config.php:520
+#: gettext/gettext-lib-config.php:531 gettext/gettext-lib-config.php:550
+#: gettext/gettext-lib-config.php:558 gettext/gettext-lib-config.php:571
 #: lib/messages-tooltip-plugin.php:693
 msgctxt "option value"
 msgid "[None]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:260 gettext/gettext-lib-config.php:264
-#: gettext/gettext-lib-config.php:269 gettext/gettext-lib-config.php:275
-#: gettext/gettext-lib-config.php:280 gettext/gettext-lib-config.php:286
-#: gettext/gettext-lib-config.php:303 gettext/gettext-lib-config.php:319
-#: gettext/gettext-lib-config.php:326 gettext/gettext-lib-config.php:435
-#: gettext/gettext-lib-config.php:447 gettext/gettext-lib-config.php:463
-#: gettext/gettext-lib-config.php:470 gettext/gettext-lib-config.php:474
-#: gettext/gettext-lib-config.php:484 gettext/gettext-lib-config.php:496
-#: gettext/gettext-lib-config.php:501 gettext/gettext-lib-config.php:508
-#: gettext/gettext-lib-config.php:520 gettext/gettext-lib-config.php:526
-#: gettext/gettext-lib-config.php:537 gettext/gettext-lib-config.php:556
-#: gettext/gettext-lib-config.php:564 gettext/gettext-lib-config.php:577
+#: gettext/gettext-lib-config.php:255 gettext/gettext-lib-config.php:259
+#: gettext/gettext-lib-config.php:264 gettext/gettext-lib-config.php:270
+#: gettext/gettext-lib-config.php:275 gettext/gettext-lib-config.php:281
+#: gettext/gettext-lib-config.php:298 gettext/gettext-lib-config.php:314
+#: gettext/gettext-lib-config.php:321 gettext/gettext-lib-config.php:430
+#: gettext/gettext-lib-config.php:442 gettext/gettext-lib-config.php:458
+#: gettext/gettext-lib-config.php:465 gettext/gettext-lib-config.php:469
+#: gettext/gettext-lib-config.php:479 gettext/gettext-lib-config.php:491
+#: gettext/gettext-lib-config.php:496 gettext/gettext-lib-config.php:503
+#: gettext/gettext-lib-config.php:515 gettext/gettext-lib-config.php:521
+#: gettext/gettext-lib-config.php:532 gettext/gettext-lib-config.php:551
+#: gettext/gettext-lib-config.php:559 gettext/gettext-lib-config.php:572
 msgctxt "option value"
 msgid "None"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:261
+#: gettext/gettext-lib-config.php:256
 msgctxt "option value"
 msgid "Header"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:262
+#: gettext/gettext-lib-config.php:257
 msgctxt "option value"
 msgid "Footer"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:265
+#: gettext/gettext-lib-config.php:260
 msgctxt "option value"
 msgid "Title Only"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:266
+#: gettext/gettext-lib-config.php:261
 msgctxt "option value"
 msgid "Excerpt Only"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:267
+#: gettext/gettext-lib-config.php:262
 msgctxt "option value"
 msgid "Title and Excerpt"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:270 gettext/gettext-lib-config.php:272
+#: gettext/gettext-lib-config.php:265 gettext/gettext-lib-config.php:267
 msgctxt "option value"
 msgid "Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:271 gettext/gettext-lib-config.php:273
+#: gettext/gettext-lib-config.php:266 gettext/gettext-lib-config.php:268
 msgctxt "option value"
 msgid "Person"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:276
+#: gettext/gettext-lib-config.php:271
 msgctxt "option value"
 msgid "First and Last Names"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:277
+#: gettext/gettext-lib-config.php:272
 msgctxt "option value"
 msgid "Display Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:278
+#: gettext/gettext-lib-config.php:273
 msgctxt "option value"
 msgid "Nickname"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:281
+#: gettext/gettext-lib-config.php:276
 msgctxt "option value"
 msgid "[Custom Address]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:282
+#: gettext/gettext-lib-config.php:277
 msgctxt "option value"
 msgid "Custom Address"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:283
+#: gettext/gettext-lib-config.php:278
 msgctxt "option value"
 msgid "[New Address]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:284
+#: gettext/gettext-lib-config.php:279
 msgctxt "option value"
 msgid "New Address"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:287
+#: gettext/gettext-lib-config.php:282
 msgctxt "option value"
 msgid "[New Organization]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:288
+#: gettext/gettext-lib-config.php:283
 msgctxt "option value"
 msgid "New Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:289
+#: gettext/gettext-lib-config.php:284
 msgctxt "option value"
 msgid "[Site Organization]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:290
+#: gettext/gettext-lib-config.php:285
 msgctxt "option value"
 msgid "Site Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:291
+#: gettext/gettext-lib-config.php:286
 msgctxt "option value"
 msgid "ID"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:292
+#: gettext/gettext-lib-config.php:287
 msgctxt "option value"
 msgid "ID | Host/Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:293
+#: gettext/gettext-lib-config.php:288
 msgctxt "option value"
 msgid "ID | Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:294
+#: gettext/gettext-lib-config.php:289
 msgctxt "option value"
 msgid "Name [ID]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:295
+#: gettext/gettext-lib-config.php:290
 msgctxt "option value"
 msgid "Name"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:296
+#: gettext/gettext-lib-config.php:291
 msgctxt "option value"
 msgid "Left"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:297 gettext/gettext-lib-config.php:300
+#: gettext/gettext-lib-config.php:292 gettext/gettext-lib-config.php:295
 msgctxt "option value"
 msgid "Center"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:298
+#: gettext/gettext-lib-config.php:293
 msgctxt "option value"
 msgid "Right"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:299
+#: gettext/gettext-lib-config.php:294
 msgctxt "option value"
 msgid "Top"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:301
+#: gettext/gettext-lib-config.php:296
 msgctxt "option value"
 msgid "Bottom"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:304
+#: gettext/gettext-lib-config.php:299
 msgctxt "option value"
 msgid "Standard"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:305
+#: gettext/gettext-lib-config.php:300
 msgctxt "option value"
 msgid "Large"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:306 gettext/gettext-lib-config.php:314
+#: gettext/gettext-lib-config.php:301 gettext/gettext-lib-config.php:309
 msgctxt "option value"
 msgid "[No Breadcrumbs]"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:307 gettext/gettext-lib-config.php:315
+#: gettext/gettext-lib-config.php:302 gettext/gettext-lib-config.php:310
 msgctxt "option value"
 msgid "No Breadcrumbs"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:308
+#: gettext/gettext-lib-config.php:303
 msgctxt "option value"
 msgid "Home Page(s) and Categories"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:309 gettext/gettext-lib-config.php:311
-#: gettext/gettext-lib-config.php:313 gettext/gettext-lib-config.php:317
+#: gettext/gettext-lib-config.php:304 gettext/gettext-lib-config.php:306
+#: gettext/gettext-lib-config.php:308 gettext/gettext-lib-config.php:312
 msgctxt "option value"
 msgid "Home Page"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:310 gettext/gettext-lib-config.php:316
+#: gettext/gettext-lib-config.php:305 gettext/gettext-lib-config.php:311
 msgctxt "option value"
 msgid "Home Page(s) and Parents"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:312
+#: gettext/gettext-lib-config.php:307
 msgctxt "option value"
 msgid "Home Page(s) and Primary Category"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:320
+#: gettext/gettext-lib-config.php:315
 msgctxt "option value"
 msgid "Bitly"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:321
+#: gettext/gettext-lib-config.php:316
 msgctxt "option value"
 msgid "DLMY.App"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:322
+#: gettext/gettext-lib-config.php:317
 msgctxt "option value"
 msgid "Ow.ly"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:323
+#: gettext/gettext-lib-config.php:318
 msgctxt "option value"
 msgid "TinyURL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:324
+#: gettext/gettext-lib-config.php:319
 msgctxt "option value"
 msgid "YOURLS"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:327
+#: gettext/gettext-lib-config.php:322
 msgctxt "option value"
 msgid "Judge.me"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:328
+#: gettext/gettext-lib-config.php:323
 msgctxt "option value"
 msgid "Shopper Approved"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:329
+#: gettext/gettext-lib-config.php:324
 msgctxt "option value"
 msgid "Stamped.io"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:330
+#: gettext/gettext-lib-config.php:325
 msgctxt "option value"
 msgid "Behance Business Profile URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:331
+#: gettext/gettext-lib-config.php:326
 msgctxt "option value"
 msgid "Facebook Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:332
+#: gettext/gettext-lib-config.php:327
 msgctxt "option value"
 msgid "Instagram Business Profile URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:333
+#: gettext/gettext-lib-config.php:328
 msgctxt "option value"
 msgid "LinkedIn Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:334
+#: gettext/gettext-lib-config.php:329
 msgctxt "option value"
 msgid "Medium Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:335
+#: gettext/gettext-lib-config.php:330
 msgctxt "option value"
 msgid "Myspace Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:336
+#: gettext/gettext-lib-config.php:331
 msgctxt "option value"
 msgid "Pinterest Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:337
+#: gettext/gettext-lib-config.php:332
 msgctxt "option value"
 msgid "Soundcloud Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:338
+#: gettext/gettext-lib-config.php:333
 msgctxt "option value"
 msgid "TikTok Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:339
+#: gettext/gettext-lib-config.php:334
 msgctxt "option value"
 msgid "Tumblr Business Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:340
+#: gettext/gettext-lib-config.php:335
 msgctxt "option value"
 msgid "Wikipedia Organization Page URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:341
+#: gettext/gettext-lib-config.php:336
 msgctxt "option value"
 msgid "X (Twitter) Business @username"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:343
+#: gettext/gettext-lib-config.php:338
 msgctxt "option value"
 msgid "YouTube Business Channel URL"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:344
+#: gettext/gettext-lib-config.php:339
 msgctxt "option value"
 msgid "Facebook Videos"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:345
+#: gettext/gettext-lib-config.php:340
 msgctxt "option value"
 msgid "Slideshare Presentations"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:346
+#: gettext/gettext-lib-config.php:341
 msgctxt "option value"
 msgid "Soundcloud Tracks"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:347
+#: gettext/gettext-lib-config.php:342
 msgctxt "option value"
 msgid "Vimeo Videos"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:348
+#: gettext/gettext-lib-config.php:343
 msgctxt "option value"
 msgid "Wistia Videos"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:349
+#: gettext/gettext-lib-config.php:344
 msgctxt "option value"
 msgid "WP Media Library Video Blocks"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:350
+#: gettext/gettext-lib-config.php:345
 msgctxt "option value"
 msgid "WP Media Library Video Shortcodes"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:351
+#: gettext/gettext-lib-config.php:346
 msgctxt "option value"
 msgid "YouTube Videos and Playlists"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:352
+#: gettext/gettext-lib-config.php:347
 msgctxt "option label"
 msgid "Book Author Name Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:353
+#: gettext/gettext-lib-config.php:348
 msgctxt "option label"
 msgid "Book ISBN Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:354
+#: gettext/gettext-lib-config.php:349
 msgctxt "option label"
 msgid "Adult Type Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:355
+#: gettext/gettext-lib-config.php:350
 msgctxt "option label"
 msgid "Age Group Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:356
+#: gettext/gettext-lib-config.php:351
 msgctxt "option label"
 msgid "Brand Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:357
+#: gettext/gettext-lib-config.php:352
 msgctxt "option label"
 msgid "Color Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:358
+#: gettext/gettext-lib-config.php:353
 msgctxt "option label"
 msgid "Condition Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:359
+#: gettext/gettext-lib-config.php:354
 msgctxt "option label"
 msgid "Energy Rating Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:360
+#: gettext/gettext-lib-config.php:355
 msgctxt "option label"
 msgid "Fluid Volume Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:361
+#: gettext/gettext-lib-config.php:356
 msgctxt "option label"
 msgid "GTIN-14 Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:362
+#: gettext/gettext-lib-config.php:357
 msgctxt "option label"
 msgid "GTIN-13 (EAN) Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:363
+#: gettext/gettext-lib-config.php:358
 msgctxt "option label"
 msgid "GTIN-12 (UPC) Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:364
+#: gettext/gettext-lib-config.php:359
 msgctxt "option label"
 msgid "GTIN-8 Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:365
+#: gettext/gettext-lib-config.php:360
 msgctxt "option label"
 msgid "GTIN Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:366
+#: gettext/gettext-lib-config.php:361
 msgctxt "option label"
 msgid "Net Height Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:367
+#: gettext/gettext-lib-config.php:362
 msgctxt "option label"
 msgid "ISBN Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:368
+#: gettext/gettext-lib-config.php:363
 msgctxt "option label"
 msgid "Net Len. / Depth Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:369
+#: gettext/gettext-lib-config.php:364
 msgctxt "option label"
 msgid "Material Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:370
+#: gettext/gettext-lib-config.php:365
 msgctxt "option label"
 msgid "MPN Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:371
+#: gettext/gettext-lib-config.php:366
 msgctxt "option label"
 msgid "Pattern Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:372
+#: gettext/gettext-lib-config.php:367
 msgctxt "option label"
 msgid "Size Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:373
+#: gettext/gettext-lib-config.php:368
 msgctxt "option label"
 msgid "Size Group Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:374
+#: gettext/gettext-lib-config.php:369
 msgctxt "option label"
 msgid "Size System Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:375
+#: gettext/gettext-lib-config.php:370
 msgctxt "option label"
 msgid "Target Gender Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:376
+#: gettext/gettext-lib-config.php:371
 msgctxt "option label"
 msgid "Net Weight Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:377
+#: gettext/gettext-lib-config.php:372
 msgctxt "option label"
 msgid "Net Width Attribute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:378
+#: gettext/gettext-lib-config.php:373
 msgctxt "option label"
 msgid "Microdata Type URLs Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:379
+#: gettext/gettext-lib-config.php:374
 msgctxt "option label"
 msgid "Book Author Name Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:380
+#: gettext/gettext-lib-config.php:375
 msgctxt "option label"
 msgid "Book ISBN Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:381
+#: gettext/gettext-lib-config.php:376
 msgctxt "option label"
 msgid "Image URL Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:382
+#: gettext/gettext-lib-config.php:377
 msgctxt "option label"
 msgid "Product Adult Type Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:383
+#: gettext/gettext-lib-config.php:378
 msgctxt "option label"
 msgid "Product Age Group Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:384
+#: gettext/gettext-lib-config.php:379
 msgctxt "option label"
 msgid "Product Availability Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:385
+#: gettext/gettext-lib-config.php:380
 msgctxt "option label"
 msgid "Product Brand Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:386
+#: gettext/gettext-lib-config.php:381
 msgctxt "option label"
 msgid "Product Google Cat. ID Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:387
+#: gettext/gettext-lib-config.php:382
 msgctxt "option label"
 msgid "Product Color Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:388
+#: gettext/gettext-lib-config.php:383
 msgctxt "option label"
 msgid "Product Condition Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:389
+#: gettext/gettext-lib-config.php:384
 msgctxt "option label"
 msgid "Product Currency Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:390
+#: gettext/gettext-lib-config.php:385
 msgctxt "option label"
 msgid "Product Energy Rating Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:391
+#: gettext/gettext-lib-config.php:386
 msgctxt "option label"
 msgid "Product Fluid Volume Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:392
+#: gettext/gettext-lib-config.php:387
 msgctxt "option label"
 msgid "Product GTIN-14 Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:393
+#: gettext/gettext-lib-config.php:388
 msgctxt "option label"
 msgid "Product GTIN-13 (EAN) Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:394
+#: gettext/gettext-lib-config.php:389
 msgctxt "option label"
 msgid "Product GTIN-12 (UPC) Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:395
+#: gettext/gettext-lib-config.php:390
 msgctxt "option label"
 msgid "Product GTIN-8 Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:396
+#: gettext/gettext-lib-config.php:391
 msgctxt "option label"
 msgid "Product GTIN Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:397
+#: gettext/gettext-lib-config.php:392
 msgctxt "option label"
 msgid "Product ISBN Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:398
+#: gettext/gettext-lib-config.php:393
 msgctxt "option label"
 msgid "Product Net Height Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:399
+#: gettext/gettext-lib-config.php:394
 msgctxt "option label"
 msgid "Product Net Len. / Depth Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:400
+#: gettext/gettext-lib-config.php:395
 msgctxt "option label"
 msgid "Product Material Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:401
+#: gettext/gettext-lib-config.php:396
 msgctxt "option label"
 msgid "Product MPN Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:402
+#: gettext/gettext-lib-config.php:397
 msgctxt "option label"
 msgid "Product Min Advert Price Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:403
+#: gettext/gettext-lib-config.php:398
 msgctxt "option label"
 msgid "Product Pattern Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:404
+#: gettext/gettext-lib-config.php:399
 msgctxt "option label"
 msgid "Product Price Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:405
+#: gettext/gettext-lib-config.php:400
 msgctxt "option label"
 msgid "Product Price Type Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:406
+#: gettext/gettext-lib-config.php:401
 msgctxt "option label"
 msgid "Product SKU Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:407
+#: gettext/gettext-lib-config.php:402
 msgctxt "option label"
 msgid "Product Shipping Height Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:408
+#: gettext/gettext-lib-config.php:403
 msgctxt "option label"
 msgid "Product Shipping Length Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:409
+#: gettext/gettext-lib-config.php:404
 msgctxt "option label"
 msgid "Product Shipping Weight Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:410
+#: gettext/gettext-lib-config.php:405
 msgctxt "option label"
 msgid "Product Shipping Width Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:411
+#: gettext/gettext-lib-config.php:406
 msgctxt "option label"
 msgid "Product Size Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:412
+#: gettext/gettext-lib-config.php:407
 msgctxt "option label"
 msgid "Product Size Group Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:413
+#: gettext/gettext-lib-config.php:408
 msgctxt "option label"
 msgid "Product Size System Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:414
+#: gettext/gettext-lib-config.php:409
 msgctxt "option label"
 msgid "Product Target Gender Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:415
+#: gettext/gettext-lib-config.php:410
 msgctxt "option label"
 msgid "Product Net Weight Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:416
+#: gettext/gettext-lib-config.php:411
 msgctxt "option label"
 msgid "Product Net Width Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:417
+#: gettext/gettext-lib-config.php:412
 msgctxt "option label"
 msgid "Review Subject Name Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:418
+#: gettext/gettext-lib-config.php:413
 msgctxt "option label"
 msgid "Review Subject Desc Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:419
+#: gettext/gettext-lib-config.php:414
 msgctxt "option label"
 msgid "Review Rating Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:420
+#: gettext/gettext-lib-config.php:415
 msgctxt "option label"
 msgid "Review Rating Alt Name Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:421
+#: gettext/gettext-lib-config.php:416
 msgctxt "option label"
 msgid "Same-As URLs Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:422
+#: gettext/gettext-lib-config.php:417
 msgctxt "option label"
 msgid "Video URL Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:423
+#: gettext/gettext-lib-config.php:418
 msgctxt "option label"
 msgid "Video Embed HTML Custom Field"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:424
+#: gettext/gettext-lib-config.php:419
 msgctxt "option value"
 msgid "Default Creative Work Publisher Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:425
+#: gettext/gettext-lib-config.php:420
 msgctxt "option value"
 msgid "Default Creative Work Provider Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:426
+#: gettext/gettext-lib-config.php:421
 msgctxt "option value"
 msgid "Default Creative Work Funder Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:427
+#: gettext/gettext-lib-config.php:422
 msgctxt "option value"
 msgid "Default Event Performer Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:428
+#: gettext/gettext-lib-config.php:423
 msgctxt "option value"
 msgid "Default Event Organizer Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:429
+#: gettext/gettext-lib-config.php:424
 msgctxt "option value"
 msgid "Default Event Funder Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:430
+#: gettext/gettext-lib-config.php:425
 msgctxt "option value"
 msgid "Default Job Hiring Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:431
+#: gettext/gettext-lib-config.php:426
 msgctxt "option value"
 msgid "Default Service Provider Organization"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:432
+#: gettext/gettext-lib-config.php:427
 msgctxt "option value"
 msgid "Default Event Venue"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:433
+#: gettext/gettext-lib-config.php:428
 msgctxt "option value"
 msgid "Default Job Location"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:436
+#: gettext/gettext-lib-config.php:431
 msgctxt "option value"
 msgid "Alcohol"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:437
+#: gettext/gettext-lib-config.php:432
 msgctxt "option value"
 msgid "Dangerous Good"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:438
+#: gettext/gettext-lib-config.php:433
 msgctxt "option value"
 msgid "Healthcare"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:439
+#: gettext/gettext-lib-config.php:434
 msgctxt "option value"
 msgid "Narcotic"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:440
+#: gettext/gettext-lib-config.php:435
 msgctxt "option value"
 msgid "Reduced Relevance for Children"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:441
+#: gettext/gettext-lib-config.php:436
 msgctxt "option value"
 msgid "Sexual Content"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:442
+#: gettext/gettext-lib-config.php:437
 msgctxt "option value"
 msgid "Tobacco Nicotine"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:443
+#: gettext/gettext-lib-config.php:438
 msgctxt "option value"
 msgid "Unclassified Adult"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:444
+#: gettext/gettext-lib-config.php:439
 msgctxt "option value"
 msgid "Violence"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:445
+#: gettext/gettext-lib-config.php:440
 msgctxt "option value"
 msgid "Weapon"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:448
+#: gettext/gettext-lib-config.php:443
 msgctxt "option value"
 msgid "Adult (13 years old or more)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:449
+#: gettext/gettext-lib-config.php:444
 msgctxt "option value"
 msgid "Adult"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:450
+#: gettext/gettext-lib-config.php:445
 msgctxt "option value"
 msgid "All Ages (13 years old or more)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:451
+#: gettext/gettext-lib-config.php:446
 msgctxt "option value"
 msgid "All Ages"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:452
+#: gettext/gettext-lib-config.php:447
 msgctxt "option value"
 msgid "Infant (3–12 months old)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:453
+#: gettext/gettext-lib-config.php:448
 msgctxt "option value"
 msgid "Infant"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:454
+#: gettext/gettext-lib-config.php:449
 msgctxt "option value"
 msgid "Kids (5–13 years old)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:455
+#: gettext/gettext-lib-config.php:450
 msgctxt "option value"
 msgid "Kids"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:456
+#: gettext/gettext-lib-config.php:451
 msgctxt "option value"
 msgid "Newborn (0-3 months old)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:457
+#: gettext/gettext-lib-config.php:452
 msgctxt "option value"
 msgid "Newborn"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:458
+#: gettext/gettext-lib-config.php:453
 msgctxt "option value"
 msgid "Teen (13 years old or more)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:459
+#: gettext/gettext-lib-config.php:454
 msgctxt "option value"
 msgid "Teen"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:460
+#: gettext/gettext-lib-config.php:455
 msgctxt "option value"
 msgid "Toddler (1–5 years old)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:461
+#: gettext/gettext-lib-config.php:456
 msgctxt "option value"
 msgid "Toddler"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:464
+#: gettext/gettext-lib-config.php:459
 msgctxt "option value"
 msgid "Audiobook"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:465
+#: gettext/gettext-lib-config.php:460
 msgctxt "option value"
 msgid "eBook"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:466
+#: gettext/gettext-lib-config.php:461
 msgctxt "option value"
 msgid "Graphic Novel"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:467
+#: gettext/gettext-lib-config.php:462
 msgctxt "option value"
 msgid "Hardcover"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:468
+#: gettext/gettext-lib-config.php:463
 msgctxt "option value"
 msgid "Paperback"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:471
+#: gettext/gettext-lib-config.php:466
 msgctxt "option value"
 msgid "Hearing Impaired"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:472
+#: gettext/gettext-lib-config.php:467
 msgctxt "option value"
 msgid "Toll Free"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:475
+#: gettext/gettext-lib-config.php:470
 msgctxt "option value"
 msgid "Full Time"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:476
+#: gettext/gettext-lib-config.php:471
 msgctxt "option value"
 msgid "Part Time"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:477
+#: gettext/gettext-lib-config.php:472
 msgctxt "option value"
 msgid "Contractor"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:478
+#: gettext/gettext-lib-config.php:473
 msgctxt "option value"
 msgid "Temporary"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:479
+#: gettext/gettext-lib-config.php:474
 msgctxt "option value"
 msgid "Intern"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:480
+#: gettext/gettext-lib-config.php:475
 msgctxt "option value"
 msgid "Volunteer"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:481
+#: gettext/gettext-lib-config.php:476
 msgctxt "option value"
 msgid "Per Diem"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:482
+#: gettext/gettext-lib-config.php:477
 msgctxt "option value"
 msgid "Other"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:485
+#: gettext/gettext-lib-config.php:480
 msgctxt "option value"
 msgid "A+++"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:486
+#: gettext/gettext-lib-config.php:481
 msgctxt "option value"
 msgid "A++"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:487
+#: gettext/gettext-lib-config.php:482
 msgctxt "option value"
 msgid "A+"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:488
+#: gettext/gettext-lib-config.php:483
 msgctxt "option value"
 msgid "A"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:489
+#: gettext/gettext-lib-config.php:484
 msgctxt "option value"
 msgid "B"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:490
+#: gettext/gettext-lib-config.php:485
 msgctxt "option value"
 msgid "C"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:491
+#: gettext/gettext-lib-config.php:486
 msgctxt "option value"
 msgid "D"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:492
+#: gettext/gettext-lib-config.php:487
 msgctxt "option value"
 msgid "E"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:493
+#: gettext/gettext-lib-config.php:488
 msgctxt "option value"
 msgid "F"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:494
+#: gettext/gettext-lib-config.php:489
 msgctxt "option value"
 msgid "G"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:497
+#: gettext/gettext-lib-config.php:492
 msgctxt "option value"
 msgid "Mixed"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:498
+#: gettext/gettext-lib-config.php:493
 msgctxt "option value"
 msgid "Online"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:499
+#: gettext/gettext-lib-config.php:494
 msgctxt "option value"
 msgid "Physical Location"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-config.php:502 lib/messages-tooltip-meta-schema.php:363
+#: gettext/gettext-lib-config.php:497 lib/messages-tooltip-meta-schema.php:363
 msgctxt "option value"
 msgid "Cancelled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:503
+#: gettext/gettext-lib-config.php:498
 msgctxt "option value"
 msgid "Moved Online"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-config.php:504 lib/messages-tooltip-meta-schema.php:366
+#: gettext/gettext-lib-config.php:499 lib/messages-tooltip-meta-schema.php:366
 msgctxt "option value"
 msgid "Postponed"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-config.php:505 lib/messages-tooltip-meta-schema.php:369
+#: gettext/gettext-lib-config.php:500 lib/messages-tooltip-meta-schema.php:369
 msgctxt "option value"
 msgid "Rescheduled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:506
+#: gettext/gettext-lib-config.php:501
 msgctxt "option value"
 msgid "Scheduled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:509
+#: gettext/gettext-lib-config.php:504
 msgctxt "option value"
 msgid "Back Order"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:510
+#: gettext/gettext-lib-config.php:505
 msgctxt "option value"
 msgid "Discontinued"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:511
+#: gettext/gettext-lib-config.php:506
 msgctxt "option value"
 msgid "In Stock"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:512
+#: gettext/gettext-lib-config.php:507
 msgctxt "option value"
 msgid "In Store Only"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:513
+#: gettext/gettext-lib-config.php:508
 msgctxt "option value"
 msgid "Limited Availability"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:514
+#: gettext/gettext-lib-config.php:509
 msgctxt "option value"
 msgid "Online Only"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:515
+#: gettext/gettext-lib-config.php:510
 msgctxt "option value"
 msgid "Out Of Stock"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:516
+#: gettext/gettext-lib-config.php:511
 msgctxt "option value"
 msgid "Pre-Order"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:517
+#: gettext/gettext-lib-config.php:512
 msgctxt "option value"
 msgid "Pre-Sale"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:518
+#: gettext/gettext-lib-config.php:513
 msgctxt "option value"
 msgid "Sold Out"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:521
+#: gettext/gettext-lib-config.php:516
 msgctxt "option value"
 msgid "Damaged"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:522
+#: gettext/gettext-lib-config.php:517
 msgctxt "option value"
 msgid "New"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:523
+#: gettext/gettext-lib-config.php:518
 msgctxt "option value"
 msgid "Refurbished"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:524
+#: gettext/gettext-lib-config.php:519
 msgctxt "option value"
 msgid "Used"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:527
+#: gettext/gettext-lib-config.php:522
 msgctxt "option value"
 msgid "Telecommute (100% Remote)"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:528
+#: gettext/gettext-lib-config.php:523
 msgctxt "option value"
 msgid "Telecommute"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:529
+#: gettext/gettext-lib-config.php:524
 msgctxt "option value"
 msgid "Exchange Refund"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:530
+#: gettext/gettext-lib-config.php:525
 msgctxt "option value"
 msgid "Full Refund"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:531
+#: gettext/gettext-lib-config.php:526
 msgctxt "option value"
 msgid "Store Credit Refund"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:532
+#: gettext/gettext-lib-config.php:527
 msgctxt "option value"
 msgid "Limited Return Window"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:533
+#: gettext/gettext-lib-config.php:528
 msgctxt "option value"
 msgid "Not Permitted"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:534
+#: gettext/gettext-lib-config.php:529
 msgctxt "option value"
 msgid "Unlimited Window"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:535
+#: gettext/gettext-lib-config.php:530
 msgctxt "option value"
 msgid "Unspecified"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:538
+#: gettext/gettext-lib-config.php:533
 msgctxt "option value"
 msgid "Invoice Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:539
+#: gettext/gettext-lib-config.php:534
 msgctxt "option value"
 msgid "List Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:540
+#: gettext/gettext-lib-config.php:535
 msgctxt "option value"
 msgid "Manufacturer Suggested Retail Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:541
+#: gettext/gettext-lib-config.php:536
 msgctxt "option value"
 msgid "Minimum Advertised Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:542
+#: gettext/gettext-lib-config.php:537
 msgctxt "option value"
 msgid "Regular Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:543
+#: gettext/gettext-lib-config.php:538
 msgctxt "option value"
 msgid "Sale Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:544
+#: gettext/gettext-lib-config.php:539
 msgctxt "option value"
 msgid "Suggested Retail Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:545
+#: gettext/gettext-lib-config.php:540
 msgctxt "option value"
 msgid "Strikethrough Price"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:546
+#: gettext/gettext-lib-config.php:541
 msgctxt "option value"
 msgid "Free Return"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:547
+#: gettext/gettext-lib-config.php:542
 msgctxt "option value"
 msgid "Customer Pays Shipping"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:548
+#: gettext/gettext-lib-config.php:543
 msgctxt "option value"
 msgid "Return Has Shipping Fees"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:549
+#: gettext/gettext-lib-config.php:544
 msgctxt "option value"
 msgid "Customer Responsibility"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:550
+#: gettext/gettext-lib-config.php:545
 msgctxt "option value"
 msgid "Download And Print"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:551
+#: gettext/gettext-lib-config.php:546
 msgctxt "option value"
 msgid "Label In Box"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:552
+#: gettext/gettext-lib-config.php:547
 msgctxt "option value"
 msgid "At Kiosk"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:553
+#: gettext/gettext-lib-config.php:548
 msgctxt "option value"
 msgid "By Mail"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:554
+#: gettext/gettext-lib-config.php:549
 msgctxt "option value"
 msgid "In Store"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:557
+#: gettext/gettext-lib-config.php:552
 msgctxt "option value"
 msgid "Regular"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:558
+#: gettext/gettext-lib-config.php:553
 msgctxt "option value"
 msgid "Petite"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:559
+#: gettext/gettext-lib-config.php:554
 msgctxt "option value"
 msgid "Plus"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:560
+#: gettext/gettext-lib-config.php:555
 msgctxt "option value"
 msgid "Tall"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:561
+#: gettext/gettext-lib-config.php:556
 msgctxt "option value"
 msgid "Big"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:562
+#: gettext/gettext-lib-config.php:557
 msgctxt "option value"
 msgid "Maternity"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:565
+#: gettext/gettext-lib-config.php:560
 msgctxt "option value"
 msgid "AU"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:566
+#: gettext/gettext-lib-config.php:561
 msgctxt "option value"
 msgid "BR"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:567
+#: gettext/gettext-lib-config.php:562
 msgctxt "option value"
 msgid "CN"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:568
+#: gettext/gettext-lib-config.php:563
 msgctxt "option value"
 msgid "DE"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:569
+#: gettext/gettext-lib-config.php:564
 msgctxt "option value"
 msgid "EU"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:570
+#: gettext/gettext-lib-config.php:565
 msgctxt "option value"
 msgid "FR"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:571
+#: gettext/gettext-lib-config.php:566
 msgctxt "option value"
 msgid "IT"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:572
+#: gettext/gettext-lib-config.php:567
 msgctxt "option value"
 msgid "JP"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:573
+#: gettext/gettext-lib-config.php:568
 msgctxt "option value"
 msgid "MX"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:574
+#: gettext/gettext-lib-config.php:569
 msgctxt "option value"
 msgid "UK"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:575
+#: gettext/gettext-lib-config.php:570
 msgctxt "option value"
 msgid "US"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:578
+#: gettext/gettext-lib-config.php:573
 msgctxt "option value"
 msgid "Female"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:579
+#: gettext/gettext-lib-config.php:574
 msgctxt "option value"
 msgid "Male"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:580
+#: gettext/gettext-lib-config.php:575
 msgctxt "option value"
 msgid "Unisex"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:581
+#: gettext/gettext-lib-config.php:576
 msgctxt "option value"
 msgid "Development and Up"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:582
+#: gettext/gettext-lib-config.php:577
 msgctxt "option value"
 msgid "Alpha and Up"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:583
+#: gettext/gettext-lib-config.php:578
 msgctxt "option value"
 msgid "Beta and Up"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:584
+#: gettext/gettext-lib-config.php:579
 msgctxt "option value"
 msgid "Release Candidate and Up"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:585
+#: gettext/gettext-lib-config.php:580
 msgctxt "option value"
 msgid "Stable / Production"
 msgstr ""
@@ -7377,288 +7378,288 @@ msgctxt "plugin action link"
 msgid "Add-on Settings"
 msgstr ""
 
-#: lib/admin.php:814
+#: lib/admin.php:813
 msgid "Plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:822
+#: lib/admin.php:821
 msgid "refresh the cache now"
 msgstr ""
 
-#: lib/admin.php:825
+#: lib/admin.php:824
 msgid "You can %1$s or let the cache refresh over the next %2$s."
 msgstr ""
 
-#: lib/admin.php:851
+#: lib/admin.php:850
 msgid "Nonce token validation failed for network options (update ignored)."
 msgstr ""
 
-#: lib/admin.php:859
+#: lib/admin.php:858
 msgid "Insufficient privileges to manage network options."
 msgstr ""
 
-#: lib/admin.php:894
+#: lib/admin.php:893
 msgid "Network plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:937
+#: lib/admin.php:936
 msgid "Nonce token validation failed for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:946
+#: lib/admin.php:945
 msgid "Insufficient privileges for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:964
+#: lib/admin.php:963
 msgid "%s cache files have been cleared."
 msgstr ""
 
-#: lib/admin.php:974
+#: lib/admin.php:973
 msgid "%s failed URL connections have been cleared."
 msgstr ""
 
-#: lib/admin.php:984
+#: lib/admin.php:983
 msgid "%s database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:994
+#: lib/admin.php:993
 msgid "%s expired transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1004
+#: lib/admin.php:1003
 msgid "%s database transients have been cleared (shortened URLs preserved)."
 msgstr ""
 
-#: lib/admin.php:1015
+#: lib/admin.php:1014
 msgid "%s shortened URL database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1028
+#: lib/admin.php:1027
 msgid "%s WordPress cron jobs have been cleared."
 msgstr ""
 
-#: lib/admin.php:1043
+#: lib/admin.php:1042
 msgid "The WordPress rewrite rules have been flushed."
 msgstr ""
 
-#: lib/admin.php:1069
+#: lib/admin.php:1068
 msgid "Metabox layout preferences for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1072
+#: lib/admin.php:1071
 msgid "Metabox layout preferences for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1087
+#: lib/admin.php:1086
 msgid "Dismissed notices for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1090
+#: lib/admin.php:1089
 msgid "Dismissed notices for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1107
+#: lib/admin.php:1106
 msgid ""
 "Image size settings have been reloaded with their default values and saved."
 msgstr ""
 
-#: lib/admin.php:1220
+#: lib/admin.php:1219
 msgid ""
 "Your current language selection [%1$s] is different from the default site "
 "language [%2$s]."
 msgstr ""
 
-#: lib/admin.php:1223
+#: lib/admin.php:1222
 msgid ""
 "Localized option values [%1$s] will be used for webpages and content in that "
 "language."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1338
+#: lib/admin.php:1337
 msgid "Profile updated."
 msgstr ""
 
 #. translators: %s is the Premium add-on short name.
-#: lib/admin.php:1459
+#: lib/admin.php:1458
 msgid "Upgrade to %s"
 msgstr ""
 
-#: lib/admin.php:1471
+#: lib/admin.php:1470
 msgctxt "submit button"
 msgid "Get %s"
 msgstr ""
 
-#: lib/admin.php:1557
+#: lib/admin.php:1556
 msgctxt "submit button"
 msgid "Save Profile Settings"
 msgstr ""
 
-#: lib/admin.php:1559
+#: lib/admin.php:1558
 msgctxt "submit button"
 msgid "Save Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:1683
+#: lib/admin.php:1682
 msgid "The %s plugin is not active and/or not found."
 msgstr ""
 
-#: lib/admin.php:1713
+#: lib/admin.php:1712
 msgid "Fetching %s notifications..."
 msgstr ""
 
-#: lib/admin.php:1825
+#: lib/admin.php:1824
 msgctxt "option comment"
 msgid "in %s"
 msgstr ""
 
-#: lib/admin.php:1841
+#: lib/admin.php:1840
 msgctxt "option label (very short)"
 msgid "Site Use"
 msgstr ""
 
-#: lib/admin.php:1862
+#: lib/admin.php:1861
 msgid "Return to %s"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1893
+#: lib/admin.php:1892
 msgid "Plugin <strong>activated</strong>."
 msgstr ""
 
 #. translators: %1$s is the URL, %2$s is the short plugin name.
-#: lib/admin.php:1914
+#: lib/admin.php:1913
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for %2$s and its add-"
 "ons</a> to check if newer versions are available."
 msgstr ""
 
 #. translators: %1$s is the URL.
-#: lib/admin.php:1923
+#: lib/admin.php:1922
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for WordPress "
 "(plugins, themes and translations)</a> to check if newer versions are "
 "available."
 msgstr ""
 
-#: lib/admin.php:1965
+#: lib/admin.php:1964
 msgid "Insufficient privileges to export plugin settings."
 msgstr ""
 
-#: lib/admin.php:2050
+#: lib/admin.php:2049
 msgid "Insufficient privileges to import plugin settings."
 msgstr ""
 
-#: lib/admin.php:2058
+#: lib/admin.php:2057
 msgctxt "upload error"
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
 msgstr ""
 
-#: lib/admin.php:2059
+#: lib/admin.php:2058
 msgctxt "upload error"
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
 msgstr ""
 
-#: lib/admin.php:2060
+#: lib/admin.php:2059
 msgctxt "upload error"
 msgid "The uploaded file was only partially uploaded."
 msgstr ""
 
-#: lib/admin.php:2061
+#: lib/admin.php:2060
 msgctxt "upload error"
 msgid "No file was uploaded."
 msgstr ""
 
-#: lib/admin.php:2062
+#: lib/admin.php:2061
 msgctxt "upload error"
 msgid "Missing a temporary folder."
 msgstr ""
 
-#: lib/admin.php:2063
+#: lib/admin.php:2062
 msgctxt "upload error"
 msgid "Error writing to target directory."
 msgstr ""
 
-#: lib/admin.php:2064
+#: lib/admin.php:2063
 msgctxt "upload error"
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: lib/admin.php:2084
+#: lib/admin.php:2083
 msgctxt "upload error"
 msgid ""
 "The %1$s settings file is larger than the maximum of %2$d bytes allowed."
 msgstr ""
 
-#: lib/admin.php:2091
+#: lib/admin.php:2090
 msgctxt "upload error"
 msgid "The uploaded file path and/or name is invalid."
 msgstr ""
 
-#: lib/admin.php:2104
+#: lib/admin.php:2103
 msgctxt "upload error"
 msgid "The %1$s settings archive file appears to be empty or corrupted."
 msgstr ""
 
-#: lib/admin.php:2114
+#: lib/admin.php:2113
 msgctxt "upload error"
 msgid "The %1$s settings could not be decoded into a settings array."
 msgstr ""
 
-#: lib/admin.php:2131
+#: lib/admin.php:2130
 msgid "Import of plugin and add-on settings is complete."
 msgstr ""
 
-#: lib/admin.php:2136
+#: lib/admin.php:2135
 msgid "Import of plugin and add-on settings has failed."
 msgstr ""
 
-#: lib/admin.php:2588
+#: lib/admin.php:2587
 msgctxt "plugin action link"
 msgid "Plugin Details and Update"
 msgstr ""
 
-#: lib/admin.php:2589
+#: lib/admin.php:2588
 msgctxt "plugin action link"
 msgid "Add-on Details and Update"
 msgstr ""
 
-#: lib/admin.php:2594
+#: lib/admin.php:2593
 msgctxt "plugin action link"
 msgid "Plugin Details"
 msgstr ""
 
-#: lib/admin.php:2595
+#: lib/admin.php:2594
 msgctxt "plugin action link"
 msgid "Add-on Details"
 msgstr ""
 
-#: lib/admin.php:2606
+#: lib/admin.php:2605
 msgctxt "plugin action link"
 msgid "Plugin Details and Install"
 msgstr ""
 
-#: lib/admin.php:2607
+#: lib/admin.php:2606
 msgctxt "plugin action link"
 msgid "Add-on Details and Install"
 msgstr ""
 
-#: lib/admin.php:2613
+#: lib/admin.php:2612
 msgctxt "plugin action link"
 msgid "About Page"
 msgstr ""
 
-#: lib/admin.php:2620
+#: lib/admin.php:2619
 msgctxt "plugin action link"
 msgid "Documentation"
 msgstr ""
 
-#: lib/admin.php:2627
+#: lib/admin.php:2626
 msgctxt "plugin action link"
 msgid "%s Support"
 msgstr ""
 
-#: lib/admin.php:2634
+#: lib/admin.php:2633
 msgctxt "plugin action link"
 msgid "Community Forum"
 msgstr ""

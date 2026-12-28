@@ -339,13 +339,6 @@ function sucomChangeHideUnhideRows( row_hide_class, row_show_class ) {
 	}
 }
 
-function sucomSelectChangeRedirect( name, value, redirect_url ) {
-
-	url = redirect_url + window.location.hash;
-
-        window.location = url.replace( '%%' + name + '%%', value );
-}
-
 /*
  * Softly disable input fields using the 'disabled' CSS class instead of using the standard 'disabled' HTML tag attribute (which
  * prevents values from being submitted).

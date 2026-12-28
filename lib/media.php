@@ -3155,7 +3155,7 @@ if ( ! class_exists( 'WpssoMedia' ) ) {
 			$curl_opts = array(
 				'CURLOPT_USERAGENT'      => WPSSO_PHP_CURL_USERAGENT_FACEBOOK,
 				'CURLOPT_COOKIELIST'     => 'ALL',		// Erases all cookies held in memory.
-				'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// Internal curl option.
+				'CURLOPT_CACHE_THROTTLE' => $throttle_secs,	// A custom SucomCache cURL option used to throttle host connections.
 			);
 
 			if ( $this->p->notice->is_admin_pre_notices() ) {

@@ -198,7 +198,7 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 						$this->check_refs[ $filter_name ][ $hook_prio ][ $check_ref ] = $check_id;
 
 						$new_hook_group[ $check_ref ] = array(
-							'function' => array( $this, $this->bfo_check_id . '_' . $check_id ),
+							'function'      => array( $this, $this->bfo_check_id . '_' . $check_id ),
 							'accepted_args' => 1,
 						);
 					}
@@ -224,19 +224,25 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 
 				foreach ( $wp_filter[ $filter_name ]->callbacks as $hook_prio => &$hook_group ) {
 
-					foreach ( $hook_group as $hook_ref => $hook_info ) {
+					foreach ( $hook_group as $check_ref => $hook_info ) {
 
-						if ( false !== strpos( $hook_ref, $bfo_check_str ) ) {
+						if ( false !== strpos( $check_ref, $bfo_check_str ) ) {
 
-							if ( isset( $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ] ) ) {
+							if ( isset( $this->check_refs[ $filter_name ][ $hook_prio ][ $check_ref ] ) ) {
 
-								$check_id = $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ];
+								$check_id  = $this->check_refs[ $filter_name ][ $hook_prio ][ $check_ref ];
+								$hook_name = $this->check_callbacks[ $check_id ][ 'name' ];
+
+								if ( ! empty( $this->p->debug->enabled ) ) {
+
+									$this->p->debug->log( 'removing check #' . $check_id . ' for ' . $hook_name . ' prio ' . $hook_prio );
+								}
 
 								unset( $this->check_callbacks[ $check_id ] );
-								unset( $this->check_refs[ $filter_name ][ $hook_prio ][ $hook_ref ] );
+								unset( $this->check_refs[ $filter_name ][ $hook_prio ][ $check_ref ] );
 							}
 
-							unset( $hook_group[ $hook_ref ] );
+							unset( $hook_group[ $check_ref ] );
 						}
 					}
 
@@ -355,30 +361,11 @@ if ( ! class_exists( 'SucomBFO' ) ) {
 					 */
 					if ( is_admin() ) {
 
-						if ( isset( $this->p->notice ) ) {
+						if ( ! empty( $this->p->notice->enabled ) ) {
 
 							if ( $this->p->notice->is_admin_pre_notices() ) {
 
 								$this->p->notice->err( $error_msg );
-							}
-
-						} else {
-
-							$lib_dir = trailingslashit( realpath( dirname( __FILE__ ) ) );
-
-							if ( file_exists( $lib_dir . 'notice.php' ) ) {
-
-								require_once $lib_dir . 'notice.php';
-							}
-
-							if ( class_exists( 'SucomNotice' ) ) {
-
-								$notice = new SucomNotice( $this->p, $this->plugin_id, $this->text_domain, $this->label_transl );
-
-								if ( $notice->is_admin_pre_notices() ) {
-
-									$notice->err( $error_msg );
-								}
 							}
 						}
 					}
