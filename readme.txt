@@ -280,9 +280,22 @@ Please note that we've started a complete code review starting with WPSSO Core v
 * **Improvements**
 	* None.
 * **Bugfixes**
-	* None.
+	* Fixed `SucomForm->get_input()` $tabidx check.
+	* Fixed `SucomForm->get_input_image_upload_locale()` arguments for return call.
+	* Fixed `SucomForm->get_input_image_url_locale()` arguments for return call.
+	* Fixed `SucomForm->get_no_input_image_upload_locale()` arguments for return call.
+	* Fixed `SucomForm->get_no_input_image_url_locale()` arguments for return call.
 * **Developer Notes**
 	* Improved `SucomBitly` error handling.
+	* Improved `SucomCache->maybe_throttle_host()` iteration.
+	* Improved `SucomDebug` session start for debug log.
+	* Improved `SucomEducationLevels` to create associative array only once.
+	* Improved `SucomErrorException` and `WpssoErrorException` argument matching and checks.
+	* Improced `SucomGetText` to escape single quotes and backslashes in text.
+	* Minor revision to `SucomCountryCodes` country names.
+	* Minor revision to `SucomCurrencies` acronyms.
+	* Minor revision to `SucomDashicons` for latest dashicons.
+	* Removed unused `SucomForm->get_no_radio()` method.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
 	* WordPress v6.0 (recommended v7.2).
@@ -462,7 +475,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 = 22.10.6-dev.1 =
 
-(2026/12/28) Version 22.10.0 code review (cont.): None.
+(2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in form input field methods.
 
 = 22.10.5 =
 
