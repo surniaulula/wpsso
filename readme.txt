@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.6-dev.2 (2026/12/28)**
+**Version 22.10.6-rc.1 (2026/12/28)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -295,7 +295,18 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* Minor revision to `SucomCountryCodes` country names.
 	* Minor revision to `SucomCurrencies` acronyms.
 	* Minor revision to `SucomDashicons` for latest dashicons.
-	* Removed unused `SucomForm->get_no_radio()` method.
+	* Removed unused methods:
+		* `SucomForm->get_date_time_tz`
+		* `SucomForm->get_no_checkbox_options`
+		* `SucomForm->get_no_date_time_tz`
+		* `SucomForm->get_no_input_options`
+		* `SucomForm->get_no_input_date_options`
+		* `SucomForm->get_no_radio()`
+		* `SucomForm->get_no_select_country_options`
+		* `SucomForm->get_no_select_options`
+		* `SucomForm->get_no_select_time_options`
+		* `SucomForm->get_no_select_time_options_none`
+		* `SucomForm->get_no_textarea_options`
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
 	* WordPress v6.0 (recommended v7.2).
@@ -473,9 +484,9 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.6-dev.2 =
+= 22.10.6-rc.1 =
 
-(2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in form input field methods.
+(2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
 
 = 22.10.5 =
 
