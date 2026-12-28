@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.6-dev.1 (TBD)**
+**Version 22.10.6-dev.1 (2026/12/28)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is already very solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
 
@@ -282,7 +282,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* None.
+	* Improved `SucomBitly` error handling.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
 	* WordPress v6.0 (recommended v7.2).
@@ -462,7 +462,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 = 22.10.6-dev.1 =
 
-(TBD) Version 22.10.0 code review (cont.): None.
+(2026/12/28) Version 22.10.0 code review (cont.): None.
 
 = 22.10.5 =
 
