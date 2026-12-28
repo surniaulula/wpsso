@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.6-dev.1\n"
+"Project-Id-Version: WPSSO Core 22.10.6-dev.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -3087,49 +3087,49 @@ msgid "Failed writing data to cache file %s."
 msgstr ""
 
 #: gettext/gettext-lib-com.php:47 gettext/gettext-lib-com.php:57
-#: lib/com/form.php:788 lib/com/form.php:2461
+#: lib/com/form.php:789 lib/com/form.php:2431
 msgctxt "option comment"
 msgid "days"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:48 gettext/gettext-lib-com.php:58
-#: lib/com/form.php:789 lib/com/form.php:2462
+#: lib/com/form.php:790 lib/com/form.php:2432
 msgctxt "option comment"
 msgid "hours"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:49 gettext/gettext-lib-com.php:59
-#: lib/com/form.php:790 lib/com/form.php:2463
+#: lib/com/form.php:791 lib/com/form.php:2433
 msgctxt "option comment"
 msgid "mins"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:50 gettext/gettext-lib-com.php:60
-#: lib/com/form.php:791 lib/com/form.php:2464
+#: lib/com/form.php:792 lib/com/form.php:2434
 msgctxt "option comment"
 msgid "secs"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:51 lib/com/form.php:826
+#: gettext/gettext-lib-com.php:51 lib/com/form.php:827
 msgctxt "option comment"
 msgid "crop"
 msgstr ""
 
-#: gettext/gettext-lib-com.php:52 lib/com/form.php:829 lib/edit-schema.php:966
+#: gettext/gettext-lib-com.php:52 lib/com/form.php:830 lib/edit-schema.php:966
 #: lib/edit-schema.php:1948
 msgctxt "option comment"
 msgid "from"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:54 lib/com/form.php:839
+#: gettext/gettext-lib-com.php:54 lib/com/form.php:840
 #: lib/media-filters.php:117 lib/media.php:1614 lib/media.php:1765
-#: lib/media.php:3829
+#: lib/media.php:3828
 msgid "Media Library"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:56 lib/com/form.php:922 lib/script.php:365
+#: gettext/gettext-lib-com.php:56 lib/com/form.php:925 lib/script.php:365
 msgid "Select Image"
 msgstr ""
 
@@ -9849,7 +9849,7 @@ msgstr ""
 msgid "full size original"
 msgstr ""
 
-#: lib/media-filters.php:120 lib/media.php:3839
+#: lib/media-filters.php:120 lib/media.php:3838
 msgid "image ID %1$s (%2$s)"
 msgstr ""
 
@@ -9943,22 +9943,22 @@ msgid ""
 "function</a> failed to create the \"%4$s\" image size (%5$s) from %6$s."
 msgstr ""
 
-#: lib/media.php:3177
+#: lib/media.php:3176
 msgid "Getting video details for %s."
 msgstr ""
 
-#: lib/media.php:3850
+#: lib/media.php:3849
 msgid "image URL %s"
 msgstr ""
 
-#: lib/media.php:3903
+#: lib/media.php:3902
 msgid ""
 "%1$s %2$s ignored - the resulting resized image of %3$s has an "
 "<strong>aspect ratio equal to/or greater than %4$d:1 allowed by the %5$s "
 "standard</strong>."
 msgstr ""
 
-#: lib/media.php:3938
+#: lib/media.php:3937
 msgid ""
 "%1$s %2$s ignored - the resulting resized image of %3$s is <strong>smaller "
 "than the minimum of %4$s allowed by the %5$s standard</strong>."

@@ -374,9 +374,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 */
 		public function get_hidden( $name, $value = null ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			if ( null === $value ) {
@@ -392,11 +392,11 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 */
 		public function get_checkbox( $name, $css_class = '', $css_id = '', $is_disabled = false, $force = null, $group = null ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 
-			} elseif ( $force !== null ) {
+			} elseif ( null !== $force ) {
 
 				$input_checked = checked( $force, 1, false );
 
@@ -408,7 +408,10 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 				$input_checked = checked( $this->defaults[ $name ], 1, false );
 
-			} else $input_checked = '';
+			} else {
+			
+				$input_checked = '';
+			}
 
 			$default_value  = $this->in_defaults( $name ) && ! empty( $this->defaults[ $name ] ) ? 1 : 0;
 			$default_transl = $this->get_option_value_transl( $default_value ? 'enabled' : 'disabled' );
@@ -421,7 +424,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$html = $is_disabled ? '' : $this->get_hidden( 'is_checkbox_' . $name, 1 );
 			$html .= '<label class="sucom-checkbox"';
 			$html .= $input_id ? ' for="checkbox_' . $input_id . '"' : '';
-			$html .= ' title="' . $title_transl . '">';
+			$html .= ' title="' . esc_attr( $title_transl ) . '">';
 			$html .= '<input type="checkbox"';
 			$html .= $is_disabled ? '' : ' name="' . esc_attr( $this->opts_name . '[' . $name . ']' ) . '" value="1"';
 			$html .= $is_disabled ? ' disabled="disabled"' : '';
@@ -446,7 +449,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			if ( empty( $name_prefix ) || ! is_array( $values ) ) {
 
-				return;
+				return '';
 			}
 
 			if ( null === $is_assoc ) {
@@ -653,11 +656,15 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 					$holder_date = $media_info[ $name_prefix . '_date' ];
 
-					if ( ! $this->in_options( $name_prefix . '_time' ) )
-						$selected_time = $media_info[ $name_prefix . '_time' ];
+					if ( ! $this->in_options( $name_prefix . '_time' ) ) {
 
-					if ( ! $this->in_options( $name_prefix . '_timezone' ) )
+						$selected_time = $media_info[ $name_prefix . '_time' ];
+					}
+
+					if ( ! $this->in_options( $name_prefix . '_timezone' ) ) {
+
 						$selected_timezone = $media_info[ $name_prefix . '_timezone' ];
+					}
 				}
 			}
 
@@ -671,21 +678,13 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		/*
-		 * Deprecated on 2024/08/09.
-		 */
-		public function get_date_time_tz( $name_prefix, $is_disabled = false, $step_mins = 15, $add_none = true ) {
-
-			return $this->get_date_time_timezone( $name_prefix, $media_info = array(), $is_disabled, $step_mins, $add_none );
-		}
-
-		/*
 		 * Text input field.
 		 */
 		public function get_input( $name, $css_class = '', $css_id = '', $len = 0, $holder = '', $is_disabled = false, $tabidx = null, $el_attr = '' ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 
 			} elseif ( $is_disabled ) {
 
@@ -742,17 +741,19 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_input_color( $name = '', $css_class = '', $css_id = '', $is_disabled = false ) {
 
-			$input_class = 'colorpicker ' . $css_class . ( $this->get_options( $name . ':disabled' ) ? ' disabled' : '' );
+			$input_class = trim( 'colorpicker ' . $css_class );
 			$input_class = SucomUtil::sanitize_css_class( $input_class );
 			$input_id    = SucomUtil::sanitize_css_id( empty( $css_id ) ? $name : $css_id );
 
 			if ( empty( $name ) ) {
 
-				$is_disabled = true;
+				$input_class .= ' disabled';
 				$input_value = '';
+				$is_disabled = true;
 
 			} else {
 
+				$input_class .= $this->get_options( $name . ':disabled' ) ? ' disabled' : '';
 				$input_value = $this->in_options( $name ) ? $this->options[ $name ] : '';
 			}
 
@@ -854,10 +855,10 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$img_lib_value = $this->get_options_locale( $input_name_lib_locale, $def_lib_value );
 			$img_url_value = $this->get_options_locale( $input_name_url_locale );
 
-			$id_disabled_css_class = $this->get_options( $input_name_id_locale . ':disabled' ) ? ' disabled' : '';
-			$upload_css_class      = 'sucom_image_upload_button button' . $id_disabled_css_class;
-			$img_id_css_class      = 'sucom_image_upload_id' . $id_disabled_css_class;
-			$img_lib_css_class     = 'sucom_image_upload_lib' . $id_disabled_css_class;
+			$disabled_css_class = $this->get_options( $input_name_id_locale . ':disabled' ) ? ' disabled' : '';
+			$upload_css_class   = 'sucom_image_upload_button button' . $disabled_css_class;
+			$img_id_css_class   = 'sucom_image_upload_id' . $disabled_css_class;
+			$img_lib_css_class  = 'sucom_image_upload_lib' . $disabled_css_class;
 
 			$preview_css_id = SucomUtil::sanitize_css_id( 'preview_' . $input_name_id_locale );
 			$upload_css_id  = SucomUtil::sanitize_css_id( 'upload_' . $input_name_id_locale );
@@ -865,27 +866,27 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$img_lib_css_id = SucomUtil::sanitize_css_id( $input_name_lib_locale );
 			$img_url_css_id = SucomUtil::sanitize_css_id( $input_name_url_locale );
 
-			$input_name_id_attr .= ' data-preview-css-id="' . $preview_css_id . '"' .
-				' data-img-lib-css-id="select_' . $img_lib_css_id . '"' .
-				' data-img-url-css-id="text_' . $img_url_css_id . '"';
+			$input_name_id_attr .= ' data-preview-css-id="' . esc_attr( $preview_css_id ) . '"' .
+				' data-img-lib-css-id="select_' . esc_attr( $img_lib_css_id ) . '"' .
+				' data-img-url-css-id="text_' . esc_attr( $img_url_css_id ) . '"';
 
-			$input_name_lib_attr = ' data-img-id-css-id="text_' . $img_id_css_id . '"' .
-				' data-upload-css-id="button_' . $upload_css_id . '"';
+			$input_name_lib_attr = ' data-img-id-css-id="text_' . esc_attr( $img_id_css_id ) . '"' .
+				' data-upload-css-id="button_' . esc_attr( $upload_css_id ) . '"';
 
 			$upload_button_data = array(
-				'img-id-css-id'  => 'text_' . $img_id_css_id,
-				'img-lib-css-id' => 'select_' . $img_lib_css_id,
+				'img-id-css-id'  => 'text_' . $img_id_css_id,		// Value is escaped in get_button().
+				'img-lib-css-id' => 'select_' . $img_lib_css_id,	// Value is escaped in get_button().
 			);
 
 			if ( 'wp' === $img_lib_value ) {
 
 				if ( $img_id_value ) {
 
-					$upload_button_data[ 'wp-img-id' ] = $img_id_value;
+					$upload_button_data[ 'wp-img-id' ] = $img_id_value;	// Value is escaped in get_button().
 
 				} elseif ( $holder ) {
 
-					$upload_button_data[ 'wp-img-id' ] = $holder;
+					$upload_button_data[ 'wp-img-id' ] = $holder;	// Value is escaped in get_button().
 				}
 			}
 
@@ -916,12 +917,14 @@ if ( ! class_exists( 'SucomForm' ) ) {
 				$img_id_disabled = true;
 			}
 
+			$upload_button = '';
+
 			if ( ! empty( $img_libs[ 'wp' ] ) ) {
 
 				// translators: Please ignore - translation uses a different text domain.
 				$upload_label  = __( 'Select Image' );
-				$upload_button = $this->get_button( $upload_label, $upload_css_class, $upload_css_id,
-					$url = '', $newtab = false, $upload_disabled, $upload_button_data );
+				$upload_button = $this->get_button( $upload_label, $upload_css_class, $upload_css_id, $url = '', $newtab = false,
+					$upload_disabled, $upload_button_data );
 
 				if ( 1 === $img_libs_count ) {
 
@@ -939,7 +942,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			$html = '<div class="sucom_image_upload">';
 			$html .= $select_lib . ' ';
 			$html .= $input_id . ' ';
-			$html .= $upload_button . ' ';
+			$html .= $upload_button ? $upload_button . ' ' : '';
 			$html .= '</div>';
 			$html .= '<div class="sucom_image_upload_preview" id="' . $preview_css_id . '"></div>';
 
@@ -985,11 +988,13 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		public function get_select( $name, $values = array(), $css_class = '', $css_id = '', $is_assoc = null, $is_disabled = false, $selected = false,
 			$event_names = array(), $event_args = array(), $el_attr = '' ) {
 
-			if ( empty( $name ) ) return '';	// Just in case.
+			if ( empty( $name ) ) {	// Just in case.
+
+				return '';
+			}
 
 			$filter_name = SucomUtil::sanitize_hookname( $this->plugin_id . '_form_select_' . $name );
-
-			$values = apply_filters( $filter_name, $values );
+			$values      = apply_filters( $filter_name, $values );
 
 			if ( ! is_array( $values ) ) return '';	// Just in case.
 
@@ -1314,15 +1319,17 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_select_country( $name, $css_class = '', $css_id = '', $is_disabled = false, $selected = false ) {
 
+			if ( empty( $name ) ) {	// Just in case.
+
+				return '';
+			}
+
 			/*
 			 * Set 'none' as the default if no default is defined.
 			 */
-			if ( ! empty( $name ) ) {	// Just in case.
+			if ( ! $this->in_defaults( $name ) ) {
 
-				if ( ! $this->in_defaults( $name ) ) {
-
-					$this->defaults[ $name ] = 'none';	// Required for sanity check.
-				}
+				$this->defaults[ $name ] = 'none';	// Required for sanity check.
 			}
 
 			/*
@@ -1330,7 +1337,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			 */
 			if ( false === $selected ) {
 
-				if ( empty( $this->options[ $name ] ) || ( 'none' !== $this->options[ $name ] && 2 !== strlen( $this->options[ $name ] ) ) ) {
+				if ( ! $this->in_options( $name ) || ( 'none' !== $this->options[ $name ] && 2 !== strlen( $this->options[ $name ] ) ) ) {
 
 					$selected = $this->defaults[ $name ];
 				}
@@ -1501,7 +1508,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			if ( ! empty( $media_info ) && is_array( $media_info ) ) {
 
-				if ( $media_info[ $name_prefix . '_width' ] && $media_info[ $name_prefix . '_height' ] ) {
+				if ( ! empty( $media_info[ $name_prefix . '_width' ] ) && ! empty( $media_info[ $name_prefix . '_height' ] ) ) {
 
 					$holder_width  = $media_info[ $name_prefix . '_width' ];
 					$holder_height = $media_info[ $name_prefix . '_height' ];
@@ -1515,9 +1522,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_textarea( $name, $css_class = '', $css_id = '', $len = 0, $holder = '', $is_disabled = false ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			$input_class = $css_class . ( $this->get_options( $name . ':disabled' ) ? ' disabled' : '' );
@@ -1562,8 +1569,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		public function get_textarea_dep( $name, $css_class = '', $css_id = '', $len = 0, $holder = '', $is_disabled = false, $dep_id = '' ) {
 
 			$input_id = SucomUtil::sanitize_css_id( empty( $css_id ) ? $name : $css_id );
-
-			$html = $this->get_textarea( $name, $css_class, $input_id, $len, $holder, $is_disabled );
+			$html     = $this->get_textarea( $name, $css_class, $input_id, $len, $holder, $is_disabled );
 
 			if ( $dep_id ) {	// Just in case.
 
@@ -1593,7 +1599,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 				foreach ( $el_data as $data_key => $data_value ) {
 
-					$el_attr .= ' data-' . $data_key . '="' . esc_attr( $data_value ) . '"';
+					$el_attr .= ' data-' . esc_attr( $data_key ) . '="' . esc_attr( $data_value ) . '"';
 				}
 
 			} else $el_attr = $el_data;
@@ -1619,9 +1625,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 */
 		public function get_input_multi( $name, $css_class = '', $css_id = '', $show_max = 10, $show_first = 1, $is_disabled = false ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			$html       = '';
@@ -1690,9 +1696,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_mixed_multi( $mixed, $css_class, $css_id, $show_max = 5, $show_first = 1, $is_disabled = false ) {
 
-			if ( empty( $mixed ) ) {
+			if ( empty( $mixed ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			$html       = '';
@@ -1845,8 +1851,11 @@ if ( ! class_exists( 'SucomForm' ) ) {
 									! is_array( $atts[ 'select_options' ] ) ?
 										array() : $atts[ 'select_options' ];
 
-								$select_selected = empty( $atts[ 'select_selected' ] ) ? null : $atts[ 'select_selected' ];
-								$select_default  = empty( $atts[ 'select_default' ] ) ? null : $atts[ 'select_default' ];
+								$select_selected = ( isset( $atts[ 'select_selected' ] ) && '' !== $atts[ 'select_selected' ] ) ?
+									$atts[ 'select_selected' ] : null;
+
+								$select_default = ( isset( $atts[ 'select_default' ] ) && '' !== $atts[ 'select_default' ] ) ?
+									$atts[ 'select_default' ] : null;
 
 								$event_json_var = false;
 
@@ -1910,7 +1919,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 									/*
 									 * Maybe get a selected="selected" string for this option.
 									 */
-									if ( $select_selected !== null ) {
+									if ( null !== $select_selected ) {
 
 										$is_selected_html = selected( $select_selected, $option_value, false );
 
@@ -1918,7 +1927,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 										$is_selected_html = selected( $this->options[ $input_name ], $option_value, false );
 
-									} elseif ( $select_default !== null ) {
+									} elseif ( null !== $select_default ) {
 
 										$is_selected_html = selected( $select_default, $option_value, false );
 
@@ -2051,9 +2060,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		public function get_select_multi( $name, $values = array(), $css_class = '', $css_id = '', $is_assoc = null,
 			$show_max = 5, $show_first = 1, $is_disabled = false, $event_names = array(), $event_args = array() ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			$html       = '';
@@ -2113,9 +2122,9 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 		public function get_textarea_multi( $name, $css_class = '', $css_id = '', $len = 0, $show_max = 5, $show_first = 1, $is_disabled = false ) {
 
-			if ( empty( $name ) ) {
+			if ( empty( $name ) ) {	// Just in case.
 
-				return;	// Just in case.
+				return '';
 			}
 
 			$html       = '';
@@ -2282,20 +2291,16 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 *
 		 *	get_no_td_checkbox()
 		 *	get_no_checkbox()
-		 *	get_no_checkbox_options()
 		 *	get_no_checkbox_comment()
 		 *	get_no_checklist()
 		 *	get_no_checklist_post_types()
 		 *	get_no_checklist_post_tax_user()
 		 *	get_no_columns_post_tax_user()
 		 *	get_no_date_time_timezone()
-		 *	get_no_date_time_tz()
 		 *	get_no_input()
 		 *	get_no_input_clipboard()
-		 *	get_no_input_options()
 		 *	get_no_input_holder()
 		 *	get_no_input_date()
-		 *	get_no_input_date_options()
 		 *	get_no_input_time_dhms()
 		 *	get_no_input_image_crop_area()
 		 *	get_no_input_image_dimensions()
@@ -2304,18 +2309,12 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		 *	get_no_input_value()
 		 *	get_no_select()
 		 *	get_no_select_country()
-		 *	get_no_select_country_options()
 		 *	get_no_select_none()
-		 *	get_no_select_options()
 		 *	get_no_select_time()
 		 *	get_no_select_time_none()
-		 *	get_no_select_time_options()
-		 *	get_no_select_time_options_none()
 		 *	get_no_select_timezone()
 		 *	get_no_textarea()
-		 *	get_no_textarea_options()
 		 *	get_no_textarea_value()
-		 *
 		 */
 		public function get_no_td_checkbox( $name, $comment = '', $extra_css_class = '' ) {
 
@@ -2323,13 +2322,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		}
 
 		public function get_no_checkbox( $name, $css_class = '', $css_id = '', $force = null, $group = null ) {
-
-			return $this->get_checkbox( $name, $css_class, $css_id, $is_disabled = true, $force, $group );
-		}
-
-		public function get_no_checkbox_options( $name, array $opts, $css_class = '', $css_id = '', $group = null ) {
-
-			$force = empty( $opts[ $name ] ) ? 0 : 1;
 
 			return $this->get_checkbox( $name, $css_class, $css_id, $is_disabled = true, $force, $group );
 		}
@@ -2354,20 +2346,12 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $this->get_checklist_post_tax_user( $name_prefix, $css_class, $css_id, $is_disabled = true );
 		}
 
-		public function get_no_columns_post_tax_user( $name_prefix, $css_class = 'column-list', $css_id = '' ) {
+		public function get_no_columns_post_tax_user( $name_prefix = 'plugin', $col_headers = array(), $table_class = 'plugin_list_table_cols' ) {
 
-			return $this->get_columns_post_tax_user( $name_prefix, $css_class, $css_id, $is_disabled = true );
+			return $this->get_columns_post_tax_user( $name_prefix, $col_headers, $table_class, $is_disabled = true );
 		}
 
 		public function get_no_date_time_timezone( $name_prefix = '' ) {
-
-			return $this->get_date_time_timezone( $name_prefix, $media_info = array(), $is_disabled = true );
-		}
-
-		/*
-		 * Deprecated on 2024/08/09.
-		 */
-		public function get_no_date_time_tz( $name_prefix = '' ) {
 
 			return $this->get_date_time_timezone( $name_prefix, $media_info = array(), $is_disabled = true );
 		}
@@ -2425,13 +2409,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $html;
 		}
 
-		public function get_no_input_options( $name, array $opts, $css_class = '', $css_id = '', $holder = '' ) {
-
-			$value = isset( $opts[ $name ] ) ? $opts[ $name ] : '';
-
-			return $this->get_no_input_value( $value, $css_class, $css_id, $holder );
-		}
-
 		public function get_no_input_holder( $holder = '', $css_class = '', $css_id = '' ) {
 
 			return $this->get_no_input_value( $value = '', $css_class, $css_id, $holder );
@@ -2440,13 +2417,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		public function get_no_input_date( $name = '' ) {
 
 			return $this->get_input_date( $name, $css_class = '', $css_id = '', $holder = '', $is_disabled = true );
-		}
-
-		public function get_no_input_date_options( $name, $opts ) {
-
-			$value = isset( $opts[ $name ] ) ? $opts[ $name ] : '';
-
-			return $this->get_no_input_value( $value, 'datepicker', '', 'yyyy-mm-dd' );
 		}
 
 		public function get_no_input_time_dhms() {
@@ -2551,27 +2521,11 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $this->get_select_country( $name, $css_class, $css_id, $is_disabled = true, $selected );
 		}
 
-		public function get_no_select_country_options( $name, array $opts, $css_class = '', $css_id = '' ) {
-
-			$selected = isset( $opts[ $name ] ) ? $opts[ $name ] : false;
-
-			return $this->get_select_country( $name, $css_class, $css_id, $is_disabled = true, $selected );
-		}
-
 		public function get_no_select_none( $name, $values = array(), $css_class = '', $css_id = '', $is_assoc = null,
 			$selected = false, $event_names = array() ) {
 
 			return $this->get_select_none( $name, $values, $css_class, $css_id, $is_assoc,
 				$is_disabled = true, $selected, $event_names );
-		}
-
-		public function get_no_select_options( $name, array $opts, $values = array(), $css_class = '', $css_id = '',
-			$is_assoc = null, $event_names = array(), $event_args = array() ) {
-
-			$selected = isset( $opts[ $name ] ) ? $opts[ $name ] : true;
-
-			return $this->get_select( $name, $values, $css_class, $css_id,
-				$is_assoc, $is_disabled = true, $selected, $event_names, $event_args );
 		}
 
 		public function get_no_select_time( $name, $css_class = '', $css_id = '', $selected = false, $step_mins = 15, $add_none = false ) {
@@ -2595,31 +2549,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 			return $this->get_select_time( $name, $css_class, $css_id, $is_disabled = true, $selected, $step_mins, $add_none = true );
 		}
 
-		public function get_no_select_time_options( $name, array $opts, $css_class = '', $css_id = '', $step_mins = 15, $add_none = false ) {
-
-			$selected = isset( $opts[ $name ] ) ? $opts[ $name ] : true;
-
-			return $this->get_select_time( $name, $css_class, $css_id, $is_disabled = true, $selected, $step_mins, $add_none );
-		}
-
-		public function get_no_select_time_options_none( $name, array $opts, $css_class = '', $css_id = '', $step_mins = 15 ) {
-
-			/*
-			 * Set 'none' as the default if no default is defined.
-			 */
-			if ( ! empty( $name ) ) {
-
-				if ( ! $this->in_defaults( $name ) ) {
-
-					$this->defaults[ $name ] = 'none';
-				}
-			}
-
-			$selected = isset( $opts[ $name ] ) ? $opts[ $name ] : true;
-
-			return $this->get_select_time( $name, $css_class, $css_id, $is_disabled = true, $selected, $step_mins, $add_none = true );
-		}
-
 		public function get_no_select_timezone( $name, $css_class = '', $css_id = '', $selected = false ) {
 
 			/*
@@ -2631,13 +2560,6 @@ if ( ! class_exists( 'SucomForm' ) ) {
 		public function get_no_textarea( $name, $css_class = '', $css_id = '', $len = 0, $holder = '' ) {
 
 			return $this->get_textarea( $name, $css_class, $css_id, $len, $holder, $is_disabled = true );
-		}
-
-		public function get_no_textarea_options( $name, array $opts, $css_class = '', $css_id = '', $len = 0, $holder = '' ) {
-
-			$value = isset( $opts[ $name ] ) ? $opts[ $name ] : '';
-
-			return $this->get_no_textarea_value( $value, $css_class, $css_id, $len, $holder );
 		}
 
 		public function get_no_textarea_value( $value = '', $css_class = '', $css_id = '', $len = 0, $holder = '' ) {
@@ -2853,29 +2775,32 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 			list( $name_prefix, $name_suffix ) = $this->split_name_locale( $name_prefix );
 
-			$name = $name_prefix . '_url' . $name_suffix;
+			$url_name      = $name_prefix . '_url' . $name_suffix;
+			$primary_name  = $primary_suffix ? $name_prefix . '_' . $primary_suffix . $name_suffix : '';
+			$primary_value = $primary_name ? $this->get_options_locale( $primary_name ) : '';
 
-			$primary_name  = $name_prefix . '_' . $primary_suffix . $name_suffix;
-			$primary_value = $this->get_options_locale( $primary_name );
-
+			/*
+			 * We can only have an image ID *or* an image URL - not both. If we have an image ID in $primary_name, then
+			 * set the URL value in $url_name to an empty string and disable the option.
+			 */
 			if ( ! empty( $primary_value ) ) {
 
-				$this->options[ $name ] = '';
+				$this->options[ $url_name ] = '';
 
 				$is_disabled = true;
 			}
 
 			$html        = '';
-			$holder      = $this->get_placeholder_sanitized( $name, $holder );
-			$value       = $this->in_options( $name ) ? $this->options[ $name ] : '';
+			$holder      = $this->get_placeholder_sanitized( $url_name, $holder );
+			$value       = $this->in_options( $url_name ) ? $this->options[ $url_name ] : '';
 			$input_class = SucomUtil::sanitize_css_class( $css_class = 'wide' );
-			$input_id    = SucomUtil::sanitize_css_id( $name );
+			$input_id    = SucomUtil::sanitize_css_id( $url_name );
 
-			$html .= '<input type="text" name="' . esc_attr( $this->opts_name . '[' . $name . ']' ) . '"';
+			$html .= '<input type="text" name="' . esc_attr( $this->opts_name . '[' . $url_name . ']' ) . '"';
 			$html .= $is_disabled ? ' disabled="disabled"' : '';
 			$html .= empty( $input_class ) ? '' : ' class="' . $input_class . '"';	// Already sanitized.
 			$html .= empty( $input_id ) ? '' : ' id="text_' . $input_id . '"';	// Already sanitized.
-			$html .= $this->get_placeholder_attrs( $type = 'input', $holder, $name );
+			$html .= $this->get_placeholder_attrs( $type = 'input', $holder, $url_name );
 			$html .= ' value="' . esc_attr( $value ) . '" />' . "\n";
 
 			return $html;
@@ -3047,7 +2972,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 
 					if ( ! empty( $script_url ) ) {
 
-						$html .= '<script src="' . $script_url . '" async></script>' . "\n";
+						$html .= '<script src="' . esc_url( $script_url ) . '" async></script>' . "\n";
 
 					} else $html .= '<script>' . "\n" . $script_js . '</script>' . "\n";
 
