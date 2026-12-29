@@ -11,16 +11,17 @@ function sucomEditorUnchanged( pluginId, adminPageL10n ) {
 
 	if ( 'undefined' === typeof wp.data ) return;	// Just in case.
 
-	var cfg = window[ adminPageL10n ];
+	var cfg         = window[ adminPageL10n ] || {};
+	var ajaxActions = cfg._ajax_actions || {};
 
-	if ( ! cfg[ '_ajax_actions' ][ 'metabox_postboxes' ] ) {
+	if ( ! ajaxActions.metabox_postboxes ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions metabox_postboxes' );
+		console.error( 'sucomEditorUnchanged: missing _ajax_actions metabox_postboxes' );
 
 		return;
 	}
 
-	for ( var postbox_id in cfg[ '_ajax_actions' ][ 'metabox_postboxes' ] ) {
+	for ( var postbox_id in ajaxActions.metabox_postboxes ) {
 
 		sucomDisableUnchanged( '#' + postbox_id );
 	}
@@ -28,36 +29,47 @@ function sucomEditorUnchanged( pluginId, adminPageL10n ) {
 
 function sucomEditorPostbox( pluginId, adminPageL10n, postId ) {
 
-	if ( 'undefined' === typeof wp.data ) return;	// Just in case.
+	if ( 'undefined' === typeof wp.data ) {
+	
+		return;	// Just in case.
+	}
 
-	if ( 'undefined' === typeof postId ) postId = wp.data.select( 'core/editor' ).getCurrentPostId;
+	if ( 'undefined' === typeof postId ) {
+	
+		postId = wp.data.select( 'core/editor' ).getCurrentPostId();
 
-	var cfg = window[ adminPageL10n ];
+	} else if ( 'function' === typeof postId ) {
 
-	if ( ! cfg[ '_ajax_nonce' ] ) {
+		postId = postId();
+	}
 
-		console.error( arguments.callee.name + ': missing _ajax_nonce' );
+	var cfg         = window[ adminPageL10n ] || {};
+	var ajaxActions = cfg._ajax_actions || {};
+
+	if ( ! cfg._ajax_nonce ) {
+
+		console.error( 'sucomEditorPostbox: missing _ajax_nonce' );
 
 		return;
 
-	} else if ( ! cfg[ '_ajax_actions' ][ 'metabox_postboxes' ] ) {
+	} else if ( ! ajaxActions.metabox_postboxes ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions metabox_postboxes' );
+		console.error( 'sucomEditorPostbox: missing _ajax_actions metabox_postboxes' );
 
 		return;
 	}
 
-	for ( var postbox_id in cfg[ '_ajax_actions' ][ 'metabox_postboxes' ] ) {
+	for ( var postbox_id in ajaxActions.metabox_postboxes ) {
 
 		/*
 		 * Sanitize the ajax action filter name.
 		 */
-		var ajax_action_update_postbox = sucomSanitizeHookname( cfg[ '_ajax_actions' ][ 'metabox_postboxes' ][ postbox_id ] );
+		var ajax_action_update_postbox = sucomSanitizeHookname( ajaxActions.metabox_postboxes[ postbox_id ] );
 
 		var ajaxData = {
 			action: ajax_action_update_postbox,
 			post_id: postId,
-			_ajax_nonce: cfg[ '_ajax_nonce' ],
+			_ajax_nonce: cfg._ajax_nonce,
 		}
 
 		jQuery.post( ajaxurl, ajaxData, function( html ) {
@@ -82,25 +94,26 @@ function sucomBlockEditorNotices( pluginId, adminPageL10n ) {
 
 	var createNotice  = wp.data.dispatch( 'core/notices' ).createNotice;
 	var removeNotice  = wp.data.dispatch( 'core/notices' ).removeNotice;
-	var cfg           = window[ adminPageL10n ];
+	var cfg           = window[ adminPageL10n ] || {};
+	var ajaxActions   = cfg._ajax_actions || {};
 
-	if ( ! cfg[ '_ajax_nonce' ] ) {
+	if ( ! cfg._ajax_nonce ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_nonce' );
+		console.error( 'sucomBlockEditorNotices: missing _ajax_nonce' );
 
 		return;
 
-	} else if ( ! cfg[ '_ajax_actions' ][ 'get_notices_json' ] ) {
+	} else if ( ! ajaxActions.get_notices_json ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions get_notices_json' );
+		console.error( 'sucomBlockEditorNotices: missing _ajax_actions get_notices_json' );
 
 		return;
 	}
 
 	var ajaxData = {
-		action: cfg[ '_ajax_actions' ][ 'get_notices_json' ],
+		action: ajaxActions.get_notices_json,
 		context: 'block_editor',
-		_ajax_nonce: cfg[ '_ajax_nonce' ],
+		_ajax_nonce: cfg._ajax_nonce,
 		_exclude_types: cfg[ '_toolbar_notice_types' ],	// Exclude the toolbar notice types.
 	}
 
@@ -190,17 +203,18 @@ function sucomBlockEditorNotices( pluginId, adminPageL10n ) {
 
 function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
-	var cfg = window[ adminPageL10n ];
+	var cfg         = window[ adminPageL10n ] || {};
+	var ajaxActions = cfg._ajax_actions || {};
 
-	if ( ! cfg[ '_ajax_nonce' ] ) {
+	if ( ! cfg._ajax_nonce ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_nonce' );
+		console.error( 'sucomToolbarNotices: missing _ajax_nonce' );
 
 		return;
 
-	} else if ( ! cfg[ '_ajax_actions' ][ 'get_notices_json' ] ) {
+	} else if ( ! ajaxActions.get_notices_json ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions get_notices_json' );
+		console.error( 'sucomToolbarNotices: missing _ajax_actions get_notices_json' );
 
 		return;
 
@@ -214,9 +228,9 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 	var counterId = '#' + pluginId + '-toolbar-notices-count';
 	var menuItem  = jQuery( menuId );
 	var ajaxData  = {
-		action: cfg[ '_ajax_actions' ][ 'get_notices_json' ],
+		action: ajaxActions.get_notices_json,
 		context: 'toolbar_notices',
-		_ajax_nonce: cfg[ '_ajax_nonce' ],
+		_ajax_nonce: cfg._ajax_nonce,
 		_notice_types: cfg[ '_toolbar_notice_types' ],
 	}
 
@@ -230,6 +244,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 		var noticeStatus     = '';
 		var noticeTotalCount = 0;
 		var noticeTypeCount  = {};
+		var noticeTime       = -1;
 		var noticeTimeouts   = cfg[ '_toolbar_notice_timeout' ];
 		var noNoticesHtml    = cfg[ '_no_notices_html' ];
 		var copyNoticesHtml  = cfg[ '_copy_notices_html' ];
@@ -287,9 +302,6 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 		if ( noticeTotalCount ) {
 
-			var noticeStatus = '';
-			var noticeTime   = -1;
-
 			if ( noticeTypeCount[ 'err' ] )       { noticeStatus = 'error';   noticeTime = noticeTimeouts[ 'err' ]; }
 			else if ( noticeTypeCount[ 'warn' ] ) { noticeStatus = 'warning'; noticeTime = noticeTimeouts[ 'warn' ]; }
 			else if ( noticeTypeCount[ 'inf' ] )  { noticeStatus = 'info';    noticeTime = noticeTimeouts[ 'inf' ]; }
@@ -310,7 +322,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 				menuItem.addClass( 'show-timeout' );
 
-				jQuery( document ).on( 'click', function( event ) {
+				jQuery( document ).on( 'click', function onDocClick( event ) {
 
 					/*
 					 * Remove the 'show-timeout' class if we're clicking anywhere outside the notices menu.
@@ -319,7 +331,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 						menuItem.removeClass( 'show-timeout' );
 
-						jQuery( document ).off( 'click', arguments.callee );
+						jQuery( document ).off( 'click', onDocClick );
 					}
 				} );
 
@@ -333,7 +345,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 				menuItem.addClass( 'hover' );
 
-				jQuery( document ).on( 'click', function( event ) {
+				jQuery( document ).on( 'click', function onDocClick( event ) {
 
 					/*
 					 * Remove the 'hover' class if we're clicking anywhere outside the notices menu.
@@ -342,7 +354,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 						menuItem.removeClass( 'hover' );
 
-						jQuery( document ).off( 'click', arguments.callee );
+						jQuery( document ).off( 'click', onDocClick );
 					}
 				} );
 			}
@@ -352,19 +364,32 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 
 function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 
-	if ( 'undefined' === typeof postId ) postId = wp.data.select( 'core/editor' ).getCurrentPostId;
+	if ( 'undefined' === typeof wp.data ) {
+	
+		return;	// Just in case.
+	}
 
-	var cfg = window[ adminPageL10n ];
+	if ( 'undefined' === typeof postId ) {
+	
+		postId = wp.data.select( 'core/editor' ).getCurrentPostId();
 
-	if ( ! cfg[ '_ajax_nonce' ] ) {
+	} else if ( 'function' === typeof postId ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_nonce' );
+		postId = postId();
+	}
+
+	var cfg         = window[ adminPageL10n ] || {};
+	var ajaxActions = cfg._ajax_actions || {};
+
+	if ( ! cfg._ajax_nonce ) {
+
+		console.error( 'sucomToolbarValidators: missing _ajax_nonce' );
 
 		return;
 
-	} else if ( ! cfg[ '_ajax_actions' ][ 'get_validate_submenu' ] ) {
+	} else if ( ! ajaxActions.get_validate_submenu ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions get_validate_submenu' );
+		console.error( 'sucomToolbarValidators: missing _ajax_actions get_validate_submenu' );
 
 		return;
 	}
@@ -372,9 +397,9 @@ function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 	var subMenuId = '#wp-admin-bar-' + pluginId + '-validate ul.ab-submenu';
 
 	var ajaxData = {
-		action: cfg[ '_ajax_actions' ][ 'get_validate_submenu' ],
+		action: ajaxActions.get_validate_submenu,
 		post_id: postId,
-		_ajax_nonce: cfg[ '_ajax_nonce' ],
+		_ajax_nonce: cfg._ajax_nonce,
 	}
 
 	jQuery.post( ajaxurl, ajaxData, function( html ) {
@@ -391,28 +416,28 @@ function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 
 function sucomDeleteMeta( metaType, objId, metaKey, adminPageL10n ) {
 
-	var cfg = window[ adminPageL10n ];
-
+	var cfg          = window[ adminPageL10n ] || {};
+	var ajaxActions  = cfg._ajax_actions || {};
 	var delActionKey = 'delete_' + metaType + '_meta';
 
-	if ( ! cfg[ '_ajax_nonce' ] ) {
+	if ( ! cfg._ajax_nonce ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_nonce' );
+		console.error( 'sucomDeleteMeta: missing _ajax_nonce' );
 
 		return;
 
-	} else if ( ! cfg[ '_ajax_actions' ][ delActionKey ] ) {
+	} else if ( ! ajaxActions[ delActionKey ] ) {
 
-		console.error( arguments.callee.name + ': missing _ajax_actions ' + delActionKey );
+		console.error( 'sucomDeleteMeta: missing _ajax_actions ' + delActionKey );
 
 		return;
 	}
 
 	var ajaxData = {
-		action: cfg[ '_ajax_actions' ][ delActionKey ],
+		action: ajaxActions[ delActionKey ],
 		obj_id: objId,
 		meta_key: metaKey,
-		_ajax_nonce: cfg[ '_ajax_nonce' ],
+		_ajax_nonce: cfg._ajax_nonce,
 	}
 
 	jQuery.post( ajaxurl, ajaxData, function( table_row_id ) {
@@ -434,25 +459,20 @@ function sucomDeleteMeta( metaType, objId, metaKey, adminPageL10n ) {
 
 function sucomCopyById( cssId, adminPageL10n ) {
 
-	var cfg = window[ adminPageL10n ];
+	var cfg = window[ adminPageL10n ] || {};
 
-	if ( ! cfg[ '_copy_clipboard_transl' ] ) {
+	if ( ! cfg._copy_clipboard_transl ) {
 
-		console.error( arguments.callee.name + ': missing _copy_clipboard_transl' );
+		console.error( 'sucomCopyById: missing _copy_clipboard_transl' );
 
 		return;
 	}
 
 	try {
 
-		var copyClipboardTransl = cfg[ '_copy_clipboard_transl' ];
-
-		var elem = document.getElementById( cssId );
-
-		/*
-		 * Check for input field value first, then container content.
-		 */
-		var elemVal = elem.value;
+		var copyClipboardTransl = cfg._copy_clipboard_transl;
+		var elem                = document.getElementById( cssId );
+		var elemVal             = elem.value;	// Check for input field value first, then container content.
 
 		if ( 'undefined' === typeof elemVal ) {
 
@@ -566,11 +586,13 @@ function sucomTextLen( containerId, adminPageL10n ) {
 		}
 	}
 
-	var container = jQuery( '#' + containerId );
-	var text_len  = sucomTextLenClean( container.val() ).length;
-	var max_len   = Number( container.attr( 'maxLength' ) );
-	var warn_len  = Number( container.attr( 'warnLength' ) );
-	var min_len   = Number( container.attr( 'minLength' ) );
+	var container  = jQuery( '#' + containerId );
+	var text_len   = sucomTextLenClean( container.val() ).length;
+	var max_len    = Number( container.attr( 'maxLength' ) );
+	var warn_len   = Number( container.attr( 'warnLength' ) );
+	var min_len    = Number( container.attr( 'minLength' ) );
+	var msg_transl = '';
+	var css_class  = '';
 
 	if ( ! text_len ) {
 
@@ -685,12 +707,12 @@ function sucomTextLen( containerId, adminPageL10n ) {
 
 function sucomTextLenReset( containerId ) {
 
-	jQuery( '#' + containerId + '-text-len-wrapper' ).html( '' )
+	jQuery( '#' + containerId + '-text-len-wrapper' ).html( '' );
 }
 
 function sucomTextLenClean( str ) {
 
-	if ( 'undefined' === typeof str || ! str.length ) {
+	if ( ! str || 'undefined' === typeof str || ! str.length ) {
 
 		return '';
 	}
@@ -698,7 +720,7 @@ function sucomTextLenClean( str ) {
 	try {
 
 		str = str.replace( /<\/?[^>]+>/g, '' );
-		str = str.replace( /\[(.+?)\](.+?\[\/\\1\])?/, '' )
+		str = str.replace( /\[(.+?)\](.+?\[\/\\1\])?/, '' );
 
 	} catch( err ) {}
 

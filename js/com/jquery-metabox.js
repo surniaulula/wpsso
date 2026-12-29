@@ -425,7 +425,7 @@ function sucomColorChanged( e, ui ) {
 	//var name  = el.attr( 'name' );
 	//var value = ui.color.toString();
 
-	sucomMarkChanged( e, el )
+	sucomMarkChanged( e, el );
 }
 
 /*

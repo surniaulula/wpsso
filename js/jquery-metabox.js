@@ -41,7 +41,7 @@ function wpssoInitMetabox( container_id, doing_ajax ) {
 	/*
 	 * The sucomInitMetabox() function is located in the 'sucom-metabox' script located in js/com/jquery-metabox.js.
 	 */
-	sucomInitMetabox( container_id, doing_ajax);
+	sucomInitMetabox( container_id, doing_ajax );
 }
 
 /*
@@ -49,13 +49,19 @@ function wpssoInitMetabox( container_id, doing_ajax ) {
  */
 function wpssoOgSchemaType() {
 
-	//var pluginId      = 'wpsso';
 	var adminPageL10n = 'wpssoAdminPageL10n';
-	var cfg           = window[ adminPageL10n ];
+	var cfg           = window[ adminPageL10n ] || {};
+	var ajaxActions   = cfg._ajax_actions || {};
 
-	if ( ! cfg[ '_ajax_actions' ][ 'schema_type_og_type' ] ) {
+	if ( ! cfg._ajax_nonce ) {
+		
+		console.error( 'wpssoOgSchemaType: missing _ajax_nonce' );
 
-		console.error( arguments.callee.name + ': missing _ajax_actions schema_type_og_type' );
+		return;
+
+	} else if ( ! ajaxActions.schema_type_og_type ) {
+
+		console.error( 'wpssoOgSchemaType: missing _ajax_actions schema_type_og_type' );
 
 		return;
 	}
@@ -64,10 +70,10 @@ function wpssoOgSchemaType() {
 	var schema_type_val    = select_schema_type.val();
 
 	var ajaxData = {
-		action: cfg[ '_ajax_actions' ][ 'schema_type_og_type' ],	// Returns schema_og_type_val.
+		action: ajaxActions.schema_type_og_type,	// Returns schema_og_type_val.
 		schema_type: schema_type_val,
-		_ajax_nonce: cfg[ '_ajax_nonce' ],
-	}
+		_ajax_nonce: cfg._ajax_nonce,
+	};
 
 	jQuery.post( ajaxurl, ajaxData, function( schema_og_type_val ) {
 
@@ -77,7 +83,7 @@ function wpssoOgSchemaType() {
 		var og_type_val     = select_og_type.val();
 		var def_og_type_val = select_og_type.data( 'default-value' );
 
-		if ( og_type_linked.length ) {
+		if ( og_type_linked && og_type_linked.length ) {
 
 			jQuery( og_type_linked ).remove();
 		}
@@ -88,14 +94,14 @@ function wpssoOgSchemaType() {
 		 */
 		if ( schema_og_type_val ) {	// Can be false.
 
-			var schema_type_label = cfg[ '_option_labels' ][ 'schema_type' ];
-			var linked_to_label   = cfg[ '_linked_to_transl' ].formatUnicorn( schema_type_label );
+			var schema_type_label = cfg._option_labels.schema_type;
+			var linked_to_label   = cfg._linked_to_transl.formatUnicorn( schema_type_label );
 
 			select_og_type.after( '<div id="og_type_linked" class="dashicons dashicons-admin-links linked_to_label" title="' + linked_to_label + '"></div>' );
 
 			if ( schema_og_type_val !== og_type_val ) {
 
-				og_type_option.removeAttr( 'selected' ).filter( '[value=' + schema_og_type_val + ']' ).attr( 'selected', true )
+				og_type_option.prop( 'selected', false ).filter( '[value="' + CSS.escape( String( schema_og_type_val ) ) + '"]' ).prop( 'selected', true );
 
 				select_og_type.trigger( 'sucom_load_json' ).val( schema_og_type_val ).trigger( 'change' );
 			}
@@ -106,9 +112,9 @@ function wpssoOgSchemaType() {
 		 * If we don't have an associated Open Graph type for this Schema type, then if previously disabled, reenable and
 		 * set to the default value.
 		 */
-		} else if ( og_type_linked.length ) {
+		} else if ( og_type_linked && og_type_linked.length ) {
 
-			if ( def_og_type_val.length ) {
+			if ( def_og_type_val && def_og_type_val.length ) {
 
 				if ( def_og_type_val !== og_type_val ) {
 

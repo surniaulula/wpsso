@@ -1,5 +1,5 @@
 
-jQuery( document ).bind( 'sucom_init_metabox', function( event, container_id, doing_ajax ) {
+jQuery( document ).on( 'sucom_init_metabox', function( event, container_id, doing_ajax ) {
 
 	sucomInitAdminMedia( container_id, doing_ajax );
 } );
@@ -40,13 +40,16 @@ function sucomMaybeShowUpload( t, e ) {
 	var img_id_css_id = jQuery( t ).attr( 'data-img-id-css-id' );
 	var upload_css_id = jQuery( t ).attr( 'data-upload-css-id' );
 
-	if ( 'wp' === img_lib_value ) {
+	if ( upload_css_id ) {
 
-		jQuery( '#' + upload_css_id ).show();
+		if ( 'wp' === img_lib_value ) {
 
-	} else {
+			jQuery( '#' + upload_css_id ).show();
 
-		jQuery( '#' + upload_css_id ).hide();
+		} else {
+
+			jQuery( '#' + upload_css_id ).hide();
+		}
 	}
 
 	if ( img_id_css_id ) {
@@ -86,7 +89,7 @@ function sucomShowLibraryImage( t, e ) {
 
 	var img_lib_value = jQuery( '#' + img_lib_css_id ).val();
 
-	if ( 'wp' === img_lib_value && !isNaN( img_id_thumb ) ) {
+	if ( 'wp' === img_lib_value && ! isNaN( img_id_thumb ) ) {
 
 		if ( img_url_css_id ) {
 
@@ -101,11 +104,11 @@ function sucomShowLibraryImage( t, e ) {
 			}
 		}
 
-		var q = new wp.media.model.Attachment.get( img_id_thumb );
+		var q = wp.media.model.Attachment.get( img_id_thumb );
 
 		q.fetch( { success:function( ret ) {
 
-			if ( typeof ret.attributes.sizes.thumbnail.url !== 'undefined' ) {
+			if ( ret.attributes && ret.attributes.sizes && ret.attributes.sizes.thumbnail && ret.attributes.sizes.thumbnail.url ) {
 
 				var thumbnail = ret.attributes.sizes.thumbnail;
 
@@ -123,7 +126,7 @@ function sucomShowLibraryImage( t, e ) {
 						img_html += ' height="' + thumbnail.height + '"';
 					}
 
-					img_html += '/>';
+					img_html += ' />';
 
 					preview_container.html( img_html );
 				}
@@ -154,7 +157,7 @@ function sucomSelectLibraryImage( t, e ) {
 
 		var img_id = jQuery( t ).attr( 'data-wp-img-id' );
 
-		if ( img_id && !isNaN( img_id ) ) {
+		if ( img_id && ! isNaN( img_id ) ) {
 
 			var selection  = window.sucom_image_upload_media.state().get( 'selection' );
 			var attachment = wp.media.attachment( img_id );
@@ -162,7 +165,7 @@ function sucomSelectLibraryImage( t, e ) {
 			selection.add( attachment ? [ attachment ] : [] );
 		}
 
-		jQuery( '.media-modal', t.el ).find( '#media-search-input' ).focus();
+		jQuery( '.media-modal' ).find( '#media-search-input' ).trigger( 'focus' );
 	} );
 
 	window.sucom_image_upload_media.on( 'select', function() {
@@ -191,4 +194,4 @@ function sucomSelectLibraryImage( t, e ) {
 	} );
 
 	window.sucom_image_upload_media.open();
-};
+}

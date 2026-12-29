@@ -3,10 +3,10 @@ const wpssoBlockEditor = ( function(){
 
 	const pluginId          = 'wpsso';
 	const adminPageL10n     = 'wpssoAdminPageL10n';
-	const postId            = wp.data.select( 'core/editor' ).getCurrentPostId;
+	const getCurrentPostId  = wp.data.select( 'core/editor' ).getCurrentPostId;
 	const isSavingMetaBoxes = wp.data.select( 'core/edit-post' ).isSavingMetaBoxes;
 
-	var wasSavingMb = false;
+	var wasSavingCheck = false;
 
 	sucomBlockEditorNotices( pluginId, adminPageL10n );	// Update the notices on startup.
 
@@ -14,23 +14,23 @@ const wpssoBlockEditor = ( function(){
 
 		refreshPostbox: function(){	// Called by wp.data.subscribe().
 
-			var isSavingMb = isSavingMetaBoxes();	// Check if saving metaboxes.
+			var isSavingCheck = isSavingMetaBoxes();	// Check if saving metaboxes.
 
-			if ( isSavingMb && ! wasSavingMb ) {	// Check if starting to save metaboxes.
+			if ( isSavingCheck && ! wasSavingCheck ) {	// Check if starting to save metaboxes.
 
 				sucomEditorUnchanged( pluginId, adminPageL10n );	// Disable unchanged fields in 'table.sucom-settings'.
 			}
 
-			if ( wasSavingMb && ! isSavingMb ) {	// Check if done saving metaboxes.
+			if ( wasSavingCheck && ! isSavingCheck ) {	// Check if done saving metaboxes.
 
-				sucomEditorPostbox( pluginId, adminPageL10n, postId );	// Refresh our metabox(es).
+				var postId = getCurrentPostId();
 
-				sucomBlockEditorNotices( pluginId, adminPageL10n );	// Refresh the block editor and toolbar notices.
-
+				sucomEditorPostbox( pluginId, adminPageL10n, postId );		// Refresh our metabox(es).
+				sucomBlockEditorNotices( pluginId, adminPageL10n );		// Refresh the block editor and toolbar notices.
 				sucomToolbarValidators( pluginId, adminPageL10n, postId );	// Refresh the toolbar validators.
 			}
 
-			wasSavingMb = isSavingMb;
+			wasSavingCheck = isSavingCheck;
 		},
 	}
 })();
