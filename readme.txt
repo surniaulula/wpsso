@@ -271,6 +271,22 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.8-dev.1 (2026/12/29)**
+
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.2).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.7 (2026/12/28)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
@@ -485,29 +501,33 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
+= 22.10.8-dev.1 =
+
+(2026/12/29) v22.10.0 code review (cont.): None.
+
 = 22.10.7 =
 
-(2026/12/28) Version 22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
+(2026/12/28) v22.10.0 code review (cont.): Fixed a few minor bugs in the `SucomForm` input methods.
 
 = 22.10.5 =
 
-(2026/12/26) Version 22.10.0 code review (cont.): Updated SucomBFO hook-output checking with Closure/__invoke naming and lookup-map cleanup.
+(2026/12/26) v22.10.0 code review (cont.): Updated SucomBFO hook-output checking with Closure/__invoke naming and lookup-map cleanup.
 
 = 22.10.4 =
 
-(2026/12/25) Version 22.10.0 code review (cont.): Added capability check/sanitation for settings export/imports and settings/post/term/user page actions.
+(2026/12/25) v22.10.0 code review (cont.): Added capability check/sanitation for settings export/imports and settings/post/term/user page actions.
 
 = 22.10.3 =
 
-(2026/12/24) Version 22.10.0 code review (cont.): Refactored and improved methods to get user names/IDs and validate user capabilities.
+(2026/12/24) v22.10.0 code review (cont.): Refactored and improved methods to get user names/IDs and validate user capabilities.
 
 = 22.10.2 =
 
-(2026/12/23) Version 22.10.0 code review (cont.): Checks for empty IDs when getting options. URL sanitation when returning URLs in the `WpssoUtil` class. Checks for empty IDs when validating capabilities.
+(2026/12/23) v22.10.0 code review (cont.): Checks for empty IDs when getting options. URL sanitation when returning URLs in the `WpssoUtil` class. Checks for empty IDs when validating capabilities.
 
 = 22.10.1 =
 
-(2026/12/22) Version 22.10.0 code review (cont.): Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
+(2026/12/22) v22.10.0 code review (cont.): Updated instantiation syntax for PHP 7/8+. Deprecated several `SucomForm` and `WpssoUser` methods.
 
 = 22.9.0 =
 
