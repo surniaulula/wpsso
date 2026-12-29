@@ -57,7 +57,7 @@ if ( ! class_exists( 'WpssoErrorException' ) ) {
 			}
 
 			if ( $this->p->notice->enabled ) {
-			
+
 				$this->p->notice->err( $errstr );
 			}
 		}

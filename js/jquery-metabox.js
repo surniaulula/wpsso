@@ -54,7 +54,7 @@ function wpssoOgSchemaType() {
 	var ajaxActions   = cfg._ajax_actions || {};
 
 	if ( ! cfg._ajax_nonce ) {
-		
+
 		console.error( 'wpssoOgSchemaType: missing _ajax_nonce' );
 
 		return;

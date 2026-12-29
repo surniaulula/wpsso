@@ -30,12 +30,12 @@ function sucomEditorUnchanged( pluginId, adminPageL10n ) {
 function sucomEditorPostbox( pluginId, adminPageL10n, postId ) {
 
 	if ( 'undefined' === typeof wp.data ) {
-	
+
 		return;	// Just in case.
 	}
 
 	if ( 'undefined' === typeof postId ) {
-	
+
 		postId = wp.data.select( 'core/editor' ).getCurrentPostId();
 
 	} else if ( 'function' === typeof postId ) {
@@ -365,12 +365,12 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 
 	if ( 'undefined' === typeof wp.data ) {
-	
+
 		return;	// Just in case.
 	}
 
 	if ( 'undefined' === typeof postId ) {
-	
+
 		postId = wp.data.select( 'core/editor' ).getCurrentPostId();
 
 	} else if ( 'function' === typeof postId ) {

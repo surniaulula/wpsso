@@ -409,7 +409,7 @@ if ( ! class_exists( 'SucomForm' ) ) {
 				$input_checked = checked( $this->defaults[ $name ], 1, false );
 
 			} else {
-			
+
 				$input_checked = '';
 			}
 
@@ -1031,11 +1031,11 @@ if ( ! class_exists( 'SucomForm' ) ) {
 				if ( ! isset( $values[ $this->defaults[ $name ] ] ) ) {
 
 					if ( $is_assoc ) { 
-					
+
 						$values[ $this->defaults[ $name ] ] = $this->defaults[ $name ];
-					
+
 					} else {
-					
+
 						$values[] = $this->defaults[ $name ];
 					}
 				}

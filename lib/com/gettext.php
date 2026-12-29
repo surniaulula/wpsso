@@ -34,7 +34,7 @@ if ( ! class_exists( 'SucomGetText' ) ) {
 		}
 
 		public static function echo_x( $str, $context, $text_domain ) {
-			
+
 			echo sprintf( '_x( \'%s\', \'%s\', \'%s\' );', self::esc( $str ), self::esc( $context ), self::esc( $text_domain ) ) . "\n";
 		}
 

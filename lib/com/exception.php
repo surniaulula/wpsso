@@ -238,7 +238,7 @@ if ( ! class_exists( 'SucomErrorException' ) ) {
 				}
 
 			} else {
-			
+
 				header( 'HTTP/1.0 ' . $errcode );
 			}
 
