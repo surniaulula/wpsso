@@ -277,7 +277,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 * **New Features**
 	* None.
 * **Improvements**
-	* None.
+	* Updated jQuery code for future jQuery v4 compatibility.
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -503,7 +503,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 = 22.10.8-dev.1 =
 
-(2026/12/29) v22.10.0 code review (cont.): None.
+(2026/12/29) v22.10.0 code review (cont.): Updated jQuery code for future jQuery v4 compatibility.
 
 = 22.10.7 =
 
