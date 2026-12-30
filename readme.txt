@@ -11,7 +11,7 @@ Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
-WC Tested Up To: 11.4.1
+WC Tested Up To: 11.4.2
 Stable Tag: 22.10.7
 
 Present your content at its best for social sites and search results, no matter how URLs are shared, reshared, messaged, posted, embedded, or crawled.
@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.8-dev.1 (2026/12/29)**
+**Version 22.10.8-dev.2 (2026/12/30)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
 
@@ -502,9 +502,9 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.8-dev.1 =
+= 22.10.8-dev.2 =
 
-(2026/12/29) v22.10.0 code review (cont.): Updated jQuery code for future jQuery v4 compatibility.
+(2026/12/30) v22.10.0 code review (cont.): Updated jQuery code for future jQuery v4 compatibility.
 
 = 22.10.7 =
 
