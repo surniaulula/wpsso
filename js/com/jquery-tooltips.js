@@ -1,10 +1,15 @@
 
-jQuery( document ).bind( 'sucom_init_metabox', function( event, container_id, doing_ajax ) {
+jQuery( document ).on( 'sucom_init_metabox', function( event, container_id, doing_ajax ) {
 
 	sucomInitToolTips( container_id, doing_ajax );
 } );
 
 function sucomInitToolTips( container_id, doing_ajax ) {
+
+	if ( 'function' !== typeof jQuery.fn.qtip ) {
+
+		return;
+	}
 
 	var table_id = 'table.sucom-settings';
 
@@ -19,7 +24,7 @@ function sucomInitToolTips( container_id, doing_ajax ) {
 	if ( ! tableTooltips.length ) {
 
 		tableTooltips = jQuery( table_id + ' .sucom-tooltip' );
-		qtipCorner = 'bottom left';
+		qtipCorner    = 'bottom left';
 	}
 
 	tableTooltips.qtip( {

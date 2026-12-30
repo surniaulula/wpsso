@@ -134,7 +134,7 @@ function sucomSelectLoadJson( select_id, json_name ) {
 	var default_value   = container.data( 'default-value' );
 	var default_text    = container.data( 'default-text' );
 	var selected_val    = container.val();
-	var select_opt_html = ''
+	var select_opt_html = '';
 
 	/*
 	 * json_encode() cannot encode an associative array - only an object or a standard numerically indexed array - and the
@@ -144,7 +144,7 @@ function sucomSelectLoadJson( select_id, json_name ) {
 	 */
 	jQuery.each( window[ json_name + '_keys' ], function ( index, option_value ) {
 
-		label_transl = window[ json_name + '_vals' ][ index ];
+		var label_transl = window[ json_name + '_vals' ][ index ];
 
 		if ( 'string' === typeof option_value && option_value.indexOf( ':optgroup-' ) > 0 ) {
 
@@ -283,9 +283,10 @@ function sucomScrollIntoView( container_id ) {
 	var block_editor_content = jQuery( 'div.interface-interface-skeleton__content' );	// Page might be a block editor container.
 	var toolbar_offset       = wpbody_content.offset().top;	// Just under the admin toolbar.
 	var footer_offset        = 0;
+	var scroll_container     = 0;
+	var scroll_offset        = 0;
 	var viewport             = {};
        	var bounds               = {};
-	var scroll_offset        = 0;
 
 	viewport.top    = jQuery( window ).scrollTop();
 	viewport.bottom = viewport.top + jQuery( window ).height();
@@ -301,9 +302,9 @@ function sucomScrollIntoView( container_id ) {
 	if ( block_editor_content.length ) {	// This is a block editor page.
 
 		var editor_top    = jQuery( 'div.edit-post-visual-editor' ).offset().top;	// Block editor section.
-		var footer_offset = jQuery( 'div.interface-interface-skeleton__footer' ).height();
 
 		toolbar_offset   = block_editor_content.offset().top;	// Just under the 'interface-interface-skeleton__header'.
+		footer_offset    = jQuery( 'div.interface-interface-skeleton__footer' ).height();
 		scroll_container = block_editor_content;
 		scroll_offset    = bounds.top - editor_top + 1;
 
@@ -448,10 +449,9 @@ function sucomDisableUnchanged( container_id ) {
 
 		if ( 'undefined' !== typeof checkbox_name && checkbox_name.length ) {
 
-			is_checkbox_name = checkbox_name.replace( /^(.*)\[(.*)\]$/, '$1\\[is_checkbox_$2\\]' );
+			var is_checkbox_name = checkbox_name.replace( /^(.*)\[(.*)\]$/, '$1\\[is_checkbox_$2\\]' );
 
 			jQuery( table_id + ' input[name="' + checkbox_name + '"]' ).prop( 'disabled', true );
-
 			jQuery( table_id + ' input[name="' + is_checkbox_name + '"]' ).remove();
 		}
 	} );
@@ -459,7 +459,6 @@ function sucomDisableUnchanged( container_id ) {
 	jQuery( table_id + ' input[type!="hidden"]:not( .changed )' ).prop( 'disabled', true );
 	jQuery( table_id + ' textarea:not( .changed )' ).prop( 'disabled', true );
 	jQuery( table_id + ' select:not( .changed )' ).prop( 'disabled', true );
-
 	jQuery( table_id + ' .changed' ).prop( 'disabled', false );
 }
 

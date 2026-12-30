@@ -70,7 +70,7 @@ function sucomEditorPostbox( pluginId, adminPageL10n, postId ) {
 			action: ajax_action_update_postbox,
 			post_id: postId,
 			_ajax_nonce: cfg._ajax_nonce,
-		}
+		};
 
 		jQuery.post( ajaxurl, ajaxData, function( html ) {
 
@@ -121,7 +121,7 @@ function sucomBlockEditorNotices( pluginId, adminPageL10n ) {
 		context: 'block_editor',
 		_ajax_nonce: cfg._ajax_nonce,
 		_exclude_types: cfg._toolbar_notice_types,	// Exclude the toolbar notice types.
-	}
+	};
 
 	jQuery.getJSON( ajaxurl, ajaxData, function( data ) {
 
@@ -240,7 +240,7 @@ function sucomToolbarNotices( pluginId, adminPageL10n ) {
 		context: 'toolbar_notices',
 		_ajax_nonce: cfg._ajax_nonce,
 		_notice_types: cfg._toolbar_notice_types,
-	}
+	};
 
 	jQuery( menuItem ).show();
 
@@ -408,7 +408,7 @@ function sucomToolbarValidators( pluginId, adminPageL10n, postId ) {
 		action: ajaxActions.get_validate_submenu,
 		post_id: postId,
 		_ajax_nonce: cfg._ajax_nonce,
-	}
+	};
 
 	jQuery.post( ajaxurl, ajaxData, function( html ) {
 
@@ -446,7 +446,7 @@ function sucomDeleteMeta( metaType, objId, metaKey, adminPageL10n ) {
 		obj_id: objId,
 		meta_key: metaKey,
 		_ajax_nonce: cfg._ajax_nonce,
-	}
+	};
 
 	jQuery.post( ajaxurl, ajaxData, function( table_row_id ) {
 
@@ -480,11 +480,19 @@ function sucomCopyById( cssId, adminPageL10n ) {
 
 		var copyClipboardTransl = cfg._copy_clipboard_transl;
 		var elem                = document.getElementById( cssId );
-		var elemVal             = elem.value;	// Check for input field value first, then container content.
+
+		if ( ! elem ) { 
+		
+			console.error( 'sucomCopyById: element not found #' + cssId ); 
+
+			return false;
+		}
+
+		var elemVal = elem.value;	// Check for input field value first, then container content.
 
 		if ( 'undefined' === typeof elemVal ) {
 
-			elemVal = elem.textContent;
+			elemVal = elem.textContent || '';
 		}
 
 		var target = document.createElement( 'textarea' );
@@ -591,7 +599,7 @@ function sucomTextLen( containerId, adminPageL10n ) {
 			'_req_len_transl': '{0} of {1} characters recommended',
 			'_max_len_transl': '{0} of {1} characters maximum',
 			'_len_transl'    : '{0} characters',
-		}
+		};
 	}
 
 	var container  = jQuery( '#' + containerId );
@@ -726,7 +734,6 @@ function sucomTextLenClean( str ) {
 	}
 
 	try {
-
 		str = str.replace( /<\/?[^>]+>/g, '' );
 		str = str.replace( /\[(.+?)\](.+?\[\/\\1\])?/, '' );
 
@@ -759,5 +766,5 @@ String.prototype.formatUnicorn = function() {
 	}
 
 	return str;
-}
+};
 
