@@ -273,7 +273,8 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 **Version 22.10.8-dev.1 (2026/12/29)**
 
-Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements. 
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
+
 * **New Features**
 	* None.
 * **Improvements**
