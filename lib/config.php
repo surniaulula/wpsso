@@ -2672,7 +2672,7 @@ if ( ! class_exists( 'WpssoConfig' ) ) {
 			 */
 			'jquery-qtip' => array(
 				'label'   => 'jQuery qTip',
-				'version' => '3.0.3',
+				'version' => '3.0.3-20261230',
 			),
 
 			/*

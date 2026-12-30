@@ -1,5 +1,5 @@
 /*
- * qTip2 - Pretty powerful tooltips - v3.0.3
+ * qTip2 - Pretty powerful tooltips - v3.0.3-20261230
  * http://qtip2.com
  *
  * Copyright (c) 2017
@@ -10,8 +10,7 @@
  * Plugins: None
  * Styles: core basic css3
  *
- * Deprecated code for jQuery v4 commented and updated on 2026/12/30 by jsmoriss.
- *
+ * jQuery v4 deprecated code commented and updated on 2026/12/30 by jsmoriss.
  */
 
 /*global window: false, jQuery: false, console: false, define: false */
