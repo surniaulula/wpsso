@@ -271,14 +271,14 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.9-dev.1 (2027/01/01)**
+**Version 22.10.9-rc.1 (2027/01/01)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
 
 * **New Features**
 	* None.
 * **Improvements**
-	* Updated sanity checks and loading performance of admin classes.
+	* Updated gating checks and loading performance of the admin classes (admin.php, admin-head.php, etc.).
 * **Bugfixes**
 	* None.
 * **Developer Notes**
@@ -519,9 +519,9 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 == Upgrade Notice ==
 
-= 22.10.9-dev.1 =
+= 22.10.9-rc.1 =
 
-(2027/01/01) v22.10.0 code review (cont.): Updated sanity checks and loading performance of admin classes.
+(2027/01/01) v22.10.0 code review (cont.): Updated gating checks and loading performance of the admin classes (admin.php, admin-head.php, etc.).
 
 = 22.10.8 =
 
