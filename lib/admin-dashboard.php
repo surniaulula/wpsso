@@ -53,7 +53,7 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 		public function show_metabox_cache_status( $obj, $mb ) {
 
 			if ( WpssoUtilMetabox::show_is_hidden_content( $mb ) ) {
-			
+
 				return;
 			}
 
@@ -113,11 +113,11 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 				echo '<td class="cache-size">' . number_format_i18n( $cache_size, $decimals ) . '</td>';
 
 				if ( $cache_key !== $all_keys_prefix ) {
-				
+
 					echo '<td class="cache-expiration">' . esc_html( $human_cache_exp ) . '</td>';
 
 				} else {
-				
+
 					echo '<td></td>';
 				}
 
@@ -182,7 +182,7 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 		public function show_metabox_help_support( $obj, $mb ) {
 
 			if ( WpssoUtilMetabox::show_is_hidden_content( $mb ) ) {
-			
+
 				return;
 			}
 
@@ -342,7 +342,7 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 					}
 
 					if ( ! empty( $changelog_url ) ) {
-					
+
 						echo '<a href="' . esc_url( $changelog_url ) . '">' . 
 							sprintf( __( 'View %s changelog...', 'wpsso' ),
 								esc_html( $info[ 'short' ] ) ) . '</a>';

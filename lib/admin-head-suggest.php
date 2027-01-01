@@ -73,7 +73,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggest' ) ) {
 				$suggested   += $suggest_obj->suggest( $suggest_max - $suggested );
 
 				if ( $suggested >= $suggest_max ) {
-				
+
 					break;
 				}
 			}

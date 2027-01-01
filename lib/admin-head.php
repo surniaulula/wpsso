@@ -151,7 +151,7 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 			foreach ( array( 'wp', 'php' ) as $key ) {	// Static hard-coded array.
 
 				if ( ! empty( WpssoConfig::$cf[ $key ] ) ) {	// Just in case.
-				
+
 					switch ( $key ) {
 
 						case 'wp':
@@ -189,9 +189,9 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 									'rec_version' => $rec_version,
 									'version_url' => $version_url,
 								) );
-		
+
 								$notice_key = 'notice-recommend-version-' . $key . '-' . $rec_version;
-		
+
 								$this->p->notice->warn( $warn_msg, $user_id, $notice_key, $dismiss_time );
 							}
 						}

@@ -59,7 +59,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 				}
 
 				if ( $suggested >= $suggest_max ) {
-				
+
 					break;
 				}
 			}
@@ -95,7 +95,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 					continue;	// Just in case.
 
 				} elseif ( empty( $this->p->options[ 'plugin_' . $ext . '_tid' ] ) ) {	// No authentication id.
-				
+
 					continue;
 				}
 
@@ -129,7 +129,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 				}
 
 				if ( ++$suggested >= $suggest_max ) {
-				
+
 					return $suggested;
 				}
 			}
@@ -150,7 +150,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 						$this->p->notice->warn( $this->p->msgs->get( 'notice-um-activate-add-on' ) );
 
 					} else {
-					
+
 						/*
 						 * Example message: An Authentication ID has been entered in the %1$s settings
 						 * page, but the %2$s add-on is not active. The %1$s add-on is required to enable
@@ -162,7 +162,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 					}
 
 					if ( ++$suggested >= $suggest_max ) {
-					
+
 						return $suggested;
 					}
 
@@ -185,12 +185,12 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 							$this->p->notice->err( $this->p->msgs->get( 'notice-um-update-required' ) );
 
 						} else {
-						
+
 							$this->p->notice->warn( $this->p->msgs->get( 'notice-um-update-recommended' ) );
 						}
 
 						if ( ++$suggested >= $suggest_max ) {
-						
+
 							return $suggested;
 						}
 					}
@@ -205,11 +205,11 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 			$suggested = 0;
 
 			if ( empty( $this->p->avail[ 'ecom' ][ 'woocommerce' ] ) ) {	// WooCommerce is not active.
-			
+
 				return $suggested;
 
 			} elseif ( empty( $this->p->avail[ 'p' ][ 'schema' ] ) ) {	// Schema markup is disabled.
-			
+
 				return $suggested;
 			}
 
@@ -226,11 +226,11 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 					continue;
 
 				} elseif ( ! empty( $this->p->avail[ 'p_ext' ][ $p_ext ] ) ) {
-				
+
 					continue;
 
 				} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
-				
+
 					continue;
 				}
 
@@ -293,7 +293,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 						$shipping_enabled    = $shipping_continents || $shipping_countries;
 
 						if ( ! $shipping_enabled ) {
-						
+
 							continue 2;	// Get another $ext.
 						}
 
@@ -315,7 +315,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 					$this->p->notice->warn( $notice_msg, null, $notice_key, $dismiss_time = true );
 
 					if ( ++$suggested >= $suggest_max ) {
-					
+
 						return $suggested;
 					}
 				}
@@ -330,19 +330,19 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 			$notice_key = 'suggest-wpssowpsm';
 
 			if ( ! empty( $this->p->avail[ 'p_ext' ][ 'wpsm' ] ) ) {	// Already active.
-			
+
 				return $suggested;
 
 			} elseif ( SucomUtilWP::sitemaps_disabled() ) {
-			
+
 				return $suggested;
 
 			} elseif ( $this->p->util->robots->is_disabled() ) {
-			
+
 				return $suggested;
 
 			} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
-			
+
 				return $suggested;
 			}
 
@@ -377,7 +377,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 			if ( SucomPlugin::is_plugin_installed( $ext_info[ 'base' ] ) ) {
 
 				if ( empty( $ext_info[ 'slug' ] ) ) {
-				
+
 					return false;
 				}
 

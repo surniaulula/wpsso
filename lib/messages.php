@@ -550,7 +550,7 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 							$attr_name_transl = SucomUtilOptions::get_key_value( $opt_attr_key, $this->p->options );	// Translated name.
 
 							if ( empty( $attr_name_transl ) ) {
-							
+
 								continue;
 							}
 

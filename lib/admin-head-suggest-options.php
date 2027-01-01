@@ -59,7 +59,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 				}
 
 				if ( $suggested >= $suggest_max ) {
-				
+
 					break;
 				}
 			}
@@ -90,7 +90,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 						$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
 						if ( ++$suggested >= $suggest_max ) {
-						
+
 							return $suggested;
 						}
 					}
@@ -113,7 +113,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 							$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
 							if ( ++$suggested >= $suggest_max ) {
-							
+
 								return $suggested;
 							}
 						}
@@ -145,15 +145,15 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 					$notice_key = 'suggest-options-seo-' . $opt_key;
 
 					if ( ! empty( $this->p->options[ $opt_key ] ) ) {
-					
+
 						continue;
 
 					} elseif ( ! empty( $this->p->options[ $opt_key . ':disabled' ] ) ) {
-					
+
 						continue;
 
 					} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
-					
+
 						continue;
 					}
 
@@ -174,7 +174,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 					$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
 					if ( ++$suggested >= $suggest_max ) {
-					
+
 						return $suggested;
 					}
 				}

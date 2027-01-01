@@ -59,7 +59,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAttributes' ) ) {
 				}
 
 				if ( $suggested >= $suggest_max ) {
-				
+
 					break;
 				}
 			}
@@ -78,11 +78,11 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAttributes' ) ) {
 			$notice_key = 'notice-wc-attributes-available';
 
 			if ( empty( $this->p->avail[ 'ecom' ][ 'woocommerce' ] ) ) {
-			
+
 				return $suggested;	// WooCommerce plugin is not active.
 
 			} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
-			
+
 				return $suggested;
 			}
 

@@ -482,7 +482,7 @@ function sucomCopyById( cssId, adminPageL10n ) {
 		var elem                = document.getElementById( cssId );
 
 		if ( ! elem ) { 
-		
+
 			console.error( 'sucomCopyById: element not found #' + cssId ); 
 
 			return false;
