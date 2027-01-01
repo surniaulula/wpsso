@@ -271,6 +271,23 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
+**Version 22.10.9-dev.1 (TBD)**
+
+Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
+
+* **New Features**
+	* None.
+* **Improvements**
+	* None.
+* **Bugfixes**
+	* None.
+* **Developer Notes**
+	* None.
+* **Requires At Least**
+	* PHP v7.4.33 (recommended v8.2.37).
+	* WordPress v6.0 (recommended v7.2).
+	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
+
 **Version 22.10.8 (2026/12/30)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
@@ -501,6 +518,10 @@ Please note that we've started a complete code review starting with WPSSO Core v
 	* WPSSO Update Manager v7.2.0 (for Premium edition updates).
 
 == Upgrade Notice ==
+
+= 22.10.9-dev.1 =
+
+(TBD) v22.10.0 code review (cont.): None.
 
 = 22.10.8 =
 
