@@ -2,7 +2,7 @@
 /*
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl.txt
- * Copyright 2012-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2012-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -521,16 +521,13 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-um-update-required':
 					case 'notice-um-update-recommended':
 
-						$um_info          = $this->p->cf[ 'plugin' ][ 'wpssoum' ];
-						$um_info_name     = _x( $um_info[ 'name' ], 'plugin name', 'wpsso' );
-						$um_version       = isset( $um_info[ 'version' ] ) ? $um_info[ 'version' ] : 'unknown';
-						$um_rec_version   = WpssoConfig::$cf[ 'um' ][ 'rec_version' ];
-						$um_check_updates = _x( 'Check for Plugin Updates', 'submit button', 'wpsso' );
-
-						$tools_page_text = _x( 'Tools and Actions', 'lib file description', 'wpsso' );
-						$tools_page_link = $this->p->util->get_admin_url( 'tools', $tools_page_text );
-
-						// translators: Please ignore - translation uses a different text domain.
+						$um_info              = $this->p->cf[ 'plugin' ][ 'wpssoum' ];
+						$um_info_name         = _x( $um_info[ 'name' ], 'plugin name', 'wpsso' );
+						$um_version           = isset( $um_info[ 'version' ] ) ? $um_info[ 'version' ] : 'unknown';
+						$um_rec_version       = WpssoConfig::$cf[ 'um' ][ 'rec_version' ];
+						$um_check_updates     = _x( 'Check for Plugin Updates', 'submit button', 'wpsso' );
+						$tools_page_text      = _x( 'Tools and Actions', 'lib file description', 'wpsso' );
+						$tools_page_link      = $this->p->util->get_admin_url( 'tools', $tools_page_text );
 						$wp_updates_page_text = __( 'Dashboard' ) . ' &gt; ' . __( 'Updates' );
 						$wp_updates_page_link = '<a href="' . admin_url( 'update-core.php' ) . '">' . $wp_updates_page_text . '</a>';
 
@@ -552,7 +549,10 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 
 							$attr_name_transl = SucomUtilOptions::get_key_value( $opt_attr_key, $this->p->options );	// Translated name.
 
-							if ( empty( $attr_name_transl ) ) continue;
+							if ( empty( $attr_name_transl ) ) {
+							
+								continue;
+							}
 
 							$suggest_names[] = $attr_name_transl;
 						}

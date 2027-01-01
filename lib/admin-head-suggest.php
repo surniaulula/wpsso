@@ -2,7 +2,7 @@
 /*
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl.txt
- * Copyright 2012-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2012-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,20 +45,37 @@ if ( ! class_exists( 'WpssoAdminHeadSuggest' ) ) {
 				) );
 			}
 
+			if ( $suggest_max <= 0 ) {	// Optimize and return early.
+
+				return 0;
+			}
+
 			$suggested = 0;
 
 			/*
 			 * Suggest options, addons, and attributes, in that order.
 			 */
-			foreach ( array( 'options', 'addons', 'attributes' ) as $suffix ) {
+			foreach ( array(
+				'options'    => 'manage_options',
+				'addons'     => 'install_plugins',
+				'attributes' => 'manage_options',
+			) as $suffix => $capability ) {
+
+				if ( ! current_user_can( $capability ) ) {
+
+					continue;
+				}
 
 				require_once WPSSO_PLUGINDIR . 'lib/admin-head-suggest-' . $suffix . '.php';
 
-				$classname   = 'wpssoadminheadsuggest' . $suffix;
+				$classname   = 'WpssoAdminHeadSuggest' . ucfirst( $suffix );
 				$suggest_obj = new $classname( $this->p );
-				$suggested   = $suggested + $suggest_obj->suggest( $suggest_max - $suggested );
+				$suggested   += $suggest_obj->suggest( $suggest_max - $suggested );
 
-				if ( $suggested >= $suggest_max ) break;
+				if ( $suggested >= $suggest_max ) {
+				
+					break;
+				}
 			}
 
 			if ( $this->p->debug->enabled ) {

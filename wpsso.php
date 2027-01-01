@@ -15,7 +15,7 @@
  * Requires At Least: 6.0
  * Tested Up To: 7.2
  * WC Tested Up To: 11.4.2
- * Version: 22.10.8
+ * Version: 22.10.9-dev.1
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
  *
@@ -24,7 +24,7 @@
  *      {bugfix}        Backwards-compatible bug fixes or small improvements.
  *      {stage}.{level} Pre-production release: dev < a (alpha) < b (beta) < rc (release candidate).
  *
- * Copyright 2012-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2012-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

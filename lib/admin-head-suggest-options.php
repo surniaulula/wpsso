@@ -2,7 +2,7 @@
 /*
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl.txt
- * Copyright 2012-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2012-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,9 +38,12 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 				) );
 			}
 
-			$suggested = 0;
+			if ( $suggest_max <= 0 ) {	// Optimize and return early.
 
-			if ( ! current_user_can( 'manage_options' ) ) return $suggested;
+				return 0;
+			}
+
+			$suggested = 0;
 
 			/*
 			 * Suggest integration and seo options, in that order.
@@ -48,14 +51,17 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 			foreach ( array( 'integration', 'seo' ) as $suffix ) {
 
 				$methodname = 'suggest_options_' . $suffix;
-				$suggested  = $suggested + $this->$methodname( $suggest_max - $suggested );
+				$suggested  += $this->$methodname( $suggest_max - $suggested );
 
 				if ( $this->p->debug->enabled ) {
 
 					$this->p->debug->log( $methodname . ' suggested = ' . $suggested );
 				}
 
-				if ( $suggested >= $suggest_max ) break;
+				if ( $suggested >= $suggest_max ) {
+				
+					break;
+				}
 			}
 
 			if ( $this->p->debug->enabled ) {
@@ -83,7 +89,10 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 
 						$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
-						if ( ++$suggested >= $suggest_max ) return $suggested;
+						if ( ++$suggested >= $suggest_max ) {
+						
+							return $suggested;
+						}
 					}
 				}
 			}
@@ -103,7 +112,10 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 
 							$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
-							if ( ++$suggested >= $suggest_max ) return $suggested;
+							if ( ++$suggested >= $suggest_max ) {
+							
+								return $suggested;
+							}
 						}
 					}
 				}
@@ -115,6 +127,8 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 		private function suggest_options_seo( $suggest_max ) {
 
 			$suggested = 0;
+
+			$seo_other_tab_link = null;
 
 			if ( empty( $this->p->avail[ 'seo' ][ 'any' ] ) ) {	// An SEO plugin is not active.
 
@@ -130,17 +144,27 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 
 					$notice_key = 'suggest-options-seo-' . $opt_key;
 
-					if ( ! empty( $this->p->options[ $opt_key ] ) ) continue;
+					if ( ! empty( $this->p->options[ $opt_key ] ) ) {
+					
+						continue;
 
-					if ( ! empty( $this->p->options[ $opt_key . ':disabled' ] ) ) continue;
+					} elseif ( ! empty( $this->p->options[ $opt_key . ':disabled' ] ) ) {
+					
+						continue;
 
-					if ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) continue;
+					} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
+					
+						continue;
+					}
 
-					$seo_other_tab_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_head_tags-tab_seo_other',
-						_x( 'SSO', 'menu title', 'wpsso' ) . ' &gt; ' .
-						_x( 'Advanced Settings', 'lib file description', 'wpsso' ) . ' &gt; ' .
-						_x( 'HTML Tags', 'metabox title', 'wpsso' ) . ' &gt; ' .
-						_x( 'SEO / Other', 'metabox tab', 'wpsso' ) );
+					if ( null === $seo_other_tab_link ) {
+
+						$seo_other_tab_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_head_tags-tab_seo_other',
+							_x( 'SSO', 'menu title', 'wpsso' ) . ' &gt; ' .
+							_x( 'Advanced Settings', 'lib file description', 'wpsso' ) . ' &gt; ' .
+							_x( 'HTML Tags', 'metabox title', 'wpsso' ) . ' &gt; ' .
+							_x( 'SEO / Other', 'metabox tab', 'wpsso' ) );
+					}
 
 					$notice_msg = sprintf( __( 'Please note that the %s HTML tag is currently disabled and a known SEO plugin has not been detected.',
 						'wpsso' ), '<code>' . $tag_name . '</code>' ) . ' ';
@@ -149,7 +173,10 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestOptions' ) ) {
 
 					$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
 
-					if ( ++$suggested >= $suggest_max ) return $suggested;
+					if ( ++$suggested >= $suggest_max ) {
+					
+						return $suggested;
+					}
 				}
 			}
 

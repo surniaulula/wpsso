@@ -2,7 +2,7 @@
 /*
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl.txt
- * Copyright 2012-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2012-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -59,7 +59,11 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 
 			$user_id = get_current_user_id();
 
-			if ( ! $user_id ) {	// Nobody there.
+			if ( ! $user_id ) {
+
+				return;	// Stop here.
+
+			} elseif ( ! current_user_can( 'manage_options' ) ) {
 
 				return;	// Stop here.
 			}
@@ -100,14 +104,15 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 
 			if ( $is_public ) {
 
-				$home_url = SucomUtilWP::raw_get_home_url();
+				$home_url  = SucomUtilWP::raw_get_home_url();
+				$home_host = wp_parse_url( $home_url, PHP_URL_HOST );
 
-				if ( preg_match( '/^([a-z]+):\/\/([0-9\.]+)(:[0-9]+)?$/i', $home_url ) ) {
+				if ( $home_host && filter_var( $home_host, FILTER_VALIDATE_IP ) ) {
 
 					$general_settings_url = get_admin_url( $blog_id = null, 'options-general.php' );
 					$reading_settings_url = get_admin_url( $blog_id = null, 'options-reading.php' );
 
-					$notice_msg = sprintf( __( 'The WordPress <a href="%1$s">Search Engine Visibility</a> option is set to allow search engines and social sites to access this site, but your <a href="%2$s">Site Address URL</a> value is an IP address (%3$s).', 'wpsso' ), $reading_settings_url, $general_settings_url, $home_url ) . ' ';
+					$notice_msg = sprintf( __( 'The WordPress <a href="%1$s">Search Engine Visibility</a> option is set to allow search engines and social sites to access this site, but your <a href="%2$s">Site Address URL</a> value is an IP address (%3$s).', 'wpsso' ), esc_url( $reading_settings_url ), esc_url( $general_settings_url ), esc_url( $home_url ) ) . ' ';
 
 					$notice_msg .= __( 'Please update your Search Engine Visibility option to discourage search engines from indexing this site, or use a fully qualified domain name as your Site Address URL.', 'wpsso' );
 
@@ -127,52 +132,68 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 
 		public function wp_php_versions() {
 
-			if ( current_user_can( 'manage_options' ) ) {
+			if ( $this->p->debug->enabled ) {
 
-				$user_id = get_current_user_id();
+				$this->p->debug->mark();
+			}
 
-				foreach ( array( 'wp', 'php' ) as $key ) {
+			$user_id = get_current_user_id();
 
-					if ( isset( WpssoConfig::$cf[ $key ][ 'rec_version' ] ) ) {
+			if ( ! $user_id ) {
 
-						switch ( $key ) {
+				return;	// Stop here.
 
-							case 'wp':
+			} elseif ( ! current_user_can( 'manage_options' ) ) {
 
-								global $wp_version;
+				return;	// Stop here.
+			}
 
-								$app_version  = $wp_version;
-								$dismiss_time = MONTH_IN_SECONDS;
+			foreach ( array( 'wp', 'php' ) as $key ) {	// Static hard-coded array.
 
-								break;
+				if ( ! empty( WpssoConfig::$cf[ $key ] ) ) {	// Just in case.
+				
+					switch ( $key ) {
 
-							case 'php':
+						case 'wp':
 
-								$app_version  = phpversion();
-								$dismiss_time = 3 * MONTH_IN_SECONDS;
+							global $wp_version;
 
-								break;
+							$app_version  = $wp_version;
+							$dismiss_time = MONTH_IN_SECONDS;
 
-							default:
+							break;
 
-								continue 2;	// Get another $key.
-						}
+						case 'php':
 
-						$app_label   = WpssoConfig::$cf[ $key ][ 'label' ];
+							$app_version  = phpversion();
+							$dismiss_time = 3 * MONTH_IN_SECONDS;
+
+							break;
+					}
+
+					if ( ! empty( WpssoConfig::$cf[ $key ][ 'rec_version' ] ) ) {	// Just in case.
+
 						$rec_version = WpssoConfig::$cf[ $key ][ 'rec_version' ];
 
 						if ( version_compare( $app_version, $rec_version, '<' ) ) {
 
-							$warn_msg = $this->p->msgs->get( 'notice-recommend-version', array(
-								'app_label'   => $app_label,
-								'app_version' => $app_version,
-								'rec_version' => WpssoConfig::$cf[ $key ][ 'rec_version' ],
-								'version_url' => WpssoConfig::$cf[ $key ][ 'version_url' ],
-							) );
+							if ( ! empty( WpssoConfig::$cf[ $key ][ 'label' ] ) ) {	// Just in case.
 
-							$notice_key = 'notice-recommend-version-' . $key . '-' . $rec_version;
+								$app_label   = WpssoConfig::$cf[ $key ][ 'label' ];
+								$version_url = ! empty( WpssoConfig::$cf[ $key ][ 'version_url' ] ) ?
+									WpssoConfig::$cf[ $key ][ 'version_url' ] : '';
 
-							$this->p->notice->warn( $warn_msg, $user_id, $notice_key, $dismiss_time );
+								$warn_msg = $this->p->msgs->get( 'notice-recommend-version', array(
+									'app_label'   => WpssoConfig::$cf[ $key ][ 'label' ],
+									'app_version' => $app_version,
+									'rec_version' => $rec_version,
+									'version_url' => $version_url,
+								) );
+		
+								$notice_key = 'notice-recommend-version-' . $key . '-' . $rec_version;
+		
+								$this->p->notice->warn( $warn_msg, $user_id, $notice_key, $dismiss_time );
+							}
 						}
 					}
 				}
@@ -212,11 +233,13 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 		 */
 		public function timed_notices() {
 
-			if ( current_user_can( 'manage_options' ) ) {
+			$user_id = get_current_user_id();
 
-				if ( ! $this->single_notice_review() ) {
+			if ( $user_id && current_user_can( 'manage_options' ) ) {
 
-					if ( ! $this->single_notice_upsell() ) {
+				if ( ! $this->single_notice_review( $user_id ) ) {
+
+					if ( ! $this->single_notice_upsell( $user_id ) ) {
 
 						// Add more timed notices here as needed.
 					}
@@ -229,66 +252,44 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 		 *
 		 * These private notice functions should return the number of notices shown.
 		 */
-		private function single_notice_review() {
+		private function single_notice_review( $user_id = null ) {
 
-			$form          = $this->p->admin->get_form_object( $menu_ext = 'wpsso' );	// Return and maybe set/reset the WpssoAdmin->form value.
-			$user_id       = get_current_user_id();
-			$ext_reg       = $this->p->util->reg->get_ext_reg();
-			$week_ago_secs = time() - ( 1 * WEEK_IN_SECONDS );
-			$dismiss_time  = true;	// Allow the notice to be dismissed forever.
-
-			/*
-			 * Use the transient cache to show only one notice per day.
-			 */
+			$user_id        = null === $user_id ? get_current_user_id() : $user_id;
+			$ext_reg        = $this->p->util->reg->get_ext_reg();
+			$week_ago_secs  = time() - ( 1 * WEEK_IN_SECONDS );
+			$dismiss_time   = true;					// Allow the notice to be dismissed forever.
 			$cache_md5_pre  = 'wpsso_';
-			$cache_exp_secs = DAY_IN_SECONDS;
+			$cache_exp_secs = DAY_IN_SECONDS;			// Use the transient cache to show only one notice per day.
 			$cache_salt     = __METHOD__ . '(user_id:' . $user_id . ')';
 			$cache_id       = $cache_md5_pre . md5( $cache_salt );
-
-			$showing_ext = get_transient( $cache_id );	// Returns an empty string or the $notice_key value.
+			$showing_ext    = get_transient( $cache_id );		// Returns an empty string or the $notice_key value.
 
 			foreach ( $this->p->cf[ 'plugin' ] as $ext => $ext_info ) {
+
+				$notice_key = 'timed-notice-' . $ext . '-plugin-review';
 
 				if ( empty( $ext_info[ 'name' ] ) ) {	// Just in case.
 
 					continue;
-				}
-
-				$p_info          = $this->p->cf[ 'plugin' ][ 'wpsso' ];
-				$p_name_transl   = _x( $p_info[ 'name' ], 'plugin name', 'wpsso' );
-				$ext_name_transl = _x( $ext_info[ 'name' ], 'plugin name', 'wpsso' );
-				$ext_desc_transl = _x( $ext_info[ 'desc' ], 'plugin description', 'wpsso' );
 
 				/*
 				 * Make sure the plugin is installed (ie. it has a version number).
 				 */
-				if ( empty( $ext_info[ 'version' ] ) ) {
+				} elseif ( empty( $ext_info[ 'version' ] ) ) {
 
 					continue;	// Get the next plugin.
-				}
 
 				/*
 				 * Make sure we have wordpress.org review URL.
 				 */
-				if ( empty( $ext_info[ 'url' ][ 'review' ] ) ) {
+				} elseif ( empty( $ext_info[ 'url' ][ 'review' ] ) ) {
 
 					continue;	// Get the next plugin.
-				}
 
 				/*
 				 * The user has already dismissed this notice.
 				 */
-				$notice_key  = 'timed-notice-' . $ext . '-plugin-review';
-
-				if ( $this->p->notice->is_dismissed( $notice_key, $user_id ) ) {
-
-					/*
-					 * The single notice per day period has not expired yet.
-					 */
-					if ( $showing_ext === $notice_key ) {
-
-						return 0;	// Stop here.
-					}
+				} elseif ( $this->p->notice->is_dismissed( $notice_key, $user_id ) ) {
 
 					continue;	// Get the next plugin.
 
@@ -321,13 +322,16 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 					continue;	// Get the next plugin.
 				}
 
+				$form                = $this->p->admin->get_form_object( $menu_ext = 'wpsso' );	// Return and maybe set/reset the WpssoAdmin->form value.
+				$ext_name_transl     = _x( $ext_info[ 'name' ], 'plugin name', 'wpsso' );
 				$activated_ago       = human_time_diff( time(), $ext_reg[ $ext . '_activate_time' ] );
 				$ext_type_transl     = WpssoConfig::get_ext_type_transl( $ext );
-				$wp_plugin_link      = '<a href="' . $ext_info[ 'url' ][ 'home' ] . '">' . $ext_name_transl . '</a>';
-				$wp_plugin_link_desc = $wp_plugin_link . ' (' . trim( $ext_desc_transl, '.' ) . ')';
+				$wp_plugin_link      = '<a href="' . esc_url( $ext_info[ 'url' ][ 'home' ] ) . '">' . $ext_name_transl . '</a>';
 
 				/*
 				 * Rate plugin action button.
+				 *
+				 * Note that SucomForm->get_button() uses SucomUtil::esc_url_encode() to escape URLs for JS.
 				 */
 				$rate_plugin_label   = sprintf( __( 'Rate the %1$s %2$s', 'wpsso' ), $ext_info[ 'short' ], $ext_type_transl );
 				$rate_plugin_clicked = '<p>' . __( 'Thank you!', 'wpsso' ) . '</p>';
@@ -336,6 +340,8 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 
 				/*
 				 * Already rated action button.
+				 *
+				 * Note that SucomForm->get_button() uses SucomUtil::esc_url_encode() to escape URLs for JS.
 				 */
 				$already_rated_label   = sprintf( __( 'I\'ve already rated the %2$s', 'wpsso' ), $ext_info[ 'short' ], $ext_type_transl );
 				$already_rated_clicked = '<p>' . __( 'Thank you!', 'wpsso' ) . '</p>';
@@ -386,38 +392,44 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 		 *
 		 * These private notice functions should return the number of notices shown.
 		 */
-		private function single_notice_upsell() {
+		private function single_notice_upsell( $user_id = null ) {
 
 			$pkg_info = $this->p->util->get_pkg_info();	// Uses a local cache.
 
-			if ( $pkg_info[ 'wpsso' ][ 'pdir' ] ) {
+			if ( ! empty( $pkg_info[ 'wpsso' ][ 'pdir' ] ) ) {
 
 				return 0;
 			}
 
+			$user_id         = null === $user_id ? get_current_user_id() : $user_id;
 			$ext_reg         = $this->p->util->reg->get_ext_reg();
 			$months_ago_secs = time() - ( 2 * MONTH_IN_SECONDS );
+			$notice_key      = 'timed-notice-wpsso-pro-purchase-notice';
 
 			if ( empty( $ext_reg[ 'wpsso_install_time' ] ) || $ext_reg[ 'wpsso_install_time' ] > $months_ago_secs ) {
+
+				return 0;
+
+			} elseif ( $this->p->notice->is_dismissed( $notice_key, $user_id ) ) {
 
 				return 0;
 			}
 
 			$form            = $this->p->admin->get_form_object( $menu_ext = 'wpsso' );	// Return and maybe set/reset the WpssoAdmin->form value.
-			$user_id         = get_current_user_id();
 			$p_info          = $this->p->cf[ 'plugin' ][ 'wpsso' ];
 			$p_name_transl   = _x( $p_info[ 'name' ], 'plugin name', 'wpsso' );
 			$p_purchase_url  = $p_info[ 'url' ][ 'purchase' ];
-			$wp_plugin_link  = '<a href="' . $p_info[ 'url' ][ 'home' ] . '">' . $p_name_transl . '</a>';
+			$wp_plugin_link  = '<a href="' . esc_url( $p_info[ 'url' ][ 'home' ] ) . '">' . $p_name_transl . '</a>';
 			$pkg_pro_transl  = _x( $this->p->cf[ 'packages' ][ 'pro' ], 'package name', 'wpsso' );
 			$pkg_std_transl  = _x( $this->p->cf[ 'packages' ][ 'std' ], 'package name', 'wpsso' );
-			$notice_key      = 'timed-notice-wpsso-pro-purchase-notice';
 			$dismiss_time    = true;	// Allow the notice to be dismissed forever.
 			$installed_ago   = human_time_diff( time(), $ext_reg[ 'wpsso_install_time' ] );
 			$ext_type_transl = WpssoConfig::get_ext_type_transl( 'wpsso' );
 
 			/*
 			 * The action buttons.
+			 *
+			 * Note that SucomForm->get_button() uses SucomUtil::esc_url_encode() to escape URLs for JS.
 			 */
 			$purchase_label   = sprintf( __( 'View the %s edition prices', 'wpsso' ), $pkg_pro_transl );
 			$purchase_clicked = '<p>' . sprintf( __( 'Thank you for supporting the continued development of %s.', 'wpsso' ), $p_name_transl ) . '</p>';

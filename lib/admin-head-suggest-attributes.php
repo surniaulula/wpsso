@@ -2,7 +2,7 @@
 /*
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl.txt
- * Copyright 2024-2026 Jean-Sebastien Morisset (https://wpsso.com/)
+ * Copyright 2024-2027 Jean-Sebastien Morisset (https://wpsso.com/)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,6 +38,11 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAttributes' ) ) {
 				) );
 			}
 
+			if ( $suggest_max <= 0 ) {	// Optimize and return early.
+
+				return 0;
+			}
+
 			$suggested = 0;
 
 			/*
@@ -53,7 +58,10 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAttributes' ) ) {
 					$this->p->debug->log( $methodname . ' suggested = ' . $suggested );
 				}
 
-				if ( $suggested >= $suggest_max ) break;
+				if ( $suggested >= $suggest_max ) {
+				
+					break;
+				}
 			}
 
 			if ( $this->p->debug->enabled ) {
@@ -69,13 +77,19 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAttributes' ) ) {
 			$suggested  = 0;
 			$notice_key = 'notice-wc-attributes-available';
 
-			if ( empty( $this->p->avail[ 'ecom' ][ 'woocommerce' ] ) ) return $suggested;	// WooCommerce plugin is not active.
+			if ( empty( $this->p->avail[ 'ecom' ][ 'woocommerce' ] ) ) {
+			
+				return $suggested;	// WooCommerce plugin is not active.
 
-			if ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) return $suggested;
+			} elseif ( ! $this->p->notice->is_admin_pre_notices( $notice_key ) ) {
+			
+				return $suggested;
+			}
 
-			$notice_msg = $this->p->msgs->get( $notice_key );
+			if ( $notice_msg = $this->p->msgs->get( $notice_key ) ) {
 
-			$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
+				$this->p->notice->inf( $notice_msg, null, $notice_key, $dismiss_time = true );
+			}
 
 			return ++$suggested;
 		}
