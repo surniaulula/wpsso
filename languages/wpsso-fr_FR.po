@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.6\n"
+"Project-Id-Version: WPSSO Core 22.10.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
-"POT-Creation-Date: 2026-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-28 07:13-0700\n"
+"POT-Creation-Date: 2027-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2027-01-01 09:37-0700\n"
 "Last-Translator: JS Morisset <jsm@surniaulula.com>\n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -2832,49 +2832,49 @@ msgid "Failed writing data to cache file %s."
 msgstr "Échec d'écriture des données dans le fichier cache %s."
 
 #: gettext/gettext-lib-com.php:47 gettext/gettext-lib-com.php:57
-#: lib/com/form.php:788 lib/com/form.php:2461
+#: lib/com/form.php:789 lib/com/form.php:2431
 msgctxt "option comment"
 msgid "days"
 msgstr "jours"
 
 #: gettext/gettext-lib-com.php:48 gettext/gettext-lib-com.php:58
-#: lib/com/form.php:789 lib/com/form.php:2462
+#: lib/com/form.php:790 lib/com/form.php:2432
 msgctxt "option comment"
 msgid "hours"
 msgstr "heures"
 
 #: gettext/gettext-lib-com.php:49 gettext/gettext-lib-com.php:59
-#: lib/com/form.php:790 lib/com/form.php:2463
+#: lib/com/form.php:791 lib/com/form.php:2433
 msgctxt "option comment"
 msgid "mins"
 msgstr "mins"
 
 #: gettext/gettext-lib-com.php:50 gettext/gettext-lib-com.php:60
-#: lib/com/form.php:791 lib/com/form.php:2464
+#: lib/com/form.php:792 lib/com/form.php:2434
 msgctxt "option comment"
 msgid "secs"
 msgstr "secs"
 
-#: gettext/gettext-lib-com.php:51 lib/com/form.php:826
+#: gettext/gettext-lib-com.php:51 lib/com/form.php:827
 msgctxt "option comment"
 msgid "crop"
 msgstr "recadrer"
 
-#: gettext/gettext-lib-com.php:52 lib/com/form.php:829 lib/edit-schema.php:966
+#: gettext/gettext-lib-com.php:52 lib/com/form.php:830 lib/edit-schema.php:966
 #: lib/edit-schema.php:1948
 msgctxt "option comment"
 msgid "from"
 msgstr "de"
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:54 lib/com/form.php:839
+#: gettext/gettext-lib-com.php:54 lib/com/form.php:840
 #: lib/media-filters.php:117 lib/media.php:1614 lib/media.php:1765
-#: lib/media.php:3829
+#: lib/media.php:3828
 msgid "Media Library"
 msgstr "la médiathèque"
 
 #. translators: Please ignore - translation uses a different text domain.
-#: gettext/gettext-lib-com.php:56 lib/com/form.php:922 lib/script.php:365
+#: gettext/gettext-lib-com.php:56 lib/com/form.php:925 lib/script.php:365
 msgid "Select Image"
 msgstr "Sélectionnez l'image"
 
@@ -3402,7 +3402,7 @@ msgid "Profile SSO - Social and Search Optimization"
 msgstr "SSO du profil - optimisation sociale et de recherche"
 
 #: gettext/gettext-lib-config.php:104 gettext/gettext-lib-config.php:120
-#: lib/admin-head-suggest-options.php:141 lib/messages.php:565
+#: lib/admin-head-suggest-options.php:164 lib/messages.php:565
 #: lib/messages.php:1309
 msgctxt "lib file description"
 msgid "Advanced Settings"
@@ -3442,7 +3442,7 @@ msgid "General Settings"
 msgstr "Réglages généraux"
 
 #: gettext/gettext-lib-config.php:123 lib/messages-info.php:257
-#: lib/messages.php:530
+#: lib/messages.php:529
 msgctxt "lib file description"
 msgid "Tools and Actions"
 msgstr "Outils et actions"
@@ -6747,268 +6747,268 @@ msgstr "Informations de version WPSSO"
 msgid "WPSSO Cache Status"
 msgstr "État du cache WPSSO"
 
-#: lib/admin-dashboard.php:65
+#: lib/admin-dashboard.php:68
 msgid "Database Transients"
 msgstr "Objets transitoires de base de données"
 
-#: lib/admin-dashboard.php:70 lib/admin-dashboard.php:136
+#: lib/admin-dashboard.php:73 lib/admin-dashboard.php:147
 msgid "Count"
 msgstr "Nombre"
 
-#: lib/admin-dashboard.php:71 lib/admin-dashboard.php:137
+#: lib/admin-dashboard.php:74 lib/admin-dashboard.php:148
 msgid "MB"
 msgstr "Mo"
 
-#: lib/admin-dashboard.php:72
+#: lib/admin-dashboard.php:75
 msgid "Expiration"
 msgstr "Expiration"
 
-#: lib/admin-dashboard.php:103
+#: lib/admin-dashboard.php:108
 msgid "disabled"
 msgstr "désactivé"
 
-#: lib/admin-dashboard.php:119 lib/submenu/tools.php:159
+#: lib/admin-dashboard.php:131 lib/submenu/tools.php:159
 msgid "<a href=\"%1$s\">Using an external object cache</a> for WordPress transients is <code>%2$s</code>."
 msgstr "<a href=\"%1$s\">L'utilisation d'un cache d'objet externe</a> pour les objets transitoires WordPress est <code>%2$s</code>."
 
-#: lib/admin-dashboard.php:120 lib/submenu/tools.php:160
+#: lib/admin-dashboard.php:132 lib/submenu/tools.php:160
 msgid "https://developer.wordpress.org/reference/functions/wp_using_ext_object_cache/"
 msgstr "https://developer.wordpress.org/reference/functions/wp_using_ext_object_cache/"
 
-#: lib/admin-dashboard.php:123 lib/submenu/tools.php:162
+#: lib/admin-dashboard.php:134 lib/submenu/tools.php:162
 msgid "All database transient counts should be 0."
 msgstr "Tous les comptes d'objets transitoires de la base de données doivent être 0."
 
-#: lib/admin-dashboard.php:131
+#: lib/admin-dashboard.php:142
 msgid "Cache Folder"
 msgstr "Dossier cache"
 
-#: lib/admin-dashboard.php:149
+#: lib/admin-dashboard.php:161
 msgid "Cached %s Files"
 msgstr "Fichiers %s mis en cache"
 
-#: lib/admin-dashboard.php:156
+#: lib/admin-dashboard.php:169
 msgid "All Cached Files"
 msgstr "Tous fichiers mis en cache"
 
-#: lib/admin-dashboard.php:188
+#: lib/admin-dashboard.php:205
 msgid "<a href=\"%s\">Frequently Asked Questions</a>"
 msgstr "<a href=\"%s\">Foire aux questions</a>"
 
-#: lib/admin-dashboard.php:193
+#: lib/admin-dashboard.php:211
 msgid "<a href=\"%s\">Notes and Documentation</a>"
 msgstr "<a href=\"%s\">Notes et documentation</a>"
 
-#: lib/admin-dashboard.php:198
+#: lib/admin-dashboard.php:217
 msgid "<a href=\"%s\">Priority Support Ticket</a>"
 msgstr "<a href=\"%s\">Billet de soutien prioritaire</a>"
 
-#: lib/admin-dashboard.php:199
+#: lib/admin-dashboard.php:218
 msgid "Premium edition"
 msgstr "Édition Premium"
 
-#: lib/admin-dashboard.php:203
+#: lib/admin-dashboard.php:222
 msgid "<a href=\"%s\">Community Support Forum</a>"
 msgstr "<a href=\"%s\">Forum de soutien communautaire</a>"
 
-#: lib/admin-dashboard.php:246 lib/admin-dashboard.php:247
+#: lib/admin-dashboard.php:266 lib/admin-dashboard.php:267
 msgid "Not Available"
 msgstr "Non disponible"
 
-#: lib/admin-dashboard.php:301
+#: lib/admin-dashboard.php:321
 msgctxt "version label"
 msgid "Stable Version"
 msgstr "Version stable"
 
-#: lib/admin-dashboard.php:305
+#: lib/admin-dashboard.php:325
 msgctxt "version label"
 msgid "Installed Version"
 msgstr "Version installée"
 
-#: lib/admin-dashboard.php:308
+#: lib/admin-dashboard.php:328
 msgctxt "version label"
 msgid "Latest Version"
 msgstr "Dernière version"
 
-#: lib/admin-dashboard.php:316
+#: lib/admin-dashboard.php:336
 msgctxt "version label"
 msgid "Update Notice"
 msgstr "Avis de mise à jour"
 
-#: lib/admin-dashboard.php:324
+#: lib/admin-dashboard.php:347
 msgid "View %s changelog..."
 msgstr "Voir le changelog %s…"
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin-head-suggest-addons.php:139
+#: lib/admin-head-suggest-addons.php:217
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: lib/admin-head-suggest-addons.php:165
+#: lib/admin-head-suggest-addons.php:246
 msgid "If you advertise or sell items on Facebook and Instagram, the %s add-on can provide a product feed for Meta's Commerce Manager."
 msgstr "Si vous faites de la publicité ou vendez des articles sur Facebook et Instagram, l'ajout %s peut fournir un flux de produits pour le Gestionnaire des ventes Méta."
 
-#: lib/admin-head-suggest-addons.php:167
+#: lib/admin-head-suggest-addons.php:248
 msgid "You should activate the %s add-on if you don't already have a plugin to manage your Commerce Manager product feed XML."
 msgstr "Il est suggéré d'activer l'ajout %s si vous ne disposez pas déjà d'une extension pour gérer le flux XML de produits Gestionnaire des ventes."
 
-#: lib/admin-head-suggest-addons.php:173
+#: lib/admin-head-suggest-addons.php:254
 msgid "If you have created an account with Google Merchant Center, the %s add-on can provide a product feed for Google Merchant Center."
 msgstr "Si vous avez créé un compte avec Google Merchant Center, l'ajout %s peut fournir un flux de produits pour Google Merchant Center."
 
-#: lib/admin-head-suggest-addons.php:175
+#: lib/admin-head-suggest-addons.php:256
 msgid "You should activate the %s add-on if you don't already have a plugin to manage your Google merchant feed XML."
 msgstr "Il est suggéré d'activer l'ajout %s si vous ne disposez pas déjà d'une extension pour gérer le flux XML de marchand Google."
 
-#: lib/admin-head-suggest-addons.php:181
+#: lib/admin-head-suggest-addons.php:262
 msgid "Google suggests including a merchant return policy in Schema Product offers markup."
 msgstr "Google suggère d'inclure une politique de retour marchand dans le balisage des offres de Schéma Product."
 
-#: lib/admin-head-suggest-addons.php:183
+#: lib/admin-head-suggest-addons.php:264
 msgid "If you have not created a return policy in Google Merchant Center, you should activate the %s add-on to manage return policies and select a return policy for your product offers."
 msgstr "Si vous n'avez pas créé de politique de retour dans Google Merchant Center, Il est suggéré d'activer l'ajout %s pour gérer les politiques de retour et choisir une politique de retour pour vos offres de produits."
 
-#: lib/admin-head-suggest-addons.php:192
+#: lib/admin-head-suggest-addons.php:273
 msgid "Google requires at least one unique product identifier for Schema Product markup, like the product MPN (Manufacturer Part Number), UPC, EAN, GTIN, or ISBN."
 msgstr "Google exige au moins un identifiant de produit unique pour le balisage Schema Product, comme le MPN (Manufacturer Part Number), UPC, EAN, GTIN ou ISBN de produit."
 
-#: lib/admin-head-suggest-addons.php:194
+#: lib/admin-head-suggest-addons.php:275
 msgid "The product SKU (Stock Keeping Unit) from %s is not a unique product identifier."
 msgstr "Le SKU (unité de gestion des stocks) de produit %s n'est pas un identifiant de produit unique."
 
-#: lib/admin-head-suggest-addons.php:197 lib/messages-info.php:188
+#: lib/admin-head-suggest-addons.php:278 lib/messages-info.php:188
 msgid "You should activate the %s add-on if you don't already have a plugin to manage unique product identifiers for WooCommerce."
 msgstr "Il est suggéré d'activer l'ajout %s si vous ne disposez pas déjà d'une extension pour gérer les identifiants de produit uniques pour WooCommerce."
 
-#: lib/admin-head-suggest-addons.php:209
+#: lib/admin-head-suggest-addons.php:300
 msgid "Product shipping features are enabled in %1$s but the %2$s add-on is not active."
 msgstr "Les fonctionnalités d'expédition des produits sont activées dans %1$s, mais l'ajout %2$s n'est pas actif."
 
-#: lib/admin-head-suggest-addons.php:212
+#: lib/admin-head-suggest-addons.php:303
 msgid "Adding shipping details to your Schema Product markup is important if you offer free or low-cost shipping options, as this will make your products more appealing in Google search results."
 msgstr "L'ajout des détails d'expédition à votre balisage de produit de Schéma est important si vous proposez des options d'expédition gratuites ou à faible coût, car cela rendra vos produits plus attrayants dans les résultats de recherche Google."
 
-#: lib/admin-head-suggest-addons.php:254
+#: lib/admin-head-suggest-addons.php:353
 msgid "The <a href=\"%1$s\">WordPress sitemaps XML</a> is enabled, but the %2$s add-on is not active."
 msgstr "Le <a href=\"%1$s\">XML des plans de site WordPress</a> est activé, mais l'ajout %2$s n'est pas actif."
 
-#: lib/admin-head-suggest-addons.php:257
+#: lib/admin-head-suggest-addons.php:355
 msgid "You can activate this add-on to manage post and taxonomy types included in the sitemaps XML, exclude posts, pages, custom post types, taxonomy terms (categories, tags, etc.), and/or user profiles, enhance the sitemaps XML with article modification times, images sitemaps, news sitemaps and more."
 msgstr "Vous pouvez activer cet ajout pour gérer les types d'article et de taxonomie inclus dans le XML des plans de site, exclure des articles, pages, types de publication personnalisés, termes de taxonomie (catégories, étiquettes, etc.) et/ou profils utilisateur, améliorer le XML des plans de site avec les temps de modification d'articles, plans de site d'images, plans de site d'actualités et plus encore."
 
-#: lib/admin-head-suggest-addons.php:281
+#: lib/admin-head-suggest-addons.php:387
 msgid "Activate the %s add-on."
 msgstr "Activer l'ajout %s."
 
-#: lib/admin-head-suggest-addons.php:287
+#: lib/admin-head-suggest-addons.php:393
 msgid "Install and activate the %s add-on."
 msgstr "Installer et activer l'ajout %s."
 
-#: lib/admin-head-suggest-options.php:140 lib/messages.php:564
+#: lib/admin-head-suggest-options.php:163 lib/messages.php:564
 #: lib/messages.php:1308
 msgctxt "menu title"
 msgid "SSO"
 msgstr "SSO"
 
-#: lib/admin-head-suggest-options.php:142 lib/messages.php:1310
+#: lib/admin-head-suggest-options.php:165 lib/messages.php:1310
 #: lib/submenu/advanced.php:39
 msgctxt "metabox title"
 msgid "HTML Tags"
 msgstr "Balises HTML"
 
-#: lib/admin-head-suggest-options.php:143 lib/messages.php:1311
+#: lib/admin-head-suggest-options.php:166 lib/messages.php:1311
 #: lib/submenu/advanced.php:239
 msgctxt "metabox tab"
 msgid "SEO / Other"
 msgstr "SEO / autre"
 
-#: lib/admin-head-suggest-options.php:145
+#: lib/admin-head-suggest-options.php:169
 msgid "Please note that the %s HTML tag is currently disabled and a known SEO plugin has not been detected."
 msgstr "Veuillez noter que la balise HTML %s est actuellement désactivée et qu'aucune extension SEO connue n'a été détectée."
 
-#: lib/admin-head-suggest-options.php:148
+#: lib/admin-head-suggest-options.php:172
 msgid "If another SEO plugin or your theme templates are not adding the %1$s HTML tag to your webpages, you should enable this option under the %2$s tab."
 msgstr "Si une autre extension SEO ou vos modèles de thème n'ajoutent pas la balise HTML %1$s à vos pages Web, vous devez activer cette option sous l'onglet %2$s."
 
-#: lib/admin-head.php:110
+#: lib/admin-head.php:115
 msgid "The WordPress <a href=\"%1$s\">Search Engine Visibility</a> option is set to allow search engines and social sites to access this site, but your <a href=\"%2$s\">Site Address URL</a> value is an IP address (%3$s)."
 msgstr "L'option WordPress <a href=\"%1$s\">Visibilité des moteurs de recherche</a> est définie pour permettre aux moteurs de recherche et aux sites sociaux d'accéder à ce site, mais la valeur de votre <a href=\"%2$s\">URL d'adresse web du site</a> est une adresse IP (%3$s)."
 
-#: lib/admin-head.php:112
+#: lib/admin-head.php:117
 msgid "Please update your Search Engine Visibility option to discourage search engines from indexing this site, or use a fully qualified domain name as your Site Address URL."
 msgstr "Veuillez mettre à jour votre option de visibilité des moteurs de recherche pour décourager les moteurs de recherche d'indexer ce site, ou utiliser un nom de domaine complet comme URL d'adresse web de site."
 
-#: lib/admin-head.php:198
+#: lib/admin-head.php:219
 msgid "There is <a href=\"%1$s\">%2$d pending update for the %3$s plugin and its add-on(s)</a>."
 msgid_plural "There are <a href=\"%1$s\">%2$d pending updates for the %3$s plugin and its add-on(s)</a>."
 msgstr[0] "Il y a <a href=\"%1$s\">%2$d mise à jour en attente pour l'extension %3$s et ses ajouts</a>."
 msgstr[1] "Il y a <a href=\"%1$s\">%2$d mises à jour en attente pour l'extension %3$s et ses ajouts</a>."
 
-#: lib/admin-head.php:202
+#: lib/admin-head.php:223
 msgid "Please install this update at your earliest convenience."
 msgid_plural "Please install these updates at your earliest convenience."
 msgstr[0] "SVP installer cette mise à jour dès que possible."
 msgstr[1] "SVP installer ces mises à jour dès que possible."
 
-#: lib/admin-head.php:332
+#: lib/admin-head.php:336
 msgid "Rate the %1$s %2$s"
 msgstr "Notez l'%2$s %1$s"
 
-#: lib/admin-head.php:333 lib/admin-head.php:341
+#: lib/admin-head.php:337 lib/admin-head.php:347
 msgid "Thank you!"
 msgstr "Merci!"
 
-#: lib/admin-head.php:340
+#: lib/admin-head.php:346
 msgid "I've already rated the %2$s"
 msgstr "J'ai déjà noté l'%2$s"
 
 #. translators: %1$s is the plugin name, %2$s is the plugin type (ie. "plugin"
 #. or "add-on"), and %3$s is a measure of time.
-#: lib/admin-head.php:355
+#: lib/admin-head.php:361
 msgid "The %1$s %2$s was activated %3$s ago."
 msgstr "L'%2$s %1$s a été activée il y a %3$s."
 
 #. translators: %1$s is the plugin type (ie. "plugin" or "add-on").
-#: lib/admin-head.php:361
+#: lib/admin-head.php:367
 msgid "Please encourage your %1$s %2$s developers by rating the %2$s."
 msgstr "SVP encouragez vos développeurs d'%2$s %1$s en notant l'%2$s."
 
 #. translators: %1$s is the plugin type (ie. "plugin" or "add-on").
-#: lib/admin-head.php:367
+#: lib/admin-head.php:373
 msgid "It only takes a moment, and it really does encourage us to keep improving the %1$s."
 msgstr "Cela ne prend qu’un instant et cela nous encourage vraiment à continuer d'améliorer l'%1$s."
 
-#: lib/admin-head.php:422
+#: lib/admin-head.php:434
 msgid "View the %s edition prices"
 msgstr "Voir les prix de l'édition %s"
 
-#: lib/admin-head.php:423
+#: lib/admin-head.php:435
 msgid "Thank you for supporting the continued development of %s."
 msgstr "Merci de soutenir le développement continu de %s."
 
-#: lib/admin-head.php:427
+#: lib/admin-head.php:439
 msgid "I'll stay with the %s edition"
 msgstr "Je vais rester avec l'édition %s"
 
-#: lib/admin-head.php:428
+#: lib/admin-head.php:440
 msgid "Please consider supporting the development of %s in the future."
 msgstr "SVP envisager de soutenir le développement de %s à un moment donné dans le futur."
 
-#: lib/admin-head.php:429
+#: lib/admin-head.php:441
 msgid "Thank you."
 msgstr "Merci."
 
 #. translators: %1$s is the plugin name, %2$s is the plugin type (ie. "plugin"
 #. or "add-on"), and %3$s is a measure of time.
-#: lib/admin-head.php:443
+#: lib/admin-head.php:455
 msgid "The %1$s %2$s was installed %3$s ago."
 msgstr "L'%2$s %1$s a été installé il y a %3$s."
 
-#: lib/admin-head.php:448
+#: lib/admin-head.php:460
 msgid "Have you thought about purchasing the %s edition?"
 msgstr "Avez-vous pensé à acheter l'édition %s?"
 
-#: lib/admin-head.php:450
+#: lib/admin-head.php:462
 msgid "The %s edition includes loads of extra features!"
 msgstr "L'édition %s comprend de nombreuses fonctionnalités supplémentaires!"
 
@@ -7381,7 +7381,7 @@ msgid "Schema (Structured Data)"
 msgstr "Schéma (données structurées)"
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/conflict-seo.php:166 lib/messages.php:534
+#: lib/conflict-seo.php:166 lib/messages.php:531
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
@@ -9429,7 +9429,7 @@ msgstr "Le plugin installé est incomplet ou le serveur Web ne peut pas accéder
 msgid "full size original"
 msgstr "originale pleine grandeur"
 
-#: lib/media-filters.php:120 lib/media.php:3839
+#: lib/media-filters.php:120 lib/media.php:3838
 msgid "image ID %1$s (%2$s)"
 msgstr "ID d'image %1$s (%2$s)"
 
@@ -9495,19 +9495,19 @@ msgstr "Fonction WordPress lente détectée - %1$s a pris %2$.3f secs pour crée
 msgid "Possible %1$s corruption detected - the <a href=\"%2$s\">WordPress %3$s function</a> failed to create the \"%4$s\" image size (%5$s) from %6$s."
 msgstr "Corruption possible de %1$s détecté - la <a href=\"%2$s\">fonction WordPress %3$s</a> n'a pas pu créer la taille d'image \"%4$s\" (%5$s) à partir de %6$s."
 
-#: lib/media.php:3177
+#: lib/media.php:3176
 msgid "Getting video details for %s."
 msgstr "Obtention des détails de la vidéo pour %s."
 
-#: lib/media.php:3850
+#: lib/media.php:3849
 msgid "image URL %s"
 msgstr "URL d'image %s"
 
-#: lib/media.php:3903
+#: lib/media.php:3902
 msgid "%1$s %2$s ignored - the resulting resized image of %3$s has an <strong>aspect ratio equal to/or greater than %4$d:1 allowed by the %5$s standard</strong>."
 msgstr "L'%2$s de %1$s a été ignoré - l'image redimensionnée résultante de %3$s a une <strong>proportion égale ou supérieur a %4$d:1 permise par la norme %5$s</strong>."
 
-#: lib/media.php:3938
+#: lib/media.php:3937
 msgid "%1$s %2$s ignored - the resulting resized image of %3$s is <strong>smaller than the minimum of %4$s allowed by the %5$s standard</strong>."
 msgstr "L'%2$s de %1$s a été ignoré - l'image redimensionnée résultante de %3$s est <strong>plus petite que le minimum %4$s permise par la norme %5$s</strong>."
 
@@ -12414,16 +12414,16 @@ msgctxt "submit button"
 msgid "Check for Plugin Updates"
 msgstr "Vérifier pour mises à jour"
 
-#: lib/messages.php:534
+#: lib/messages.php:531
 msgid "Updates"
 msgstr "Mises à jour"
 
-#: lib/messages.php:537
+#: lib/messages.php:534
 msgid "%1$s version %2$s requires the use of %3$s version %4$s or newer (version %5$s is currently installed)."
 msgstr "%1$s version %2$s requiert l'utilisation de %3$s version %4$s ou plus récent (la version %5$s est installée actuellement)."
 
 #. translators: %1$s is the WPSSO Update Manager add-on name.
-#: lib/messages.php:540
+#: lib/messages.php:537
 msgid "If an update for the %1$s add-on is not available under the WordPress %2$s page, use the <em>%3$s</em> button in the %4$s settings page to force an immediate refresh of the plugin update information."
 msgstr "Si une mise à jour pour l'ajout %1$s n'est pas disponible sous la page WordPress %2$s, utilisez le bouton <em>%3$s</em> dans la page de réglages %4$s pour forcer une actualisation immédiate des informations de mise à jour."
 
