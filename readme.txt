@@ -271,7 +271,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 22.10.10-dev.1 (TBD)**
+**Version 22.10.10-dev.1 (2027/01/02)**
 
 Please note that we've started a complete code review starting with WPSSO Core v22.10.0. We will be releasing minor version updates, as time permits, with a limited number of minor code changes. The code base for WPSSO Core is largely solid and reliable, but a complete code review should help us to make small performance and data sanitation improvements.
 
@@ -282,7 +282,8 @@ Please note that we've started a complete code review starting with WPSSO Core v
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* None.
+	* Improved code comments and escaping in `WpssoUtil->get_admin_url()`.
+	* Improved code comments and possible return values `WpssoUtil->get_pkg_info()`.
 * **Requires At Least**
 	* PHP v7.4.33 (recommended v8.2.37).
 	* WordPress v6.0 (recommended v7.2).
@@ -538,7 +539,7 @@ Please note that we've started a complete code review starting with WPSSO Core v
 
 = 22.10.10-dev.1 =
 
-(TBD) v22.10.0 code review (cont.): None.
+(2027/01/02) v22.10.0 code review (cont.): Improved `WpssoUtil->get_admin_url()` and `WpssoUtil->get_pkg_info()`.
 
 = 22.10.9 =
 
