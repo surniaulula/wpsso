@@ -1158,10 +1158,10 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 		}
 
 		/*
-		 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
-		 * all its add-ons) based on the static Wpsso::$cf array.
+		 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its add-ons)
+		 * based on the static Wpsso::$cf array.
 		 *
-		 * Optionally returns a key value for a single plugin or add-on by providing $get_ext and $get_key.
+		 * Optionally return an array or key value for a single plugin or add-on by providing $get_ext and/or $get_key.
 		 */
 		public function get_pkg_info( $get_ext = null, $get_key = null ) {
 
