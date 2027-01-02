@@ -15,6 +15,11 @@ if ( ! defined( 'WPSSO_PLUGINDIR' ) ) {
 	die( 'Do. Or do not. There is no try.' );
 }
 
+/*
+ * Hooks the 'admin_head' action to output notices for WP/PHP config or version issues, pending updates, and timed notices (plugin
+ * review and upsell). Loads the WpssoAdminHeadSuggest class to suggest enabling some settings or add-ons (depending on active
+ * plugins found).
+ */
 if ( ! class_exists( 'WpssoAdminHead' ) ) {
 
 	class WpssoAdminHead {
@@ -26,7 +31,7 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -394,6 +399,10 @@ if ( ! class_exists( 'WpssoAdminHead' ) ) {
 		 */
 		private function single_notice_upsell( $user_id = null ) {
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info = $this->p->util->get_pkg_info();	// Uses a local cache.
 
 			if ( ! empty( $pkg_info[ 'wpsso' ][ 'pdir' ] ) ) {

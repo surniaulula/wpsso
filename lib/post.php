@@ -32,7 +32,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -1560,7 +1560,7 @@ if ( ! class_exists( 'WpssoPost' ) ) {
 
 						$validator_url = 'https://validator.w3.org/nu/?doc=' . urlencode( $check_url );
 
-						$settings_page_url = $this->p->util->get_admin_url( 'general#sucom-tabset_social_search-tab_pinterest' );
+						$settings_page_url = $this->p->util->get_admin_url( 'general#sucom-tabset_social_search-tab_pinterest' );	// Returns a sanitized URL.
 
 						$notice_msg = sprintf( __( 'An error occurred parsing the head meta tags from <a href="%1$s">%1$s</a> (no "link" or "meta" HTML tags were found).', 'wpsso' ), $check_url ) . ' ';
 

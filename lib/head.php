@@ -23,7 +23,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -291,7 +291,7 @@ if ( ! class_exists( 'WpssoHead' ) ) {
 			/*
 			 * Generator meta tags.
 			 */
-			$mt_gen = array( 'generator' => $this->p->check->get_ext_gen_list() );
+			$mt_gen = array( 'generator' => $this->p->check->get_ext_gen_list() );	// Uses a local cache.
 
 			return array_merge(
 				array( array( $this->get_mt_data( 'begin' ) ) ),

@@ -31,6 +31,10 @@ if ( ! class_exists( 'WpssoStdReviewJudgeme' ) ) {
 
 			if ( $this->p->notice->is_admin_pre_notices() ) {
 
+				/*
+				 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+				 * all its add-ons) based on the static Wpsso::$cf array.
+				 */
 				$pkg_info      = $this->p->util->get_pkg_info();	// Uses a local cache.
 				$short_pro     = $pkg_info[ 'wpsso' ][ 'short_pro' ];
 				$judgeme_short = __( 'Judge.me', 'judgeme-product-reviews-woocommerce' );

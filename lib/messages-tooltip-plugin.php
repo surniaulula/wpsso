@@ -338,13 +338,15 @@ if ( ! class_exists( 'WpssoMessagesTooltipPlugin' ) ) {
 				case 'tooltip-plugin_title_part_site':	// Title Tag Site Prefix / Suffix.
 
 					$option_label = _x( 'Webpage Title Tag', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+						$option_label );	// Returns a link with escaped values.
 
 					// translators: %1$s is the "Webpage Title Tag" option label.
 					$text = sprintf( __( 'The SEO site name suffix for the %1$s option value.', 'wpsso' ), $option_link ) . ' ';
 
 					$option_label = _x( 'Site Name', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_og-tab_site', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_og-tab_site',
+						$option_label );	// Returns a link with escaped values.
 
 					// translators: %1$s is the "Site Name" option label, %2$s is the "%%sitename%%" inline variable.
 					$text .= sprintf( __( 'The default SEO site name suffix is the %1$s value (aka %2$s inline variable).', 'wpsso' ),
@@ -355,13 +357,15 @@ if ( ! class_exists( 'WpssoMessagesTooltipPlugin' ) ) {
 				case 'tooltip-plugin_title_part_tagline':	// Title Tag Tagline Prefix / Suffix.
 
 					$option_label = _x( 'Webpage Title Tag', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+						$option_label );	// Returns a link with escaped values.
 
 					// translators: %1$s is the "Webpage Title Tag" option label.
 					$text = sprintf( __( 'The SEO tagline suffix for the %1$s option value.', 'wpsso' ), $option_link ) . ' ';
 
 					$option_label = _x( 'Site Description', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_og-tab_site', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_og-tab_site',
+						$option_label );	// Returns a link with escaped values.
 
 					// translators: %1$s is the "Site Description" option label, %2$s is the "%%sitedesc%%" inline variable.
 					$text .= sprintf( __( 'The default SEO tagline suffix is the %1$s value (aka %2$s inline variable).', 'wpsso' ),
@@ -430,7 +434,8 @@ if ( ! class_exists( 'WpssoMessagesTooltipPlugin' ) ) {
 				case 'tooltip-plugin_feed_title':	// RSS Feed Title.
 
 					$option_label = _x( 'Webpage Title Tag', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+						$option_label );	// Returns a link with escaped values.
 					$option_value = _x( '[WordPress Title]', 'option value', 'wpsso' );
 
 					$text = sprintf( __( 'The RSS feed title tag value when the %1$s option is not "<em>%2$s</em>".' ),

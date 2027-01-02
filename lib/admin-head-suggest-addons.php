@@ -26,7 +26,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 		}
 
 		public function suggest( $suggest_max = 2 ) {
@@ -77,8 +77,12 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 		 */
 		private function suggest_addons_update_manager( $suggest_max ) {
 
-			$suggested = 0;
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info  = $this->p->util->get_pkg_info();	// Uses a local cache.
+			$suggested = 0;
 
 			if ( ! isset( $this->p->cf[ 'plugin' ][ 'wpssoum' ] ) ) {	// Always available, but just in case.
 
@@ -236,7 +240,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 
 				$ext_info        = $this->p->cf[ 'plugin' ][ $ext ];
 				$ext_name_transl = _x( $ext_info[ 'name' ], 'plugin name', 'wpsso' );
-				$ext_addons_link = $this->p->util->get_admin_url( 'addons#' . $ext, $ext_name_transl );
+				$ext_addons_link = $this->p->util->get_admin_url( 'addons#' . $ext, $ext_name_transl );	// Returns a link with escaped values.
 				$notice_msg      = '';
 
 				switch ( $p_ext ) {
@@ -388,7 +392,7 @@ if ( ! class_exists( 'WpssoAdminHeadSuggestAddons' ) ) {
 
 			}
 
-			$addons_url = $this->p->util->get_admin_url( 'addons#' . $ext );
+			$addons_url = $this->p->util->get_admin_url( 'addons#' . $ext );	// Returns a sanitized URL.
 
 			return '<a href="' . esc_url( $addons_url ) . '">' . sprintf( __( 'Install and activate the %s add-on.', 'wpsso' ), esc_html( $ext_name_transl ) ) . '</a>';
 		}

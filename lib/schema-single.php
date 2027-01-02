@@ -1298,7 +1298,7 @@ if ( ! class_exists( 'WpssoSchemaSingle' ) ) {
 								 */
 								if ( 'site' === $org_id ) {
 
-									$settings_page_url = $wpsso->util->get_admin_url( 'essential' );
+									$settings_page_url = $wpsso->util->get_admin_url( 'essential' );	// Returns a sanitized URL.
 									$org_id_transl     = __( 'site', 'wpsso' );
 
 									$notice_msg .= ' ';

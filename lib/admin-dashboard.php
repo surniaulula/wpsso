@@ -21,7 +21,7 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -33,6 +33,12 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 
 		public function wp_dashboard_setup() {
 
+			/*
+			 * Note that `WpssoUtilMetabox::show_is_hidden_content()` is checked at the beginning of each method to
+			 * optimize and exit early if the metabox is not shown on the dashboard. Outputs 'Reload the page to show
+			 * this content.' text in case the metabox is re-enabled (a page reload is required to create the content
+			 * now that the metabox is enabled).
+			 */
 			wp_add_dashboard_widget( $widget_id = 'wpsso-help-support', $widget_name = __( 'WPSSO Help and Support', 'wpsso' ),
 				$callback = array( $this, 'show_metabox_help_support' ), $control_callback = null, $callback_args = array(
 					'metabox_id' => $widget_id, 'metabox_title' => $widget_name ), $context = 'normal', $priority = 'high' );
@@ -44,7 +50,6 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 			wp_add_dashboard_widget( $widget_id = 'wpsso-cache-status', $widget_name = __( 'WPSSO Cache Status', 'wpsso' ),
 				$callback = array( $this, 'show_metabox_cache_status' ), $control_callback = null, $callback_args = array(
 					'metabox_id' => $widget_id, 'metabox_title' => $widget_name ), $context = 'normal', $priority = 'high' );
-
 		}
 
 		/*
@@ -186,6 +191,10 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 				return;
 			}
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info = $this->p->util->get_pkg_info();	// Uses a local cache.
 
 			echo '<table class="wpsso-dashboard-widget">' . "\n";
@@ -240,7 +249,10 @@ if ( ! class_exists( 'WpssoAdminDashboard' ) ) {
 		 */
 		public function show_metabox_version_info( $obj, $mb ) {
 
-			if ( WpssoUtilMetabox::show_is_hidden_content( $mb ) ) return;
+			if ( WpssoUtilMetabox::show_is_hidden_content( $mb ) ) {
+			
+				return;
+			}
 
 			$table_cols  = 2;
 			$label_width = '30%';

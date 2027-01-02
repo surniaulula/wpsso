@@ -67,7 +67,7 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 		}
 
 		/*
@@ -75,8 +75,8 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 		 *
 		 * Do not save or retrieve the array from the transient cache as this is slower than running the method.
 		 *
-		 * Please note that get_avail() is executed before the debug class object is defined, so do not log debugging
-		 * messages using $this->p->debug.
+		 * Note that get_avail() is executed before the debug class object is defined, so do not log debugging messages
+		 * using $this->p->debug.
 		 *
 		 * Non-admin PHP library files have been loaded, even if the class object variables have not been defined yet, so
 		 * you can safely call static methods, like SucomUtil::get_const(), for example.
@@ -720,7 +720,7 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 
 										$jetpack_modules = Jetpack::get_active_modules();
 
-										if ( in_array( 'seo-tools', $jetpack_modules ) ) {
+										if ( is_array( $jetpack_modules ) && in_array( 'seo-tools', $jetpack_modules, true ) ) {
 
 											$get_avail[ $sub ][ 'any' ] = $get_avail[ $sub ][ $id ] = true;
 										}
@@ -956,11 +956,17 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 
 									if ( ! empty( $chk[ 'version_global' ] ) ) {
 
-										$version = $GLOBALS[ $chk[ 'version_global' ] ];
+										if ( isset( $GLOBALS[ $chk[ 'version_global' ] ] ) ) {
+
+											$version = $GLOBALS[ $chk[ 'version_global' ] ];
+										}
 
 									} elseif ( ! empty( $chk[ 'version_const' ] ) ) {
 
-										$version = constant( $chk[ 'version_const' ] );
+										if ( defined( $chk[ 'version_const' ] ) ) {
+
+											$version = constant( $chk[ 'version_const' ] );
+										}
 									}
 								}
 
@@ -1030,13 +1036,13 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 			return $this->pp( $ext, $li = true, $rv = true, $read_cache );
 		}
 
-		public function pp( $ext = null, $li = true, $rv = true, $read_cache = true, $mx = null ) {
+		public function pp( $ext = null, $lic = true, $rv = true, $read_cache = true, $mx = null ) {
 
 			static $local_cache = array();
 
 			$ext = null === $ext ? $this->p->id : $ext;
-			$id  = $ext . '-' . $li . '-' . $rv . '-' . $mx;
-			$rv  = null === $mx ? $rv : $rv * $mx;
+			$id  = $ext . '-' . $lic . '-' . ( $rv ? '1' : '0' ). '-' . $mx;
+			$rv  = is_numeric( $mx ) ? $rv * $mx : $rv;
 
 			if ( $read_cache && isset( $local_cache[ $id ] ) ) {
 
@@ -1055,8 +1061,9 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 			$pdir = is_dir( $ext_dir . 'lib/pro/' ) ? $rv : false;
 			$umv  = class_exists( 'WpssoUmConfig' ) && WpssoUmConfig::get_version() ? true : false;
 
-			return $local_cache[ $id ] = $li ? ( ( ! empty( $this->p->options[ $key ] ) && $pdir && $umv && 
-				( $ume = SucomUpdate::get_umsg( $ext ) ? false : $pdir ) ) ? $ume : false ) : $pdir;
+			return $local_cache[ $id ] = $lic ? ( ( ! empty( $this->p->options[ $key ] ) && $pdir && $umv && 
+				( $umsg = ! class_exists( 'SucomUpdate' ) || SucomUpdate::get_umsg( $ext ) ? false : $pdir ) ) ?
+					$umsg : false ) : $pdir;
 		}
 
 		public function get_ext_gen_list() {
@@ -1120,11 +1127,11 @@ if ( ! class_exists( 'WpssoCheck' ) ) {
 					if ( class_exists( 'WpssoUmConfig' ) ) {
 
 						$um_version = WpssoUmConfig::get_version();
-						$um_min_ver = WpssoConfig::$cf[ 'um' ][ 'min_version' ];
+						$um_min_ver = isset( WpssoConfig::$cf[ 'um' ][ 'min_version' ] ) ? WpssoConfig::$cf[ 'um' ][ 'min_version' ] : 0;
 
 						if ( version_compare( $um_version, $um_min_ver, '>=' ) ) {
 
-							return $local_cache = true;
+							return $local_cache = true;	// Equal to or greater than minimum version.
 
 						} elseif ( $this->p->debug->enabled ) {
 

@@ -348,7 +348,8 @@ if ( ! class_exists( 'WpssoIntegEcomWooCommerce' ) ) {
 
 			if ( current_user_can( 'manage_options' ) ) {
 
-				$suggest_transl = $this->p->util->get_admin_url( 'advanced#sucom-tabset_metadata-tab_product_attrs', $suggest_transl );
+				$suggest_transl = $this->p->util->get_admin_url( 'advanced#sucom-tabset_metadata-tab_product_attrs',
+					$suggest_transl );	// Returns a link with escaped values.
 			}
 
 			echo '<div class="toolbar">';

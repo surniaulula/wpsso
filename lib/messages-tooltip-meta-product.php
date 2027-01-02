@@ -51,7 +51,8 @@ if ( ! class_exists( 'WpssoMessagesTooltipMetaProduct' ) ) {
 
 						if ( ! empty( $tp_frags[ 'opt_menu_id' ] ) && ! empty( $tp_frags[ 'opt_label' ] ) ) {
 
-							$option_link = $this->p->util->get_admin_url( $tp_frags[ 'opt_menu_id' ], $tp_frags[ 'opt_label' ] );
+							$option_link = $this->p->util->get_admin_url( $tp_frags[ 'opt_menu_id' ],
+								$tp_frags[ 'opt_label' ] );	// Returns a link with escaped values.
 
 							// translators: %1$s is a lower case item name, for example 'product Google category'.
 							$text = sprintf( __( 'A custom value for the %1$s, which may be different than the %2$s option value.', 'wpsso' ), $tp_frags[ 'name' ], $option_link ) . ' ';

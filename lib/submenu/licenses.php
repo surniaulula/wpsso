@@ -62,10 +62,14 @@ if ( ! class_exists( 'WpssoSubmenuLicenses' ) && class_exists( 'WpssoAdmin' ) ) 
 				}
 			}
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+			 * all its add-ons) based on the static Wpsso::$cf array.
+			 */
+			$pkg_info  = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$tabindex  = 0;
 			$ext_num   = 0;
 			$ext_total = count( $ext_sorted );
-			$pkg_info  = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$charset   = get_bloginfo( $show = 'charset', $filter = 'raw' );
 			$icon_px   = 100;
 

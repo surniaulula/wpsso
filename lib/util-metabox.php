@@ -23,10 +23,12 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 
 		/*
 		 * Instantiated by WpssoUtil->__construct().
+		 *
+		 * See WpssoUtil->set_util_instances()
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -34,6 +36,12 @@ if ( ! class_exists( 'WpssoUtilMetabox' ) ) {
 			}
 		}
 
+		/*
+		 * See WpssoAdminDashboard->wp_dashboard_setup()
+		 * See WpssoAdminDashboard->show_metabox_cache_status()
+		 * See WpssoAdminDashboard->show_metabox_help_support()
+		 * See WpssoAdminDashboard->show_metabox_version_info()
+		 */
 		public static function show_is_hidden_content( $mb, $screen_id = '', $user_id = null ) {
 
 			if ( WpssoUser::is_metabox_hidden( $mb[ 'id' ], $screen_id, $user_id ) ) {

@@ -89,7 +89,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -1157,6 +1157,12 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $opts;
 		}
 
+		/*
+		 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+		 * all its add-ons) based on the static Wpsso::$cf array.
+		 *
+		 * Optionally returns a key value for a single plugin or add-on by providing $get_ext and $get_key.
+		 */
 		public function get_pkg_info( $get_ext = null, $get_key = null ) {
 
 			static $local_cache = array();
@@ -1165,7 +1171,10 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 				foreach ( $this->p->cf[ 'plugin' ] as $ext => $info ) {
 
-					if ( empty( $info[ 'name' ] ) ) continue;	// Just in case.
+					if ( empty( $info[ 'name' ] ) ) {
+					
+						continue;	// Just in case.
+					}
 
 					$local_cache[ $ext ] = array();
 
@@ -1174,11 +1183,12 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 					$ext_pkg_std     = ! $ext_pdir || ( isset( $GLOBALS[ $ext . '_dist' ] ) && 'std' === $GLOBALS[ $ext . '_dist' ] ) ? true : false;
 					$ext_pp          = ! $ext_pkg_std && $ext_auth_id && $this->p->check->pp( $ext, $li = true, WPSSO_UNDEF ) === WPSSO_UNDEF ? true : false;
 					$ext_status      = ( $ext_pp ? 'L' : ( $ext_pdir ? 'U' : 'S' ) ) . ( $ext_auth_id ? '*' : '' );
+					$ext_gen         = $info[ 'short' ] . ( isset( $info[ 'version' ] ) ? ' ' . $info[ 'version' ] . '/' . $ext_status : '' );
 					$ext_name_transl = _x( $info[ 'name' ], 'plugin name', 'wpsso' );
 					$pkg_pro_transl  = _x( $this->p->cf[ 'packages' ][ 'pro' ], 'package name', 'wpsso' );
 					$pkg_std_transl  = _x( $this->p->cf[ 'packages' ][ 'std' ], 'package name', 'wpsso' );
 
-					$local_cache[ $ext ][ 'gen' ] = $info[ 'short' ] . ( isset( $info[ 'version' ] ) ? ' ' . $info[ 'version' ] . '/' . $ext_status : '' );
+					$local_cache[ $ext ][ 'gen' ]       = $ext_gen;
 					$local_cache[ $ext ][ 'name' ]      = $ext_name_transl;
 					$local_cache[ $ext ][ 'name_pkg' ]  = $this->get_pkg_name( $ext_name_transl, $ext_pp ? $pkg_pro_transl : $pkg_std_transl );
 					$local_cache[ $ext ][ 'name_pro' ]  = $this->get_pkg_name( $ext_name_transl, $pkg_pro_transl );
@@ -1194,7 +1204,23 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 				}
 			}
 
-			return isset( $local_cache[ $get_ext ][ $get_key ] ) ? $local_cache[ $get_ext ][ $get_key ] : $local_cache;
+			if ( null !== $get_ext ) {
+
+				if ( is_string( $get_ext ) && isset( $local_cache[ $get_ext ] ) ) {
+
+					if ( null !== $get_key ) {
+
+						if ( is_string( $get_key ) && isset( $local_cache[ $get_ext ][ $get_key ] ) ) {
+			
+							return $local_cache[ $get_ext ][ $get_key ];
+
+						} else return '';
+
+					} else return $local_cache[ $get_ext ];
+
+				} else return array();
+
+			} else return $local_cache;
 		}
 
 		public function get_pkg_name( $name, $pkg ) {
@@ -3617,7 +3643,8 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						$qm_plugin_link = '<a href="https://wordpress.org/plugins/query-monitor/">Query Monitor</a>';
 						$option_label   = _x( 'Disable Cache for Debugging', 'option label', 'wpsso' );
-						$option_link    = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_settings', $option_label );
+						$option_link    = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_settings',
+							$option_label );	// Returns a link with escaped values.
 
 						/*
 						 * Start a new notice message.
@@ -3676,6 +3703,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			return $filter_value;
 		}
 
+		/*
+		 * Returns a sanitized URL or a link with escaped values when $link_text is provided.
+		 */
 		public function get_admin_url( $menu_id = '', $link_text = '', $menu_lib = '' ) {
 
 			$hash        = '';
@@ -3716,10 +3746,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 						break;
 
-					} else {
-
-						$menu_lib = '';
-					}
+					} else $menu_lib = '';
 				}
 			}
 
@@ -3753,10 +3780,9 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 			if ( ! empty( $hash ) ) {
 
 				/*
-				 * If we have anchor text, force a page reload for the anchor, in case we're on the same page.
-				 *
-				 * Use the same random query for all admin URLs during a single page load so the SucomNotice "show
-				 * once" feature will work correctly.
+				 * If we have anchor text, force a page reload for the anchor, in case we're on the same page. Use
+				 * the same random query argument for all admin URLs during a single page load so the SucomNotice
+				 * "show once" feature will work correctly.
 				 */
 				static $rand_arg = null;
 
@@ -3765,9 +3791,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 					$rand_arg = wp_rand( 100000, 999999 );
 				}
 
-				$admin_url .= '&' . $rand_arg;
-
-				$admin_url .= '#' . $hash;
+				$admin_url .= '&' . (string) $rand_arg . '#' . $hash;
 			}
 
 			$admin_url = empty( $admin_url ) ? $admin_url : sanitize_url( $admin_url );	// Just in case.
@@ -3778,7 +3802,7 @@ if ( ! class_exists( 'WpssoUtil' ) ) {
 
 			}
 
-			return '<a href="' . $admin_url . '">' . $link_text . '</a>';
+			return '<a href="' . esc_url( $admin_url ) . '">' . esc_html( $link_text ) . '</a>';
 		}
 
 		/*

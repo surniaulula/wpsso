@@ -29,7 +29,7 @@ if ( ! class_exists( 'WpssoConflictSeo' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -709,6 +709,10 @@ if ( ! class_exists( 'WpssoConflictSeo' ) ) {
 				return;
 			}
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info       = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$wpseo_wc_label = 'Yoast WooCommerce SEO';
 			$plugins_url    = is_multisite() ? network_admin_url( 'plugins.php', null ) : get_admin_url( $blog_id = null, 'plugins.php' );

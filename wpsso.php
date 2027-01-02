@@ -15,7 +15,7 @@
  * Requires At Least: 6.0
  * Tested Up To: 7.2
  * WC Tested Up To: 11.4.2
- * Version: 22.10.9
+ * Version: 22.10.10-dev.1
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
  *
@@ -335,7 +335,7 @@ if ( ! class_exists( 'Wpsso' ) ) {
 					$this->debug->log( 'WP version ' . $wp_version );
 					$this->debug->log( 'WP home URL ' . get_home_url() );
 					$this->debug->log( 'WP site URL ' . get_site_url() );
-					$this->debug->log_arr( 'generator', $this->check->get_ext_gen_list() );
+					$this->debug->log_arr( 'generator', $this->check->get_ext_gen_list() );	// Uses a local cache.
 					$this->debug->log_arr( 'avail', $this->avail );
 				}
 

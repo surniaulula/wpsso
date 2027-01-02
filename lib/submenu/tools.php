@@ -31,6 +31,7 @@ if ( ! class_exists( 'WpssoSubmenuTools' ) && class_exists( 'WpssoAdmin' ) ) {
 
 		protected function add_form_buttons( &$form_button_rows ) {
 
+			$admin_url  = $this->p->util->get_admin_url();	// Returns a sanitized URL.
 			$role_label = _x( 'Person', 'user role', 'wpsso' );
 
 			/*
@@ -104,7 +105,7 @@ if ( ! class_exists( 'WpssoSubmenuTools' ) && class_exists( 'WpssoAdmin' ) ) {
 					'export_plugin_settings_json' => $export_settings_transl,
 					'import_plugin_settings_json' => array(
 						'html' => '
-							<form enctype="multipart/form-data" action="' . $this->p->util->get_admin_url() . '" method="post">' .
+							<form enctype="multipart/form-data" action="' . esc_url( $admin_url ) . '" method="post">' .
 							wp_nonce_field( WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME ) . '
 							<input type="hidden" name="wpsso-action" value="import_plugin_settings_json" />
 							<input type="submit" class="button-secondary button-alt"

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WPSSO Core package.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPSSO Core 22.10.9\n"
+"Project-Id-Version: WPSSO Core 22.10.10-dev.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpsso\n"
 "POT-Creation-Date: 2027-MO-DA HO:MI+ZONE\n"
 "MIME-Version: 1.0\n"
@@ -3052,7 +3052,7 @@ msgid ""
 msgstr ""
 
 #: gettext/gettext-lib-com.php:38 gettext/gettext-lib-com.php:40
-#: lib/com/cache.php:493 lib/com/cache.php:697 lib/util-cache.php:990
+#: lib/com/cache.php:493 lib/com/cache.php:697 lib/util-cache.php:992
 msgid "Error removing cache file %s."
 msgstr ""
 
@@ -3134,7 +3134,7 @@ msgid "Select Image"
 msgstr ""
 
 #: gettext/gettext-lib-com.php:63 lib/com/notice.php:293
-#: lib/submenu/licenses.php:88
+#: lib/submenu/licenses.php:92
 msgid "Edit"
 msgstr ""
 
@@ -3661,21 +3661,21 @@ msgid "Profile SSO - Social and Search Optimization"
 msgstr ""
 
 #: gettext/gettext-lib-config.php:104 gettext/gettext-lib-config.php:120
-#: lib/admin-head-suggest-options.php:164 lib/messages.php:565
-#: lib/messages.php:1309
+#: lib/admin-head-suggest-options.php:164 lib/messages.php:573
+#: lib/messages.php:1323
 msgctxt "lib file description"
 msgid "Advanced Settings"
 msgstr ""
 
 #: gettext/gettext-lib-config.php:105 gettext/gettext-lib-config.php:121
-#: lib/messages-info.php:76 lib/messages.php:440 lib/messages.php:451
-#: lib/messages.php:498
+#: lib/messages-info.php:78 lib/messages.php:442 lib/messages.php:454
+#: lib/messages.php:504
 msgctxt "lib file description"
 msgid "Premium Licenses"
 msgstr ""
 
 #: gettext/gettext-lib-config.php:106 gettext/gettext-lib-config.php:122
-#: lib/messages.php:495
+#: lib/messages.php:500
 msgctxt "lib file description"
 msgid "Plugin Add-ons"
 msgstr ""
@@ -3700,8 +3700,8 @@ msgctxt "lib file description"
 msgid "General Settings"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:123 lib/messages-info.php:257
-#: lib/messages.php:529
+#: gettext/gettext-lib-config.php:123 lib/messages-info.php:261
+#: lib/messages.php:536
 msgctxt "lib file description"
 msgid "Tools and Actions"
 msgstr ""
@@ -4292,12 +4292,12 @@ msgctxt "option value"
 msgid "Disabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:239 lib/messages.php:1097
+#: gettext/gettext-lib-config.php:239 lib/messages.php:1106
 msgctxt "option value"
 msgid "enabled"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:240 lib/messages.php:1098
+#: gettext/gettext-lib-config.php:240 lib/messages.php:1107
 msgctxt "option value"
 msgid "disabled"
 msgstr ""
@@ -4327,7 +4327,7 @@ msgctxt "option value"
 msgid "User Profiles"
 msgstr ""
 
-#: gettext/gettext-lib-config.php:246 lib/messages-tooltip-plugin.php:434
+#: gettext/gettext-lib-config.php:246 lib/messages-tooltip-plugin.php:439
 msgctxt "option value"
 msgid "[WordPress Title]"
 msgstr ""
@@ -4379,7 +4379,7 @@ msgstr ""
 #: gettext/gettext-lib-config.php:514 gettext/gettext-lib-config.php:520
 #: gettext/gettext-lib-config.php:531 gettext/gettext-lib-config.php:550
 #: gettext/gettext-lib-config.php:558 gettext/gettext-lib-config.php:571
-#: lib/messages-tooltip-plugin.php:693
+#: lib/messages-tooltip-plugin.php:698
 msgctxt "option value"
 msgid "[None]"
 msgstr ""
@@ -5750,14 +5750,14 @@ msgid "Stable / Production"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:5 lib/messages-tooltip-plugin.php:340
-#: lib/messages-tooltip-plugin.php:357 lib/messages-tooltip-plugin.php:432
-#: lib/messages.php:1257 lib/pro/admin/advanced.php:100
+#: lib/messages-tooltip-plugin.php:359 lib/messages-tooltip-plugin.php:436
+#: lib/messages.php:1270 lib/pro/admin/advanced.php:100
 #: lib/std/admin/advanced.php:79
 msgctxt "option label"
 msgid "Webpage Title Tag"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:6 lib/messages.php:268
+#: gettext/gettext-lib-pro.php:6 lib/messages.php:269
 #: lib/pro/admin/advanced.php:108 lib/std/admin/advanced.php:87
 msgctxt "option label"
 msgid "Use Filtered Content"
@@ -5799,7 +5799,7 @@ msgctxt "option label"
 msgid "Add Person Role for New Users"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:13 lib/messages.php:580
+#: gettext/gettext-lib-pro.php:13 lib/messages.php:588
 #: lib/pro/admin/advanced.php:140 lib/std/admin/advanced.php:117
 msgctxt "option label"
 msgid "Inherit Featured Image"
@@ -5823,7 +5823,7 @@ msgctxt "option label"
 msgid "Inherit Custom Images"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:17 lib/messages.php:324
+#: gettext/gettext-lib-pro.php:17 lib/messages.php:326
 #: lib/pro/admin/advanced.php:154 lib/std/admin/advanced.php:130
 msgctxt "option label"
 msgid "Consider Attached Images"
@@ -5835,13 +5835,13 @@ msgctxt "option comment"
 msgid "(recommended for WooCommerce product gallery images)"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:19 lib/messages.php:327
+#: gettext/gettext-lib-pro.php:19 lib/messages.php:329
 #: lib/pro/admin/advanced.php:161 lib/std/admin/advanced.php:137
 msgctxt "option label"
 msgid "Consider Content Images"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:20 lib/messages.php:249 lib/messages.php:321
+#: gettext/gettext-lib-pro.php:20 lib/messages.php:249 lib/messages.php:323
 #: lib/pro/admin/advanced.php:167 lib/std/admin/advanced.php:143
 msgctxt "option label"
 msgid "Image Dimension Checks"
@@ -5853,13 +5853,13 @@ msgctxt "option label"
 msgid "Prevent Thumbnail Conflicts"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:24 lib/messages.php:330
+#: gettext/gettext-lib-pro.php:24 lib/messages.php:332
 #: lib/pro/admin/advanced.php:181 lib/std/admin/advanced.php:157
 msgctxt "option label"
 msgid "Upscale Media Library Images"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:25 lib/messages.php:333
+#: gettext/gettext-lib-pro.php:25 lib/messages.php:335
 #: lib/pro/admin/advanced.php:187 lib/std/admin/advanced.php:163
 msgctxt "option label"
 msgid "Maximum Image Upscale Percent"
@@ -6171,7 +6171,7 @@ msgctxt "option label"
 msgid "Schema Type Select"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:608
+#: gettext/gettext-lib-pro.php:77 lib/messages-tooltip-plugin.php:613
 #: lib/page.php:163 lib/pro/admin/advanced.php:528
 #: lib/std/admin/advanced.php:511
 msgctxt "toolbar menu title"
@@ -6341,7 +6341,7 @@ msgctxt "option label"
 msgid "YOURLS Token"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:106 lib/messages.php:467
+#: gettext/gettext-lib-pro.php:106 lib/messages.php:471
 #: lib/pro/admin/advanced.php:735 lib/std/admin/advanced.php:662
 msgctxt "option label"
 msgid "Ratings and Reviews Service"
@@ -6686,13 +6686,13 @@ msgctxt "option comment"
 msgid "Days"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:175 lib/messages.php:916
+#: gettext/gettext-lib-pro.php:175 lib/messages.php:925
 #: lib/pro/admin/advanced.php:1285 lib/std/admin/advanced.php:1173
 msgctxt "option label"
 msgid "Default Product Return Policy"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:176 lib/messages.php:803
+#: gettext/gettext-lib-pro.php:176 lib/messages.php:812
 #: lib/pro/admin/advanced.php:1291 lib/std/admin/advanced.php:1180
 msgctxt "option label"
 msgid "Default Product Google Category"
@@ -6793,7 +6793,7 @@ msgid "Show"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:192 gettext/gettext-lib-pro.php:195
-#: lib/messages-info.php:114 lib/messages-tooltip.php:718
+#: lib/messages-info.php:116 lib/messages-tooltip.php:718
 #: lib/messages-tooltip.php:720 lib/messages-tooltip.php:732
 #: lib/pro/admin/advanced.php:1430 lib/pro/admin/advanced.php:1468
 #: lib/std/admin/advanced.php:1325 lib/std/admin/advanced.php:1365
@@ -6802,7 +6802,7 @@ msgid "Contact Field ID"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:193 gettext/gettext-lib-pro.php:196
-#: lib/messages-info.php:116 lib/messages-tooltip.php:726
+#: lib/messages-info.php:118 lib/messages-tooltip.php:726
 #: lib/pro/admin/advanced.php:1431 lib/pro/admin/advanced.php:1469
 #: lib/std/admin/advanced.php:1326 lib/std/admin/advanced.php:1366
 msgctxt "column title"
@@ -6822,7 +6822,7 @@ msgctxt "metabox title"
 msgid "Priority Video Information"
 msgstr ""
 
-#: gettext/gettext-lib-pro.php:200 lib/messages.php:1049
+#: gettext/gettext-lib-pro.php:200 lib/messages.php:1058
 #: lib/pro/admin/edit.php:58 lib/std/admin/edit.php:47
 msgctxt "option label"
 msgid "Video Embed HTML"
@@ -6883,9 +6883,8 @@ msgid "The <a href=\"%1$s\">PHP %2$s function</a> is not available."
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:214 gettext/gettext-lib-pro.php:217
-#: gettext/gettext-lib-pro.php:220 lib/conflict.php:337
-#: lib/pro/media/slideshare.php:248 lib/pro/media/vimeo.php:221
-#: lib/pro/media/wistia.php:388
+#: gettext/gettext-lib-pro.php:220 lib/pro/media/slideshare.php:248
+#: lib/pro/media/vimeo.php:221 lib/pro/media/wistia.php:388
 msgid ""
 "Please contact your hosting provider to have the missing PHP function "
 "installed."
@@ -6941,9 +6940,9 @@ msgid "getting stamp.io ratings and reviews"
 msgstr ""
 
 #: gettext/gettext-lib-pro.php:238 gettext/gettext-lib-pro.php:249
-#: lib/conflict.php:232 lib/loader.php:177 lib/loader.php:191 lib/post.php:1871
+#: lib/conflict.php:371 lib/loader.php:177 lib/loader.php:191 lib/post.php:1871
 #: lib/pro/util/shorten.php:336 lib/pro/util/shorten.php:531
-#: lib/util-cache.php:669
+#: lib/util-cache.php:671
 msgid "%s error:"
 msgstr ""
 
@@ -6988,7 +6987,7 @@ msgctxt "metabox tab"
 msgid "Edit Schema"
 msgstr ""
 
-#: lib/abstract/wp-meta.php:1628 lib/messages.php:290
+#: lib/abstract/wp-meta.php:1628 lib/messages.php:292
 msgctxt "metabox tab"
 msgid "Edit Media"
 msgstr ""
@@ -7031,195 +7030,195 @@ msgstr ""
 msgid "Another claim review cannot be the subject of a claim review."
 msgstr ""
 
-#: lib/admin-dashboard.php:36
+#: lib/admin-dashboard.php:42
 msgid "WPSSO Help and Support"
 msgstr ""
 
-#: lib/admin-dashboard.php:40
+#: lib/admin-dashboard.php:46
 msgid "WPSSO Version Information"
 msgstr ""
 
-#: lib/admin-dashboard.php:44
+#: lib/admin-dashboard.php:50
 msgid "WPSSO Cache Status"
 msgstr ""
 
-#: lib/admin-dashboard.php:68
+#: lib/admin-dashboard.php:73
 msgid "Database Transients"
 msgstr ""
 
-#: lib/admin-dashboard.php:73 lib/admin-dashboard.php:147
+#: lib/admin-dashboard.php:78 lib/admin-dashboard.php:152
 msgid "Count"
 msgstr ""
 
-#: lib/admin-dashboard.php:74 lib/admin-dashboard.php:148
+#: lib/admin-dashboard.php:79 lib/admin-dashboard.php:153
 msgid "MB"
 msgstr ""
 
-#: lib/admin-dashboard.php:75
+#: lib/admin-dashboard.php:80
 msgid "Expiration"
 msgstr ""
 
-#: lib/admin-dashboard.php:108
+#: lib/admin-dashboard.php:113
 msgid "disabled"
 msgstr ""
 
-#: lib/admin-dashboard.php:131 lib/submenu/tools.php:159
+#: lib/admin-dashboard.php:136 lib/submenu/tools.php:160
 msgid ""
 "<a href=\"%1$s\">Using an external object cache</a> for WordPress transients "
 "is <code>%2$s</code>."
 msgstr ""
 
-#: lib/admin-dashboard.php:132 lib/submenu/tools.php:160
+#: lib/admin-dashboard.php:137 lib/submenu/tools.php:161
 msgid ""
 "https://developer.wordpress.org/reference/functions/"
 "wp_using_ext_object_cache/"
 msgstr ""
 
-#: lib/admin-dashboard.php:134 lib/submenu/tools.php:162
+#: lib/admin-dashboard.php:139 lib/submenu/tools.php:163
 msgid "All database transient counts should be 0."
 msgstr ""
 
-#: lib/admin-dashboard.php:142
+#: lib/admin-dashboard.php:147
 msgid "Cache Folder"
 msgstr ""
 
-#: lib/admin-dashboard.php:161
+#: lib/admin-dashboard.php:166
 msgid "Cached %s Files"
 msgstr ""
 
-#: lib/admin-dashboard.php:169
+#: lib/admin-dashboard.php:174
 msgid "All Cached Files"
 msgstr ""
 
-#: lib/admin-dashboard.php:205
+#: lib/admin-dashboard.php:214
 msgid "<a href=\"%s\">Frequently Asked Questions</a>"
 msgstr ""
 
-#: lib/admin-dashboard.php:211
+#: lib/admin-dashboard.php:220
 msgid "<a href=\"%s\">Notes and Documentation</a>"
 msgstr ""
 
-#: lib/admin-dashboard.php:217
+#: lib/admin-dashboard.php:226
 msgid "<a href=\"%s\">Priority Support Ticket</a>"
 msgstr ""
 
-#: lib/admin-dashboard.php:218
+#: lib/admin-dashboard.php:227
 msgid "Premium edition"
 msgstr ""
 
-#: lib/admin-dashboard.php:222
+#: lib/admin-dashboard.php:231
 msgid "<a href=\"%s\">Community Support Forum</a>"
 msgstr ""
 
-#: lib/admin-dashboard.php:266 lib/admin-dashboard.php:267
+#: lib/admin-dashboard.php:278 lib/admin-dashboard.php:279
 msgid "Not Available"
 msgstr ""
 
-#: lib/admin-dashboard.php:321
+#: lib/admin-dashboard.php:333
 msgctxt "version label"
 msgid "Stable Version"
 msgstr ""
 
-#: lib/admin-dashboard.php:325
+#: lib/admin-dashboard.php:337
 msgctxt "version label"
 msgid "Installed Version"
 msgstr ""
 
-#: lib/admin-dashboard.php:328
+#: lib/admin-dashboard.php:340
 msgctxt "version label"
 msgid "Latest Version"
 msgstr ""
 
-#: lib/admin-dashboard.php:336
+#: lib/admin-dashboard.php:348
 msgctxt "version label"
 msgid "Update Notice"
 msgstr ""
 
-#: lib/admin-dashboard.php:347
+#: lib/admin-dashboard.php:359
 msgid "View %s changelog..."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin-head-suggest-addons.php:217
+#: lib/admin-head-suggest-addons.php:221
 msgid "WooCommerce"
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:246
+#: lib/admin-head-suggest-addons.php:250
 msgid ""
 "If you advertise or sell items on Facebook and Instagram, the %s add-on can "
 "provide a product feed for Meta's Commerce Manager."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:248
+#: lib/admin-head-suggest-addons.php:252
 msgid ""
 "You should activate the %s add-on if you don't already have a plugin to "
 "manage your Commerce Manager product feed XML."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:254
+#: lib/admin-head-suggest-addons.php:258
 msgid ""
 "If you have created an account with Google Merchant Center, the %s add-on "
 "can provide a product feed for Google Merchant Center."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:256
+#: lib/admin-head-suggest-addons.php:260
 msgid ""
 "You should activate the %s add-on if you don't already have a plugin to "
 "manage your Google merchant feed XML."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:262
+#: lib/admin-head-suggest-addons.php:266
 msgid ""
 "Google suggests including a merchant return policy in Schema Product offers "
 "markup."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:264
+#: lib/admin-head-suggest-addons.php:268
 msgid ""
 "If you have not created a return policy in Google Merchant Center, you "
 "should activate the %s add-on to manage return policies and select a return "
 "policy for your product offers."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:273
+#: lib/admin-head-suggest-addons.php:277
 msgid ""
 "Google requires at least one unique product identifier for Schema Product "
 "markup, like the product MPN (Manufacturer Part Number), UPC, EAN, GTIN, or "
 "ISBN."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:275
+#: lib/admin-head-suggest-addons.php:279
 msgid ""
 "The product SKU (Stock Keeping Unit) from %s is not a unique product "
 "identifier."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:278 lib/messages-info.php:188
+#: lib/admin-head-suggest-addons.php:282 lib/messages-info.php:191
 msgid ""
 "You should activate the %s add-on if you don't already have a plugin to "
 "manage unique product identifiers for WooCommerce."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:300
+#: lib/admin-head-suggest-addons.php:304
 msgid ""
 "Product shipping features are enabled in %1$s but the %2$s add-on is not "
 "active."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:303
+#: lib/admin-head-suggest-addons.php:307
 msgid ""
 "Adding shipping details to your Schema Product markup is important if you "
 "offer free or low-cost shipping options, as this will make your products "
 "more appealing in Google search results."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:353
+#: lib/admin-head-suggest-addons.php:357
 msgid ""
 "The <a href=\"%1$s\">WordPress sitemaps XML</a> is enabled, but the %2$s add-"
 "on is not active."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:355
+#: lib/admin-head-suggest-addons.php:359
 msgid ""
 "You can activate this add-on to manage post and taxonomy types included in "
 "the sitemaps XML, exclude posts, pages, custom post types, taxonomy terms "
@@ -7227,27 +7226,27 @@ msgid ""
 "with article modification times, images sitemaps, news sitemaps and more."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:387
+#: lib/admin-head-suggest-addons.php:391
 msgid "Activate the %s add-on."
 msgstr ""
 
-#: lib/admin-head-suggest-addons.php:393
+#: lib/admin-head-suggest-addons.php:397
 msgid "Install and activate the %s add-on."
 msgstr ""
 
-#: lib/admin-head-suggest-options.php:163 lib/messages.php:564
-#: lib/messages.php:1308
+#: lib/admin-head-suggest-options.php:163 lib/messages.php:572
+#: lib/messages.php:1322
 msgctxt "menu title"
 msgid "SSO"
 msgstr ""
 
-#: lib/admin-head-suggest-options.php:165 lib/messages.php:1310
+#: lib/admin-head-suggest-options.php:165 lib/messages.php:1324
 #: lib/submenu/advanced.php:39
 msgctxt "metabox title"
 msgid "HTML Tags"
 msgstr ""
 
-#: lib/admin-head-suggest-options.php:166 lib/messages.php:1311
+#: lib/admin-head-suggest-options.php:166 lib/messages.php:1325
 #: lib/submenu/advanced.php:239
 msgctxt "metabox tab"
 msgid "SEO / Other"
@@ -7265,21 +7264,21 @@ msgid ""
 "tag to your webpages, you should enable this option under the %2$s tab."
 msgstr ""
 
-#: lib/admin-head.php:115
+#: lib/admin-head.php:120
 msgid ""
 "The WordPress <a href=\"%1$s\">Search Engine Visibility</a> option is set to "
 "allow search engines and social sites to access this site, but your <a href="
 "\"%2$s\">Site Address URL</a> value is an IP address (%3$s)."
 msgstr ""
 
-#: lib/admin-head.php:117
+#: lib/admin-head.php:122
 msgid ""
 "Please update your Search Engine Visibility option to discourage search "
 "engines from indexing this site, or use a fully qualified domain name as "
 "your Site Address URL."
 msgstr ""
 
-#: lib/admin-head.php:219
+#: lib/admin-head.php:224
 msgid ""
 "There is <a href=\"%1$s\">%2$d pending update for the %3$s plugin and its "
 "add-on(s)</a>."
@@ -7289,377 +7288,377 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/admin-head.php:223
+#: lib/admin-head.php:228
 msgid "Please install this update at your earliest convenience."
 msgid_plural "Please install these updates at your earliest convenience."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/admin-head.php:336
+#: lib/admin-head.php:341
 msgid "Rate the %1$s %2$s"
 msgstr ""
 
-#: lib/admin-head.php:337 lib/admin-head.php:347
+#: lib/admin-head.php:342 lib/admin-head.php:352
 msgid "Thank you!"
 msgstr ""
 
-#: lib/admin-head.php:346
+#: lib/admin-head.php:351
 msgid "I've already rated the %2$s"
 msgstr ""
 
 #. translators: %1$s is the plugin name, %2$s is the plugin type (ie. "plugin"
 #. or "add-on"), and %3$s is a measure of time.
-#: lib/admin-head.php:361
+#: lib/admin-head.php:366
 msgid "The %1$s %2$s was activated %3$s ago."
 msgstr ""
 
 #. translators: %1$s is the plugin type (ie. "plugin" or "add-on").
-#: lib/admin-head.php:367
+#: lib/admin-head.php:372
 msgid "Please encourage your %1$s %2$s developers by rating the %2$s."
 msgstr ""
 
 #. translators: %1$s is the plugin type (ie. "plugin" or "add-on").
-#: lib/admin-head.php:373
+#: lib/admin-head.php:378
 msgid ""
 "It only takes a moment, and it really does encourage us to keep improving "
 "the %1$s."
 msgstr ""
 
-#: lib/admin-head.php:434
+#: lib/admin-head.php:443
 msgid "View the %s edition prices"
 msgstr ""
 
-#: lib/admin-head.php:435
+#: lib/admin-head.php:444
 msgid "Thank you for supporting the continued development of %s."
 msgstr ""
 
-#: lib/admin-head.php:439
+#: lib/admin-head.php:448
 msgid "I'll stay with the %s edition"
 msgstr ""
 
-#: lib/admin-head.php:440
+#: lib/admin-head.php:449
 msgid "Please consider supporting the development of %s in the future."
 msgstr ""
 
-#: lib/admin-head.php:441
+#: lib/admin-head.php:450
 msgid "Thank you."
 msgstr ""
 
 #. translators: %1$s is the plugin name, %2$s is the plugin type (ie. "plugin"
 #. or "add-on"), and %3$s is a measure of time.
-#: lib/admin-head.php:455
+#: lib/admin-head.php:464
 msgid "The %1$s %2$s was installed %3$s ago."
 msgstr ""
 
-#: lib/admin-head.php:460
+#: lib/admin-head.php:469
 msgid "Have you thought about purchasing the %s edition?"
 msgstr ""
 
-#: lib/admin-head.php:462
+#: lib/admin-head.php:471
 msgid "The %s edition includes loads of extra features!"
 msgstr ""
 
-#: lib/admin.php:260
+#: lib/admin.php:268
 msgid "The Site Address URL value has been changed from %1$s to %2$s."
 msgstr ""
 
-#: lib/admin.php:627
+#: lib/admin.php:643
 msgctxt "plugin action link"
 msgid "Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:631
+#: lib/admin.php:647
 msgctxt "plugin action link"
 msgid "Plugin Add-ons"
 msgstr ""
 
-#: lib/admin.php:640
+#: lib/admin.php:656
 msgctxt "plugin action link"
 msgid "Add-on Settings"
 msgstr ""
 
-#: lib/admin.php:813
+#: lib/admin.php:829
 msgid "Plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:821
+#: lib/admin.php:837
 msgid "refresh the cache now"
 msgstr ""
 
-#: lib/admin.php:824
+#: lib/admin.php:840
 msgid "You can %1$s or let the cache refresh over the next %2$s."
 msgstr ""
 
-#: lib/admin.php:850
+#: lib/admin.php:866
 msgid "Nonce token validation failed for network options (update ignored)."
 msgstr ""
 
-#: lib/admin.php:858
+#: lib/admin.php:874
 msgid "Insufficient privileges to manage network options."
 msgstr ""
 
-#: lib/admin.php:893
+#: lib/admin.php:909
 msgid "Network plugin settings have been saved."
 msgstr ""
 
-#: lib/admin.php:936
+#: lib/admin.php:952
 msgid "Nonce token validation failed for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:945
+#: lib/admin.php:961
 msgid "Insufficient privileges for admin action \"%1$s\"."
 msgstr ""
 
-#: lib/admin.php:963
+#: lib/admin.php:979
 msgid "%s cache files have been cleared."
 msgstr ""
 
-#: lib/admin.php:973
+#: lib/admin.php:989
 msgid "%s failed URL connections have been cleared."
 msgstr ""
 
-#: lib/admin.php:983
+#: lib/admin.php:999
 msgid "%s database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:993
+#: lib/admin.php:1009
 msgid "%s expired transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1003
+#: lib/admin.php:1019
 msgid "%s database transients have been cleared (shortened URLs preserved)."
 msgstr ""
 
-#: lib/admin.php:1014
+#: lib/admin.php:1030
 msgid "%s shortened URL database transients have been cleared."
 msgstr ""
 
-#: lib/admin.php:1027
+#: lib/admin.php:1043
 msgid "%s WordPress cron jobs have been cleared."
 msgstr ""
 
-#: lib/admin.php:1042
+#: lib/admin.php:1058
 msgid "The WordPress rewrite rules have been flushed."
 msgstr ""
 
-#: lib/admin.php:1068
+#: lib/admin.php:1084
 msgid "Metabox layout preferences for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1071
+#: lib/admin.php:1087
 msgid "Metabox layout preferences for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1086
+#: lib/admin.php:1102
 msgid "Dismissed notices for user ID #%d \"%s\" have been reset."
 msgstr ""
 
-#: lib/admin.php:1089
+#: lib/admin.php:1105
 msgid "Dismissed notices for user ID #%d have been reset."
 msgstr ""
 
-#: lib/admin.php:1106
+#: lib/admin.php:1122
 msgid ""
 "Image size settings have been reloaded with their default values and saved."
 msgstr ""
 
-#: lib/admin.php:1219
+#: lib/admin.php:1235
 msgid ""
 "Your current language selection [%1$s] is different from the default site "
 "language [%2$s]."
 msgstr ""
 
-#: lib/admin.php:1222
+#: lib/admin.php:1238
 msgid ""
 "Localized option values [%1$s] will be used for webpages and content in that "
 "language."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1337
+#: lib/admin.php:1353
 msgid "Profile updated."
 msgstr ""
 
 #. translators: %s is the Premium add-on short name.
-#: lib/admin.php:1458
+#: lib/admin.php:1478
 msgid "Upgrade to %s"
 msgstr ""
 
-#: lib/admin.php:1470
+#: lib/admin.php:1490
 msgctxt "submit button"
 msgid "Get %s"
 msgstr ""
 
-#: lib/admin.php:1556
+#: lib/admin.php:1576
 msgctxt "submit button"
 msgid "Save Profile Settings"
 msgstr ""
 
-#: lib/admin.php:1558
+#: lib/admin.php:1578
 msgctxt "submit button"
 msgid "Save Plugin Settings"
 msgstr ""
 
-#: lib/admin.php:1682
+#: lib/admin.php:1706
 msgid "The %s plugin is not active and/or not found."
 msgstr ""
 
-#: lib/admin.php:1712
+#: lib/admin.php:1736
 msgid "Fetching %s notifications..."
 msgstr ""
 
-#: lib/admin.php:1824
+#: lib/admin.php:1852
 msgctxt "option comment"
 msgid "in %s"
 msgstr ""
 
-#: lib/admin.php:1840
+#: lib/admin.php:1873
 msgctxt "option label (very short)"
 msgid "Site Use"
 msgstr ""
 
-#: lib/admin.php:1861
+#: lib/admin.php:1894
 msgid "Return to %s"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/admin.php:1892
+#: lib/admin.php:1925
 msgid "Plugin <strong>activated</strong>."
 msgstr ""
 
 #. translators: %1$s is the URL, %2$s is the short plugin name.
-#: lib/admin.php:1913
+#: lib/admin.php:1950
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for %2$s and its add-"
 "ons</a> to check if newer versions are available."
 msgstr ""
 
 #. translators: %1$s is the URL.
-#: lib/admin.php:1922
+#: lib/admin.php:1959
 msgid ""
 "You may <a href=\"%1$s\">refresh the update information for WordPress "
 "(plugins, themes and translations)</a> to check if newer versions are "
 "available."
 msgstr ""
 
-#: lib/admin.php:1964
+#: lib/admin.php:2001
 msgid "Insufficient privileges to export plugin settings."
 msgstr ""
 
-#: lib/admin.php:2049
+#: lib/admin.php:2086
 msgid "Insufficient privileges to import plugin settings."
 msgstr ""
 
-#: lib/admin.php:2057
+#: lib/admin.php:2094
 msgctxt "upload error"
 msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
 msgstr ""
 
-#: lib/admin.php:2058
+#: lib/admin.php:2095
 msgctxt "upload error"
 msgid "The uploaded file exceeds the MAX_FILE_SIZE directive in the HTML form."
 msgstr ""
 
-#: lib/admin.php:2059
+#: lib/admin.php:2096
 msgctxt "upload error"
 msgid "The uploaded file was only partially uploaded."
 msgstr ""
 
-#: lib/admin.php:2060
+#: lib/admin.php:2097
 msgctxt "upload error"
 msgid "No file was uploaded."
 msgstr ""
 
-#: lib/admin.php:2061
+#: lib/admin.php:2098
 msgctxt "upload error"
 msgid "Missing a temporary folder."
 msgstr ""
 
-#: lib/admin.php:2062
+#: lib/admin.php:2099
 msgctxt "upload error"
 msgid "Error writing to target directory."
 msgstr ""
 
-#: lib/admin.php:2063
+#: lib/admin.php:2100
 msgctxt "upload error"
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: lib/admin.php:2083
+#: lib/admin.php:2120
 msgctxt "upload error"
 msgid ""
 "The %1$s settings file is larger than the maximum of %2$d bytes allowed."
 msgstr ""
 
-#: lib/admin.php:2090
+#: lib/admin.php:2127
 msgctxt "upload error"
 msgid "The uploaded file path and/or name is invalid."
 msgstr ""
 
-#: lib/admin.php:2103
+#: lib/admin.php:2140
 msgctxt "upload error"
 msgid "The %1$s settings archive file appears to be empty or corrupted."
 msgstr ""
 
-#: lib/admin.php:2113
+#: lib/admin.php:2150
 msgctxt "upload error"
 msgid "The %1$s settings could not be decoded into a settings array."
 msgstr ""
 
-#: lib/admin.php:2130
+#: lib/admin.php:2167
 msgid "Import of plugin and add-on settings is complete."
 msgstr ""
 
-#: lib/admin.php:2135
+#: lib/admin.php:2172
 msgid "Import of plugin and add-on settings has failed."
 msgstr ""
 
-#: lib/admin.php:2587
+#: lib/admin.php:2628
 msgctxt "plugin action link"
 msgid "Plugin Details and Update"
 msgstr ""
 
-#: lib/admin.php:2588
+#: lib/admin.php:2629
 msgctxt "plugin action link"
 msgid "Add-on Details and Update"
 msgstr ""
 
-#: lib/admin.php:2593
+#: lib/admin.php:2634
 msgctxt "plugin action link"
 msgid "Plugin Details"
 msgstr ""
 
-#: lib/admin.php:2594
+#: lib/admin.php:2635
 msgctxt "plugin action link"
 msgid "Add-on Details"
 msgstr ""
 
-#: lib/admin.php:2605
+#: lib/admin.php:2646
 msgctxt "plugin action link"
 msgid "Plugin Details and Install"
 msgstr ""
 
-#: lib/admin.php:2606
+#: lib/admin.php:2647
 msgctxt "plugin action link"
 msgid "Add-on Details and Install"
 msgstr ""
 
-#: lib/admin.php:2612
+#: lib/admin.php:2653
 msgctxt "plugin action link"
 msgid "About Page"
 msgstr ""
 
-#: lib/admin.php:2619
+#: lib/admin.php:2660
 msgctxt "plugin action link"
 msgid "Documentation"
 msgstr ""
 
-#: lib/admin.php:2626
+#: lib/admin.php:2667
 msgctxt "plugin action link"
 msgid "%s Support"
 msgstr ""
 
-#: lib/admin.php:2633
+#: lib/admin.php:2674
 msgctxt "plugin action link"
 msgid "Community Forum"
 msgstr ""
@@ -7741,7 +7740,7 @@ msgid "Schema (Structured Data)"
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/conflict-seo.php:166 lib/messages.php:531
+#: lib/conflict-seo.php:166 lib/messages.php:539
 msgid "Dashboard"
 msgstr ""
 
@@ -7981,173 +7980,196 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: lib/conflict-seo.php:717
+#: lib/conflict-seo.php:721
 msgid ""
 "The %1$s plugin provides much better Schema markup for WooCommerce products "
 "than the %2$s plugin."
 msgstr ""
 
-#: lib/conflict-seo.php:719
+#: lib/conflict-seo.php:723
 msgid "There is absolutely no advantage in continuing to use the %1$s plugin."
 msgstr ""
 
-#: lib/conflict-seo.php:721
+#: lib/conflict-seo.php:725
 msgid ""
 "To avoid adding incorrect and confusing Schema markup to your webpages, <a "
 "href=\"%1$s\">please deactivate the %2$s plugin immediately</a>."
 msgstr ""
 
-#: lib/conflict.php:70
+#: lib/conflict.php:77
 msgid "WPSSO Inherit Parent Metadata"
 msgstr ""
 
-#: lib/conflict.php:72 lib/conflict.php:110
+#: lib/conflict.php:79 lib/conflict.php:120
 msgid "The %1$s add-on is deprecated."
 msgstr ""
 
-#: lib/conflict.php:74 lib/conflict.php:112
+#: lib/conflict.php:81 lib/conflict.php:122
 msgid "All features of the %1$s add-on were integrated into the %2$s plugin."
 msgstr ""
 
-#: lib/conflict.php:77 lib/conflict.php:115 lib/conflict.php:143
-#: lib/conflict.php:171
+#: lib/conflict.php:83 lib/conflict.php:124 lib/conflict.php:159
+#: lib/conflict.php:194
 msgid "<a href=\"%1$s\">Please deactivate and delete the %2$s add-on</a>."
 msgstr ""
 
-#: lib/conflict.php:90
+#: lib/conflict.php:102
 msgid "WPSSO Schema JSON-LD Markup"
 msgstr ""
 
-#: lib/conflict.php:94
+#: lib/conflict.php:106
 msgid "The %1$s add-on is deprecated since October 2021."
 msgstr ""
 
-#: lib/conflict.php:96
+#: lib/conflict.php:108
 msgid ""
 "All features of the %1$s add-on were integrated into the %2$s and %3$s "
 "plugins at that time."
 msgstr ""
 
-#: lib/conflict.php:99
+#: lib/conflict.php:110
 msgid ""
 "The add-on may continue to function as intended, but is no longer actively "
 "maintained or tested for compatibility with the %1$s plugin."
 msgstr ""
 
-#: lib/conflict.php:101
+#: lib/conflict.php:112
 msgid ""
 "<a href=\"%1$s\">We suggest deactivating the %2$s add-on at your earliest "
 "convenience</a>."
 msgstr ""
 
-#: lib/conflict.php:129
+#: lib/conflict.php:144
 msgid "WPSSO Organization Markup"
 msgstr ""
 
-#: lib/conflict.php:133 lib/conflict.php:161
+#: lib/conflict.php:151 lib/conflict.php:186
 msgid "The %1$s add-on is deprecated and replaced by the %2$s add-on."
 msgstr ""
 
-#: lib/conflict.php:138 lib/conflict.php:166
+#: lib/conflict.php:155 lib/conflict.php:190
 msgid ""
 "After installing and activating %1$s, <a href=\"%2$s\">please deactivate and "
 "delete the %3$s add-on</a>."
 msgstr ""
 
-#: lib/conflict.php:157
+#: lib/conflict.php:179
 msgid "WPSSO Place and Local SEO Markup"
 msgstr ""
 
-#: lib/conflict.php:206
+#: lib/conflict.php:227
+msgid "MySQL 8.0 Reference Manual"
+msgstr ""
+
+#: lib/conflict.php:228
+msgid ""
+"<a href=\"https://dev.mysql.com/doc/refman/8.0/en/program-variables.html"
+"\">Using Options to Set Program Variables</a>"
+msgstr ""
+
+#: lib/conflict.php:229
+msgid ""
+"<a href=\"https://dev.mysql.com/doc/refman/8.0/en/packet-too-large.html"
+"\">Packet Too Large</a>"
+msgstr ""
+
+#: lib/conflict.php:231
 msgid ""
 "Your database is configured for a \"%1$s\" size of %2$d bytes, which is less "
 "than the recommended minimum value of %3$d bytes (a common default value is "
 "%4$d bytes)."
 msgstr ""
 
-#: lib/conflict.php:208
+#: lib/conflict.php:233
 msgid ""
 "Please contact your hosting provider and have the \"%1$s\" database option "
 "adjusted to a larger and safer value."
 msgstr ""
 
-#: lib/conflict.php:210
+#: lib/conflict.php:235
 msgid ""
 "See the %1$s sections %2$s and %3$s for more information on this database "
 "option."
 msgstr ""
 
-#: lib/conflict.php:277
+#: lib/conflict.php:299
 msgid ""
 "WordPress is configured to use the %1$s image editing class but the <a href="
 "\"%2$s\">PHP %3$s extension module</a> is not loaded:"
 msgstr ""
 
-#: lib/conflict.php:279
+#: lib/conflict.php:301
 msgid "The <a href=\"%1$s\">PHP %2$s extension module</a> is not loaded:"
 msgstr ""
 
-#: lib/conflict.php:285
+#: lib/conflict.php:306
 msgid "The <a href=\"%1$s\">PHP %2$s function</a> for \"%3$s\" returned false."
 msgstr ""
 
-#: lib/conflict.php:286
+#: lib/conflict.php:306
 msgid "https://secure.php.net/manual/en/function.extension-loaded.php"
 msgstr ""
 
-#: lib/conflict.php:295
+#: lib/conflict.php:314
 msgid ""
 "Note that the ImageMagick application and the PHP \"%1$s\" extension are two "
 "different products - this error is for the PHP \"%1$s\" extension, not the "
 "ImageMagick application."
 msgstr ""
 
-#: lib/conflict.php:298
+#: lib/conflict.php:317
 msgid ""
 "Please contact your hosting provider to have the missing PHP \"%1$s\" "
 "extension installed and enabled."
 msgstr ""
 
-#: lib/conflict.php:316
+#: lib/conflict.php:335
 msgid ""
 "The <a href=\"%1$s\">PHP %2$s extension module</a> is loaded but the %3$s "
 "class is missing."
 msgstr ""
 
-#: lib/conflict.php:318
+#: lib/conflict.php:341
 msgid ""
-"Please contact your hosting provider to have the missing PHP class installed."
+"Please contact your hosting provider to have the missing PHP class(es) "
+"installed."
 msgstr ""
 
-#: lib/conflict.php:335
+#: lib/conflict.php:357
 msgid ""
 "The <a href=\"%1$s\">PHP %2$s extension module</a> is loaded but the %3$s "
 "function is missing."
 msgstr ""
 
-#: lib/conflict.php:374
+#: lib/conflict.php:363
+msgid ""
+"Please contact your hosting provider to have the missing PHP function(s) "
+"installed."
+msgstr ""
+
+#: lib/conflict.php:399
 msgid "An issue with WPBakery Visual Composer has been detected."
 msgstr ""
 
-#: lib/conflict.php:376
+#: lib/conflict.php:401
 msgid ""
 "WPBakery Visual Composer version %s and older are known to have a bug in "
 "their jQuery event handling code."
 msgstr ""
 
-#: lib/conflict.php:378
+#: lib/conflict.php:403
 msgid ""
 "To avoid jQuery crashing on show / hide jQuery events, please update your "
 "version of WPBakery Visual Composer immediately."
 msgstr ""
 
-#: lib/conflict.php:401 lib/messages.php:1451
+#: lib/conflict.php:426 lib/messages.php:1467
 msgid ""
 "The WordPress <a href=\"%s\">Search Engine Visibility</a> option is set to "
 "discourage search engines from indexing this site."
 msgstr ""
 
-#: lib/conflict.php:403
+#: lib/conflict.php:428
 msgid ""
 "This is not compatible with the purpose of optimizing your content for "
 "social and search engines - please uncheck the option to allow search "
@@ -8345,12 +8367,12 @@ msgctxt "option label"
 msgid "Description"
 msgstr ""
 
-#: lib/edit-schema.php:163 lib/messages.php:724
+#: lib/edit-schema.php:163 lib/messages.php:733
 msgctxt "option label"
 msgid "Microdata Type URLs"
 msgstr ""
 
-#: lib/edit-schema.php:170 lib/messages.php:1043
+#: lib/edit-schema.php:170 lib/messages.php:1052
 msgctxt "option label"
 msgid "Same-As URLs"
 msgstr ""
@@ -8440,7 +8462,7 @@ msgctxt "metabox title"
 msgid "Article Information"
 msgstr ""
 
-#: lib/edit-schema.php:389 lib/messages.php:731
+#: lib/edit-schema.php:389 lib/messages.php:740
 msgctxt "option label"
 msgid "Article Section"
 msgstr ""
@@ -8464,7 +8486,7 @@ msgctxt "option label"
 msgid "Book Author Type"
 msgstr ""
 
-#: lib/edit-schema.php:440 lib/messages.php:738
+#: lib/edit-schema.php:440 lib/messages.php:747
 msgctxt "option label"
 msgid "Book Author Name"
 msgstr ""
@@ -8499,7 +8521,7 @@ msgctxt "option label"
 msgid "Book Pages"
 msgstr ""
 
-#: lib/edit-schema.php:490 lib/messages.php:743
+#: lib/edit-schema.php:490 lib/messages.php:752
 msgctxt "option label"
 msgid "Book ISBN"
 msgstr ""
@@ -8559,17 +8581,17 @@ msgctxt "option label"
 msgid "Total Time"
 msgstr ""
 
-#: lib/edit-schema.php:587 lib/messages.php:754
+#: lib/edit-schema.php:587 lib/messages.php:763
 msgctxt "option label"
 msgid "How-To Supplies"
 msgstr ""
 
-#: lib/edit-schema.php:595 lib/messages.php:759
+#: lib/edit-schema.php:595 lib/messages.php:768
 msgctxt "option label"
 msgid "How-To Tools"
 msgstr ""
 
-#: lib/edit-schema.php:603 lib/messages.php:749
+#: lib/edit-schema.php:603 lib/messages.php:758
 msgctxt "option label"
 msgid "How-To Steps"
 msgstr ""
@@ -8614,12 +8636,12 @@ msgctxt "option label"
 msgid "Cooking Time"
 msgstr ""
 
-#: lib/edit-schema.php:704 lib/messages.php:1033
+#: lib/edit-schema.php:704 lib/messages.php:1042
 msgctxt "option label"
 msgid "Recipe Ingredients"
 msgstr ""
 
-#: lib/edit-schema.php:712 lib/messages.php:1038
+#: lib/edit-schema.php:712 lib/messages.php:1047
 msgctxt "option label"
 msgid "Recipe Instructions"
 msgstr ""
@@ -8799,12 +8821,12 @@ msgctxt "metabox title"
 msgid "Review Information"
 msgstr ""
 
-#: lib/edit-schema.php:962 lib/messages.php:1021
+#: lib/edit-schema.php:962 lib/messages.php:1030
 msgctxt "option label"
 msgid "Review Rating"
 msgstr ""
 
-#: lib/edit-schema.php:974 lib/messages.php:1027
+#: lib/edit-schema.php:974 lib/messages.php:1036
 msgctxt "option label"
 msgid "Rating Alt Name"
 msgstr ""
@@ -9224,177 +9246,177 @@ msgctxt "metabox title"
 msgid "Product Information (Main Product)"
 msgstr ""
 
-#: lib/edit-schema.php:1871 lib/messages.php:913
+#: lib/edit-schema.php:1871 lib/messages.php:922
 msgctxt "option label"
 msgid "Product Return Policy"
 msgstr ""
 
-#: lib/edit-schema.php:1879 lib/messages.php:799
+#: lib/edit-schema.php:1879 lib/messages.php:808
 msgctxt "option label"
 msgid "Product Google Category"
 msgstr ""
 
-#: lib/edit-schema.php:1894 lib/messages.php:792
+#: lib/edit-schema.php:1894 lib/messages.php:801
 msgctxt "option label"
 msgid "Product Brand"
 msgstr ""
 
-#: lib/edit-schema.php:1901 lib/messages.php:927
+#: lib/edit-schema.php:1901 lib/messages.php:936
 msgctxt "option label"
 msgid "Product Price"
 msgstr ""
 
-#: lib/edit-schema.php:1911 lib/messages.php:932
+#: lib/edit-schema.php:1911 lib/messages.php:941
 msgctxt "option label"
 msgid "Product Price Type"
 msgstr ""
 
-#: lib/edit-schema.php:1919 lib/messages.php:907
+#: lib/edit-schema.php:1919 lib/messages.php:916
 msgctxt "option label"
 msgid "Product Min Advert Price"
 msgstr ""
 
-#: lib/edit-schema.php:1927 lib/messages.php:785
+#: lib/edit-schema.php:1927 lib/messages.php:794
 msgctxt "option label"
 msgid "Product Availability"
 msgstr ""
 
-#: lib/edit-schema.php:1935 lib/messages.php:814
+#: lib/edit-schema.php:1935 lib/messages.php:823
 msgctxt "option label"
 msgid "Product Condition"
 msgstr ""
 
-#: lib/edit-schema.php:1943 lib/messages.php:826
+#: lib/edit-schema.php:1943 lib/messages.php:835
 msgctxt "option label"
 msgid "Product Energy Rating"
 msgstr ""
 
-#: lib/edit-schema.php:1958 lib/messages.php:895
+#: lib/edit-schema.php:1958 lib/messages.php:904
 msgctxt "option label"
 msgid "Product Material"
 msgstr ""
 
-#: lib/edit-schema.php:1965 lib/messages.php:921
+#: lib/edit-schema.php:1965 lib/messages.php:930
 msgctxt "option label"
 msgid "Product Pattern"
 msgstr ""
 
-#: lib/edit-schema.php:1972 lib/messages.php:808
+#: lib/edit-schema.php:1972 lib/messages.php:817
 msgctxt "option label"
 msgid "Product Color"
 msgstr ""
 
-#: lib/edit-schema.php:1979 lib/messages.php:990
+#: lib/edit-schema.php:1979 lib/messages.php:999
 msgctxt "option label"
 msgid "Product Target Gender"
 msgstr ""
 
-#: lib/edit-schema.php:1987 lib/messages.php:968
+#: lib/edit-schema.php:1987 lib/messages.php:977
 msgctxt "option label"
 msgid "Product Size"
 msgstr ""
 
-#: lib/edit-schema.php:1994 lib/messages.php:974
+#: lib/edit-schema.php:1994 lib/messages.php:983
 msgctxt "option label"
 msgid "Product Size Group"
 msgstr ""
 
-#: lib/edit-schema.php:2005 lib/messages.php:982
+#: lib/edit-schema.php:2005 lib/messages.php:991
 msgctxt "option label"
 msgid "Product Size System"
 msgstr ""
 
-#: lib/edit-schema.php:2012 lib/messages.php:777
+#: lib/edit-schema.php:2012 lib/messages.php:786
 msgctxt "option label"
 msgid "Product Age Group"
 msgstr ""
 
-#: lib/edit-schema.php:2019 lib/messages.php:769
+#: lib/edit-schema.php:2019 lib/messages.php:778
 msgctxt "option label"
 msgid "Product Adult Type"
 msgstr ""
 
-#: lib/edit-schema.php:2026 lib/messages.php:889
+#: lib/edit-schema.php:2026 lib/messages.php:898
 msgctxt "option label"
 msgid "Product Net Len. / Depth"
 msgstr ""
 
-#: lib/edit-schema.php:2036 lib/messages.php:1004
+#: lib/edit-schema.php:2036 lib/messages.php:1013
 msgctxt "option label"
 msgid "Product Net Width"
 msgstr ""
 
-#: lib/edit-schema.php:2046 lib/messages.php:877
+#: lib/edit-schema.php:2046 lib/messages.php:886
 msgctxt "option label"
 msgid "Product Net Height"
 msgstr ""
 
-#: lib/edit-schema.php:2056 lib/messages.php:998
+#: lib/edit-schema.php:2056 lib/messages.php:1007
 msgctxt "option label"
 msgid "Product Net Weight"
 msgstr ""
 
-#: lib/edit-schema.php:2066 lib/messages.php:842
+#: lib/edit-schema.php:2066 lib/messages.php:851
 msgctxt "option label"
 msgid "Product Fluid Volume"
 msgstr ""
 
-#: lib/edit-schema.php:2076 lib/messages.php:950
+#: lib/edit-schema.php:2076 lib/messages.php:959
 msgctxt "option label"
 msgid "Product Shipping Length"
 msgstr ""
 
-#: lib/edit-schema.php:2086 lib/messages.php:962
+#: lib/edit-schema.php:2086 lib/messages.php:971
 msgctxt "option label"
 msgid "Product Shipping Width"
 msgstr ""
 
-#: lib/edit-schema.php:2096 lib/messages.php:944
+#: lib/edit-schema.php:2096 lib/messages.php:953
 msgctxt "option label"
 msgid "Product Shipping Height"
 msgstr ""
 
-#: lib/edit-schema.php:2106 lib/messages.php:956
+#: lib/edit-schema.php:2106 lib/messages.php:965
 msgctxt "option label"
 msgid "Product Shipping Weight"
 msgstr ""
 
-#: lib/edit-schema.php:2116 lib/messages.php:939
+#: lib/edit-schema.php:2116 lib/messages.php:948
 msgctxt "option label"
 msgid "Product SKU"
 msgstr ""
 
-#: lib/edit-schema.php:2124 lib/messages.php:901
+#: lib/edit-schema.php:2124 lib/messages.php:910
 msgctxt "option label"
 msgid "Product MPN"
 msgstr ""
 
-#: lib/edit-schema.php:2132 lib/messages.php:847
+#: lib/edit-schema.php:2132 lib/messages.php:856
 msgctxt "option label"
 msgid "Product GTIN-14"
 msgstr ""
 
-#: lib/edit-schema.php:2140 lib/messages.php:853
+#: lib/edit-schema.php:2140 lib/messages.php:862
 msgctxt "option label"
 msgid "Product GTIN-13 (EAN)"
 msgstr ""
 
-#: lib/edit-schema.php:2148 lib/messages.php:859
+#: lib/edit-schema.php:2148 lib/messages.php:868
 msgctxt "option label"
 msgid "Product GTIN-12 (UPC)"
 msgstr ""
 
-#: lib/edit-schema.php:2156 lib/messages.php:865
+#: lib/edit-schema.php:2156 lib/messages.php:874
 msgctxt "option label"
 msgid "Product GTIN-8"
 msgstr ""
 
-#: lib/edit-schema.php:2164 lib/messages.php:871
+#: lib/edit-schema.php:2164 lib/messages.php:880
 msgctxt "option label"
 msgid "Product GTIN"
 msgstr ""
 
-#: lib/edit-schema.php:2172 lib/messages.php:883
+#: lib/edit-schema.php:2172 lib/messages.php:892
 msgctxt "option label"
 msgid "Product ISBN"
 msgstr ""
@@ -9646,15 +9668,15 @@ msgid ""
 "Products &gt; General</a> section."
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:249 lib/integ/ecom/woocommerce.php:777
+#: lib/integ/ecom/woocommerce.php:249 lib/integ/ecom/woocommerce.php:778
 msgid "My account page"
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:250 lib/integ/ecom/woocommerce.php:781
+#: lib/integ/ecom/woocommerce.php:250 lib/integ/ecom/woocommerce.php:782
 msgid "Cart page"
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:251 lib/integ/ecom/woocommerce.php:785
+#: lib/integ/ecom/woocommerce.php:251 lib/integ/ecom/woocommerce.php:786
 msgid "Checkout page"
 msgstr ""
 
@@ -9670,27 +9692,27 @@ msgstr ""
 msgid "Suggested attributes:"
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:708
+#: lib/integ/ecom/woocommerce.php:709
 msgid "Products Group"
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:1733
+#: lib/integ/ecom/woocommerce.php:1734
 msgid "World"
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:1960
+#: lib/integ/ecom/woocommerce.php:1961
 msgid ""
 "The rating and review counts provided by WooCommerce for product ID %d are "
 "invalid."
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:1963
+#: lib/integ/ecom/woocommerce.php:1964
 msgid ""
 "The average rating is %.2f, but the rating count is %d and the review count "
 "is %d."
 msgstr ""
 
-#: lib/integ/ecom/woocommerce.php:1966
+#: lib/integ/ecom/woocommerce.php:1967
 msgid "The rating count or the review count must be greater than 0."
 msgstr ""
 
@@ -9738,7 +9760,7 @@ msgid ""
 "The qTranslate-XT integration module requires %1$s version %2$s or better."
 msgstr ""
 
-#: lib/integ/lang/qtranslate-xt.php:37 lib/messages.php:485
+#: lib/integ/lang/qtranslate-xt.php:37 lib/messages.php:490
 msgid "Please update to the latest %1$s version (or at least version %2$s)."
 msgstr ""
 
@@ -9921,13 +9943,13 @@ msgid ""
 "image_make_intermediate_size/"
 msgstr ""
 
-#: lib/media.php:1803 lib/register.php:305 lib/util-cache.php:481
+#: lib/media.php:1803 lib/register.php:305 lib/util-cache.php:483
 #: lib/util.php:901 lib/util.php:1016 lib/util.php:1048 lib/util.php:1086
-#: lib/util.php:3595
+#: lib/util.php:3621
 msgid "%s warning:"
 msgstr ""
 
-#: lib/media.php:1804 lib/util.php:902 lib/util.php:3596
+#: lib/media.php:1804 lib/util.php:902 lib/util.php:3622
 msgid "longer than recommended max of %1$.3f secs"
 msgstr ""
 
@@ -10141,7 +10163,7 @@ msgstr ""
 msgid "Activate an AMP plugin to create and validate AMP pages."
 msgstr ""
 
-#: lib/messages-info-meta.php:266 lib/messages.php:1121 lib/messages.php:1370
+#: lib/messages-info-meta.php:266 lib/messages.php:1130 lib/messages.php:1385
 msgid "Schema markup is disabled."
 msgstr ""
 
@@ -10188,34 +10210,34 @@ msgid ""
 "path."
 msgstr ""
 
-#: lib/messages-info.php:60
+#: lib/messages-info.php:61
 msgid ""
 "After purchasing a %1$s license pack, you will receive an email with "
 "installation instructions and your unique Authentication ID for that license "
 "pack."
 msgstr ""
 
-#: lib/messages-info.php:64
+#: lib/messages-info.php:65
 msgid ""
 "As mentioned in the installation instructions, don't forget that the %1$s "
 "add-on must be active to enable %2$s features and get %2$s updates."
 msgstr ""
 
-#: lib/messages-info.php:82
+#: lib/messages-info.php:84
 msgid ""
 "After purchasing a %1$s license pack, you will receive an email with %2$s "
 "installation instructions and your unique Authentication ID for the license "
 "pack."
 msgstr ""
 
-#: lib/messages-info.php:84
+#: lib/messages-info.php:86
 msgid ""
 "You may enter the Authentication ID in this settings page to define a value "
 "for all sites within the network, or enter the Authentication ID "
 "individually in each site's %1$s settings page."
 msgstr ""
 
-#: lib/messages-info.php:86
+#: lib/messages-info.php:88
 msgid ""
 "If you enter an Authentication ID in this settings page, make sure you have "
 "purchased enough licenses for all sites within the network - for example, to "
@@ -10223,176 +10245,176 @@ msgid ""
 "for a 10 license pack or better."
 msgstr ""
 
-#: lib/messages-info.php:90
+#: lib/messages-info.php:92
 msgid ""
 "WordPress uses the default blog (ie. BLOG_ID_CURRENT_SITE) to manage updates "
 "in the network admin interface, which means the default blog must be "
 "licensed to install %1$s updates."
 msgstr ""
 
-#: lib/messages-info.php:92
+#: lib/messages-info.php:94
 msgid ""
 "To update the %1$s plugin, make sure the %2$s add-on is active on the "
 "default blog, and the default blog is licensed."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/messages-info.php:103 lib/users/add-person.php:163
+#: lib/messages-info.php:105 lib/users/add-person.php:163
 msgid "Contact Info"
 msgstr ""
 
-#: lib/messages-info.php:110
+#: lib/messages-info.php:112
 msgid ""
 "These options allow you to customize contact fields shown in the \"%1$s\" "
 "section of <a href=\"%2$s\">the user profile page</a>."
 msgstr ""
 
-#: lib/messages-info.php:112
+#: lib/messages-info.php:114
 msgid ""
 "Contact information from the user profile can be included in meta tags and "
 "Schema markup."
 msgstr ""
 
-#: lib/messages-info.php:114 lib/messages-tooltip.php:718
+#: lib/messages-info.php:116 lib/messages-tooltip.php:718
 msgid ""
 "You should not modify the <em>%s</em> column unless you have a <em>very</em> "
 "good reason to do so."
 msgstr ""
 
-#: lib/messages-info.php:116 lib/messages-tooltip.php:726
+#: lib/messages-info.php:118 lib/messages-tooltip.php:726
 msgid ""
 "The %s column is for display purposes only and can be changed as you wish."
 msgstr ""
 
-#: lib/messages-info.php:122
+#: lib/messages-info.php:124
 msgid ""
 "Do not enter your contact information here &ndash; these options are for "
 "contact field ids and labels only."
 msgstr ""
 
-#: lib/messages-info.php:124
+#: lib/messages-info.php:126
 msgid ""
 "Enter your personal contact information in <a href=\"%s\">the user profile "
 "page</a>."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/messages-info.php:137
+#: lib/messages-info.php:139
 msgid "About Yourself"
 msgstr ""
 
-#: lib/messages-info.php:142
+#: lib/messages-info.php:144
 msgid ""
 "These options allow you to customize additional fields shown in the \"%1$s\" "
 "section of <a href=\"%2$s\">the user profile page</a>."
 msgstr ""
 
-#: lib/messages-info.php:144
+#: lib/messages-info.php:146
 msgid ""
 "This additional user profile information can be included in meta tags and "
 "Schema markup."
 msgstr ""
 
-#: lib/messages-info.php:154
+#: lib/messages-info.php:156
 msgid ""
 "These options allow you to customize product attribute names (aka attribute "
 "labels) that %s can use to request additional product information from your "
 "e-commerce plugin."
 msgstr ""
 
-#: lib/messages-info.php:156
+#: lib/messages-info.php:158
 msgid ""
 "Note that these are product attribute names that you can create in your e-"
 "commerce plugin and not their values."
 msgstr ""
 
-#: lib/messages-info.php:160
+#: lib/messages-info.php:162
 msgid ""
 "Do not enter product attribute values here &ndash; these options are for "
 "product attribute names only."
 msgstr ""
 
-#: lib/messages-info.php:164
+#: lib/messages-info.php:166
 msgid ""
 "You can create the following product attribute names and enter their "
 "corresponding values in your e-commerce plugin."
 msgstr ""
 
 #. translators: Please ignore - translation uses a different text domain.
-#: lib/messages-info.php:174
+#: lib/messages-info.php:177
 msgid "Used for variations"
 msgstr ""
 
-#: lib/messages-info.php:178 lib/messages-info.php:225
+#: lib/messages-info.php:181 lib/messages-info.php:228
 msgid "An active WooCommerce plugin has been detected."
 msgstr ""
 
-#: lib/messages-info.php:182
+#: lib/messages-info.php:185
 msgid ""
 "See the %s documentation for information on creating and managing product "
 "attributes in WooCommerce."
 msgstr ""
 
-#: lib/messages-info.php:182
+#: lib/messages-info.php:185
 msgid "Managing Product Categories, Tags and Attributes"
 msgstr ""
 
-#: lib/messages-info.php:184
+#: lib/messages-info.php:187
 msgid ""
 "Note that WooCommerce creates a selector on the purchase page for product "
 "attributes used for variations."
 msgstr ""
 
-#: lib/messages-info.php:186
+#: lib/messages-info.php:189
 msgid ""
 "Using the WooCommerce \"%s\" option may not be suitable for unique product "
 "IDs (like GTIN, ISBN, and MPN)."
 msgstr ""
 
-#: lib/messages-info.php:203
+#: lib/messages-info.php:206
 msgid ""
 "These options allow you to customize the custom field names (aka metadata "
 "names) that %s can read to get additional information about the content."
 msgstr ""
 
-#: lib/messages-info.php:205
+#: lib/messages-info.php:208
 msgid ""
 "Custom fields are often used by plugins and themes to store additional data, "
 "but can also be created manually using the WordPress Custom Fields metabox "
 "(enabled in the block editor preferences)."
 msgstr ""
 
-#: lib/messages-info.php:207
+#: lib/messages-info.php:210
 msgid ""
 "Custom field names and their values (for comments, posts, terms, and/or "
 "users) can be <a href=\"%s\">shown by activating these plugins</a>."
 msgstr ""
 
-#: lib/messages-info.php:209
+#: lib/messages-info.php:212
 msgid ""
 "Developers should note that the %1$s filters are applied before the %2$s and "
 "%3$s filters."
 msgstr ""
 
-#: lib/messages-info.php:213
+#: lib/messages-info.php:216
 msgid ""
 "Do not enter custom field values here &ndash; these options are for custom "
 "field names only."
 msgstr ""
 
-#: lib/messages-info.php:217
+#: lib/messages-info.php:220
 msgid ""
 "Use the following custom field names when creating custom fields for your "
 "posts, pages, and custom post types."
 msgstr ""
 
-#: lib/messages-info.php:229
+#: lib/messages-info.php:232
 msgid ""
 "Note that product attributes from WooCommerce have precedence over custom "
 "field values."
 msgstr ""
 
-#: lib/messages-info.php:231
+#: lib/messages-info.php:234
 msgid ""
 "We suggest using a supported third-party plugin to manage Brand, GTIN, ISBN, "
 "and MPN values for variations."
@@ -10400,36 +10422,36 @@ msgstr ""
 
 #. translators: %1$s is "link rel canonical", %2$s is "meta name description",
 #. and %3$s is "meta name robots".
-#: lib/messages-info.php:247
+#: lib/messages-info.php:250
 msgid ""
 "Note that the %1$s, %2$s, and %3$s tags are disabled automatically if "
 "another known SEO plugin is detected."
 msgstr ""
 
-#: lib/messages-info.php:263
+#: lib/messages-info.php:267
 msgid ""
 "%s and WordPress create image files for social sites and search engines "
 "based on the following image dimensions and crop settings."
 msgstr ""
 
-#: lib/messages-info.php:265
+#: lib/messages-info.php:269
 msgid ""
 "Image sizes that use the same dimensions and crop settings will create just "
 "one image file."
 msgstr ""
 
-#: lib/messages-info.php:267
+#: lib/messages-info.php:271
 msgid ""
 "The default dimensions and crop settings from %1$s create only %2$s image "
 "files from an original full size image (provided the original image is large "
 "enough or image upscaling has been enabled)."
 msgstr ""
 
-#: lib/messages-info.php:267
+#: lib/messages-info.php:271
 msgid "five"
 msgstr ""
 
-#: lib/messages-info.php:269
+#: lib/messages-info.php:273
 msgid "You can reload the default image sizes from the %s settings page."
 msgstr ""
 
@@ -10543,7 +10565,7 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-opengraph.php:61
 #: lib/messages-tooltip-meta-opengraph.php:71
-#: lib/messages-tooltip-meta-product.php:87
+#: lib/messages-tooltip-meta-product.php:88
 #: lib/messages-tooltip-meta-schema.php:42
 #: lib/messages-tooltip-meta-schema.php:52
 #: lib/messages-tooltip-meta-schema.php:62
@@ -10927,7 +10949,7 @@ msgid "Awards this product has won."
 msgstr ""
 
 #: lib/messages-tooltip-meta-product.php:40
-#: lib/messages-tooltip-meta-product.php:94
+#: lib/messages-tooltip-meta-product.php:95
 #: lib/messages-tooltip-meta-schema.php:94
 #: lib/messages-tooltip-meta-schema.php:109
 msgid "You may use the <code>%s</code> filter to modify the custom values."
@@ -10935,38 +10957,38 @@ msgstr ""
 
 #. translators: %1$s is a lower case item name, for example 'product Google
 #. category'.
-#: lib/messages-tooltip-meta-product.php:57
+#: lib/messages-tooltip-meta-product.php:58
 #: lib/messages-tooltip-meta-schema.php:208
 msgid ""
 "A custom value for the %1$s, which may be different than the %2$s option "
 "value."
 msgstr ""
 
-#: lib/messages-tooltip-meta-product.php:59
+#: lib/messages-tooltip-meta-product.php:60
 #: lib/messages-tooltip-meta-schema.php:211
 msgid "Select \"[None]\" to exclude the %s from Schema markup and meta tags."
 msgstr ""
 
 #. translators: %s is a singular item reference, for example 'a product size
 #. group'.
-#: lib/messages-tooltip-meta-product.php:64
+#: lib/messages-tooltip-meta-product.php:65
 msgid "A custom value for the %s can be provided for the main product."
 msgstr ""
 
-#: lib/messages-tooltip-meta-product.php:66
+#: lib/messages-tooltip-meta-product.php:67
 msgid ""
 "If product variations are available, the information from each variation may "
 "supersede this value in Schema product offers."
 msgstr ""
 
 #. translators: %s is the option label.
-#: lib/messages-tooltip-meta-product.php:69
+#: lib/messages-tooltip-meta-product.php:70
 msgid ""
 "The <strong>%s</strong> option may be read-only if a custom field or e-"
 "commerce plugin is the authoritative source for this value."
 msgstr ""
 
-#: lib/messages-tooltip-meta-product.php:71
+#: lib/messages-tooltip-meta-product.php:72
 msgid ""
 "In this case, you should update the product information in the custom field "
 "or e-commerce plugin to update this value."
@@ -10980,23 +11002,23 @@ msgstr ""
 #. for example 'a product Google category'.
 #. translators: %1$s is a webpage URL and %2$s is a singular item reference,
 #. for example 'a product Google category'.
-#: lib/messages-tooltip-meta-product.php:77
+#: lib/messages-tooltip-meta-product.php:78
 #: lib/messages-tooltip-meta-schema.php:217
-#: lib/messages-tooltip-meta-schema.php:792 lib/messages-tooltip-plugin.php:835
-#: lib/messages-tooltip-plugin.php:875 lib/messages-tooltip-schema.php:179
+#: lib/messages-tooltip-meta-schema.php:792 lib/messages-tooltip-plugin.php:840
+#: lib/messages-tooltip-plugin.php:880 lib/messages-tooltip-schema.php:179
 #: lib/messages-tooltip-schema.php:381
 msgid ""
 "<a href=\"%1$s\">See this webpage for more information about choosing %2$s "
 "value</a>."
 msgstr ""
 
-#: lib/messages-tooltip-meta-product.php:82
+#: lib/messages-tooltip-meta-product.php:83
 msgid ""
 "Note that the %s value is automatically inherited as a default value by any "
 "child pages (like WooCommerce product variations, for example)."
 msgstr ""
 
-#: lib/messages-tooltip-meta-product.php:91
+#: lib/messages-tooltip-meta-product.php:92
 msgid "You may use the <code>%s</code> filter to modify the default values."
 msgstr ""
 
@@ -11429,7 +11451,7 @@ msgstr ""
 
 #: lib/messages-tooltip-meta-schema.php:602
 #: lib/messages-tooltip-meta-schema.php:618 lib/messages-tooltip-plugin.php:146
-#: lib/submenu/tools.php:34 lib/user.php:65 lib/user.php:1839 lib/user.php:1930
+#: lib/submenu/tools.php:35 lib/user.php:65 lib/user.php:1839 lib/user.php:1930
 #: lib/user.php:2062
 msgctxt "user role"
 msgid "Person"
@@ -12111,7 +12133,7 @@ msgstr ""
 msgid "Your theme does not support the <a href=\"%s\">WordPress Title Tag</a>."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:93 lib/messages.php:1199
+#: lib/messages-tooltip-plugin.php:93 lib/messages.php:1212
 msgid "https://codex.wordpress.org/Title_Tag"
 msgstr ""
 
@@ -12131,7 +12153,7 @@ msgid ""
 "title in the browser tab."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:110 lib/messages.php:275
+#: lib/messages-tooltip-plugin.php:110 lib/messages.php:277
 msgid ""
 "The use of WordPress content filters allows %s to fully render your content "
 "text for meta tag descriptions and detect additional images and/or embedded "
@@ -12144,7 +12166,7 @@ msgid ""
 "%s by default."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:114 lib/messages.php:281
+#: lib/messages-tooltip-plugin.php:114 lib/messages.php:283
 msgid ""
 "If you use shortcodes in your content text, this option should be enabled - "
 "IF YOU EXPERIENCE WEBPAGE LAYOUT OR PERFORMANCE ISSUES AFTER ENABLING THIS "
@@ -12234,14 +12256,14 @@ msgid ""
 "tags."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:184 lib/messages.php:256
+#: lib/messages-tooltip-plugin.php:184 lib/messages.php:257
 msgid ""
 "Users may upload small images to the Media Library without knowing that "
 "WordPress creates (or tries to create) several different image sizes from "
 "the uploaded originals."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:186 lib/messages.php:258
+#: lib/messages-tooltip-plugin.php:186 lib/messages.php:259
 msgid ""
 "Uploading small images to the Media Library means that WordPress cannot "
 "create image sizes that are larger than the uploaded image, and "
@@ -12249,7 +12271,7 @@ msgid ""
 "sizes</strong>."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:188 lib/messages.php:260
+#: lib/messages-tooltip-plugin.php:188 lib/messages.php:261
 msgid ""
 "Providing social sites and search engines with correctly sized images is "
 "highly recommended, so this option should be enabled if possible, to double-"
@@ -12409,11 +12431,11 @@ msgid ""
 msgstr ""
 
 #. translators: %1$s is the "Webpage Title Tag" option label.
-#: lib/messages-tooltip-plugin.php:344
+#: lib/messages-tooltip-plugin.php:345
 msgid "The SEO site name suffix for the %1$s option value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:346 lib/submenu/general.php:116
+#: lib/messages-tooltip-plugin.php:347 lib/submenu/general.php:116
 #: lib/submenu/general.php:153
 msgctxt "option label"
 msgid "Site Name"
@@ -12421,18 +12443,18 @@ msgstr ""
 
 #. translators: %1$s is the "Site Name" option label, %2$s is the
 #. "%%sitename%%" inline variable.
-#: lib/messages-tooltip-plugin.php:350
+#: lib/messages-tooltip-plugin.php:352
 msgid ""
 "The default SEO site name suffix is the %1$s value (aka %2$s inline "
 "variable)."
 msgstr ""
 
 #. translators: %1$s is the "Webpage Title Tag" option label.
-#: lib/messages-tooltip-plugin.php:361
+#: lib/messages-tooltip-plugin.php:364
 msgid "The SEO tagline suffix for the %1$s option value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:363 lib/submenu/general.php:122
+#: lib/messages-tooltip-plugin.php:366 lib/submenu/general.php:122
 #: lib/submenu/general.php:164
 msgctxt "option label"
 msgid "Site Description"
@@ -12440,407 +12462,407 @@ msgstr ""
 
 #. translators: %1$s is the "Site Description" option label, %2$s is the
 #. "%%sitedesc%%" inline variable.
-#: lib/messages-tooltip-plugin.php:367
+#: lib/messages-tooltip-plugin.php:371
 msgid ""
 "The default SEO tagline suffix is the %1$s value (aka %2$s inline variable)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:374
+#: lib/messages-tooltip-plugin.php:378
 msgid ""
 "Image <code>alt</code> text used in descriptions can be prefixed with an "
 "optional string."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:376 lib/messages-tooltip-plugin.php:387
-#: lib/messages-tooltip-plugin.php:398 lib/messages-tooltip-plugin.php:407
-#: lib/messages-tooltip-plugin.php:416 lib/messages-tooltip-plugin.php:425
-#: lib/messages-tooltip-plugin.php:439 lib/messages-tooltip-plugin.php:448
-#: lib/messages-tooltip-plugin.php:457 lib/messages-tooltip-plugin.php:466
-#: lib/messages-tooltip-plugin.php:475 lib/messages-tooltip-plugin.php:487
-#: lib/messages-tooltip-plugin.php:496 lib/messages-tooltip-plugin.php:505
-#: lib/messages-tooltip-plugin.php:514 lib/messages-tooltip-plugin.php:523
-#: lib/messages-tooltip-plugin.php:532 lib/messages-tooltip-plugin.php:541
-#: lib/messages-tooltip-plugin.php:550 lib/messages-tooltip-plugin.php:559
-#: lib/messages-tooltip-plugin.php:568 lib/messages-tooltip-plugin.php:577
-#: lib/messages-tooltip-plugin.php:586
+#: lib/messages-tooltip-plugin.php:380 lib/messages-tooltip-plugin.php:391
+#: lib/messages-tooltip-plugin.php:402 lib/messages-tooltip-plugin.php:411
+#: lib/messages-tooltip-plugin.php:420 lib/messages-tooltip-plugin.php:429
+#: lib/messages-tooltip-plugin.php:444 lib/messages-tooltip-plugin.php:453
+#: lib/messages-tooltip-plugin.php:462 lib/messages-tooltip-plugin.php:471
+#: lib/messages-tooltip-plugin.php:480 lib/messages-tooltip-plugin.php:492
+#: lib/messages-tooltip-plugin.php:501 lib/messages-tooltip-plugin.php:510
+#: lib/messages-tooltip-plugin.php:519 lib/messages-tooltip-plugin.php:528
+#: lib/messages-tooltip-plugin.php:537 lib/messages-tooltip-plugin.php:546
+#: lib/messages-tooltip-plugin.php:555 lib/messages-tooltip-plugin.php:564
+#: lib/messages-tooltip-plugin.php:573 lib/messages-tooltip-plugin.php:582
+#: lib/messages-tooltip-plugin.php:591
 msgid "The default value is \"<em>%s</em>\"."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:379
+#: lib/messages-tooltip-plugin.php:383
 msgid ""
 "Leave this option blank to prevent the image <code>alt</code> text from "
 "being prefixed."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:385
+#: lib/messages-tooltip-plugin.php:389
 msgid ""
 "Caption paragraphs found with the \"wp-caption-text\" CSS class can be "
 "prefixed with an optional string."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:390
+#: lib/messages-tooltip-plugin.php:394
 msgid ""
 "Leave this option blank to prevent caption paragraphs from being prefixed."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:396
+#: lib/messages-tooltip-plugin.php:400
 msgid "The comment title used for Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:405
+#: lib/messages-tooltip-plugin.php:409
 msgid "The comment title used for Schema markup when the comment has a parent."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:414
+#: lib/messages-tooltip-plugin.php:418
 msgid "The comment title used for Schema markup when the comment has a rating."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:423
+#: lib/messages-tooltip-plugin.php:427
 msgid "The product variation title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:436
+#: lib/messages-tooltip-plugin.php:441
 msgid ""
 "The RSS feed title tag value when the %1$s option is not \"<em>%2$s</em>\"."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:446
+#: lib/messages-tooltip-plugin.php:451
 msgid "The 404 page title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:455
+#: lib/messages-tooltip-plugin.php:460
 msgid "The 404 page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:464
+#: lib/messages-tooltip-plugin.php:469
 msgid "A fallback title to use when there is no title text available."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:473
+#: lib/messages-tooltip-plugin.php:478
 msgid ""
 "A fallback description to use when there is no description text available."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:485
+#: lib/messages-tooltip-plugin.php:490
 msgid ""
 "The term (categories, tags, and custom taxonomy terms) title used for meta "
 "tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:494
+#: lib/messages-tooltip-plugin.php:499
 msgid ""
 "A fallback term (categories, tags, and custom taxonomy terms) description "
 "used for meta tags and Schema markup when the term description is empty."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:503
+#: lib/messages-tooltip-plugin.php:508
 msgid "The author title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:512
+#: lib/messages-tooltip-plugin.php:517
 msgid ""
 "A fallback author description used for meta tags and Schema markup when the "
 "author description is empty."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:521
+#: lib/messages-tooltip-plugin.php:526
 msgid "The search results page title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:530
+#: lib/messages-tooltip-plugin.php:535
 msgid ""
 "The search results page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:539
+#: lib/messages-tooltip-plugin.php:544
 msgid "The yearly archive page title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:548
+#: lib/messages-tooltip-plugin.php:553
 msgid ""
 "The yearly archive page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:557
+#: lib/messages-tooltip-plugin.php:562
 msgid "The monthly archive page title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:566
+#: lib/messages-tooltip-plugin.php:571
 msgid ""
 "The monthly archive page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:575
+#: lib/messages-tooltip-plugin.php:580
 msgid "The daily archive page title used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:584
+#: lib/messages-tooltip-plugin.php:589
 msgid ""
 "The daily archive page description used for meta tags and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:596
+#: lib/messages-tooltip-plugin.php:601
 msgid "Select a preferred format for the Open Graph Type drop-down options."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:602
+#: lib/messages-tooltip-plugin.php:607
 msgid "Select a preferred format for the Schema Type drop-down options."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:610
+#: lib/messages-tooltip-plugin.php:615
 msgid "Show a \"%s\" menu in the admin toolbar."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:618
+#: lib/messages-tooltip-plugin.php:623
 msgid "Optionally remove settings pages from the %s menu."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:626
+#: lib/messages-tooltip-plugin.php:631
 msgid ""
 "Add or remove the %s metabox from editing pages for posts, pages, custom "
 "post types, terms (categories and tags), and user profile pages."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:632
+#: lib/messages-tooltip-plugin.php:637
 msgid ""
 "Additional columns can be included by default in the admin list tables for "
 "posts, pages, custom post types, terms (categories and tags), and user "
 "profile pages."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:634
+#: lib/messages-tooltip-plugin.php:639
 msgid ""
 "Users can also hide columns by using the <em>Screen Options</em> tab when "
 "viewing admin list tables."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:645
+#: lib/messages-tooltip-plugin.php:650
 msgid ""
 "A customized image for each author can be selected in the WordPress user "
 "profile %s metabox."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:648
+#: lib/messages-tooltip-plugin.php:653
 msgid ""
 "If a custom image has not been selected, fallback to using the author's "
 "Gravatar image."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:656
+#: lib/messages-tooltip-plugin.php:661
 msgid ""
 "The requested Gravatar image width and height (a number from 1 to 2048)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:658
+#: lib/messages-tooltip-plugin.php:663
 msgid ""
 "Note that users often upload low resolution images to Gravatar, so choosing "
 "a larger image size may result in pixelation and lower-quality images."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:660
+#: lib/messages-tooltip-plugin.php:665
 msgid "The default Gravatar image size is %d pixels."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:666
+#: lib/messages-tooltip-plugin.php:671
 msgid ""
 "Check the content for embedded media URLs from supported media providers "
 "(Vimeo, Wistia, YouTube, etc.)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:668
+#: lib/messages-tooltip-plugin.php:673
 msgid ""
 "When a supported media URL is found, an API connection to the provider can "
 "be made to retrieve additional information about the media (preview image "
 "URL, oembed player URL, video width and height, etc.)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:677
+#: lib/messages-tooltip-plugin.php:682
 msgid ""
 "A preferred URL shortening service used for the <code>%s</code> HTML tag "
 "value, Schema markup, and social sharing buttons."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:685
+#: lib/messages-tooltip-plugin.php:690
 msgid ""
 "Only shorten URLs that are longer than this length (default is %d "
 "characters)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:691
+#: lib/messages-tooltip-plugin.php:696
 msgid ""
 "Use the selected URL shortening service to replace the WordPress <code>%s</"
 "code> function value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:693
+#: lib/messages-tooltip-plugin.php:698
 msgid ""
 "If the URL shortening service is set to \"%1$s\" then checking or unchecking "
 "option has no effect on the WordPress <code>%2$s</code> function as there is "
 "no URL shortening service available to replace its value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:699
+#: lib/messages-tooltip-plugin.php:704
 msgid ""
 "Use the selected URL shortening service to replace the WordPress <code>%s</"
 "code> HTML tag."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:705
+#: lib/messages-tooltip-plugin.php:710
 msgid "The Bitly shortening service requires an Access Token to shorten URLs."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:707
+#: lib/messages-tooltip-plugin.php:712
 msgid ""
 "<a href=\"%s\">You can create an Access Token in your Bitly profile "
 "settings</a> and enter its value here."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:713
+#: lib/messages-tooltip-plugin.php:718
 msgid ""
 "An optional Bitly short domain to use - either bit.ly, j.mp, bitly.com, or "
 "another custom short domain."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:715
+#: lib/messages-tooltip-plugin.php:720
 msgid ""
 "If no value is entered here, the short domain selected in your Bitly account "
 "settings will be used."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:721
+#: lib/messages-tooltip-plugin.php:726
 msgid ""
 "An optional <a href=\"%s\">Bitly group name to organize your Bitly account "
 "links</a>."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:728
+#: lib/messages-tooltip-plugin.php:733
 msgid ""
 "The DLMY.App secret API Key can be found in the DLMY.App user account &gt; "
 "Tools &gt; Developer API webpage."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:734
+#: lib/messages-tooltip-plugin.php:739
 msgid ""
 "To use Ow.ly as your preferred shortening service, you must provide the Ow."
 "ly API Key for this website (complete this form to <a href=\"%s\">Request Ow."
 "ly API Access</a>)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:740
+#: lib/messages-tooltip-plugin.php:745
 msgid ""
 "The URL to <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening "
 "service."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:745
+#: lib/messages-tooltip-plugin.php:750
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, enter a configured username (see YOURLS Token for an alternative to "
 "the username / password options)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:751
+#: lib/messages-tooltip-plugin.php:756
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, enter a configured user password (see YOURLS Token for an "
 "alternative to the username / password options)."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:757
+#: lib/messages-tooltip-plugin.php:762
 msgid ""
 "If <a href=\"%s\">Your Own URL Shortener</a> (YOURLS) shortening service is "
 "private, you can use a token string for authentication instead of a "
 "username / password combination."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:766
+#: lib/messages-tooltip-plugin.php:771
 msgid ""
 "An external service API used to retrieve ratings and reviews for meta tags "
 "and Schema markup."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:772
+#: lib/messages-tooltip-plugin.php:777
 msgid "The maximum number of reviews retrieved from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:778
+#: lib/messages-tooltip-plugin.php:783
 msgid "The maximum age (in months) of reviews retrieved from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:784
+#: lib/messages-tooltip-plugin.php:789
 msgid ""
 "Get ratings and reviews for the selected post types from the service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:791
+#: lib/messages-tooltip-plugin.php:796
 msgid ""
 "Your Judge.me shop domain and token are required to retrieve ratings and "
 "reviews from the Judge.me service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:798
+#: lib/messages-tooltip-plugin.php:803
 msgid ""
 "Your unique Shopper Approved site ID and API token values are required to "
 "retrieve ratings and reviews from the Shopper Approved service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:800
+#: lib/messages-tooltip-plugin.php:805
 msgid ""
 "<a href=\"%s\">Login to your Shopper Approved account and go to the API "
 "Dashboard</a>, then scroll down to find your Site ID and API Token."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:807
+#: lib/messages-tooltip-plugin.php:812
 msgid ""
 "Your unique Stamped.io store hash and API public key values are required to "
 "retrieve ratings and reviews from the Stamped.io service API."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:824
+#: lib/messages-tooltip-plugin.php:829
 msgid ""
 "The product attribute name allows %s to request a product attribute value "
 "from an e-commerce plugin."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:829
+#: lib/messages-tooltip-plugin.php:834
 msgid "The default attribute name is \"%s\"."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:841
+#: lib/messages-tooltip-plugin.php:846
 msgid ""
 "The product attribute value returned by the e-commerce plugin can be an "
 "empty string or one of these values (case sensitive): %s"
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:846 lib/messages-tooltip-plugin.php:887
+#: lib/messages-tooltip-plugin.php:851 lib/messages-tooltip-plugin.php:892
 msgid "Note that the \"%s\" option supports multiple values."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:848
+#: lib/messages-tooltip-plugin.php:853
 msgid ""
 "The product attribute string will be split using the comma \",\" character."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:867
+#: lib/messages-tooltip-plugin.php:872
 msgid ""
 "If your theme or another plugin provides a custom field (aka metadata) for "
 "%s, you may enter its custom field name here."
 msgstr ""
 
 #. translators: %1$s is the metabox name, %2$s is the option name.
-#: lib/messages-tooltip-plugin.php:870
+#: lib/messages-tooltip-plugin.php:875
 msgid ""
 "If a custom field matching this name is found, its value will be imported "
 "for the %1$s \"%2$s\" option value."
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:881
+#: lib/messages-tooltip-plugin.php:886
 msgid ""
 "The custom field value can be an empty string or one of these values (case "
 "sensitive): %s"
 msgstr ""
 
-#: lib/messages-tooltip-plugin.php:889
+#: lib/messages-tooltip-plugin.php:894
 msgid ""
 "If the custom field value is a string, it will be split on the end of line "
 "character."
@@ -13305,7 +13327,7 @@ msgid ""
 "Pinterest Pin It browser button from suggesting these images."
 msgstr ""
 
-#: lib/messages-tooltip.php:351 lib/messages.php:1375
+#: lib/messages-tooltip.php:351 lib/messages.php:1390
 #: lib/submenu/general.php:370
 msgctxt "option label"
 msgid "Add Hidden Image for Pinterest"
@@ -13530,253 +13552,253 @@ msgctxt "plugin action link"
 msgid "Purchase %s Add-on"
 msgstr ""
 
-#: lib/messages.php:254 lib/messages.php:273 lib/messages.php:585
+#: lib/messages.php:255 lib/messages.php:275 lib/messages.php:594
 msgid "The %s advanced option is currently disabled."
 msgstr ""
 
-#: lib/messages.php:279
+#: lib/messages.php:281
 msgid ""
 "Many themes and plugins have badly coded content filters, so this option is "
 "disabled by default."
 msgstr ""
 
-#: lib/messages.php:297
+#: lib/messages.php:299
 msgid ""
 "Note that correct image sizes are required for several markup standards, "
 "including Google Rich Results."
 msgstr ""
 
-#: lib/messages.php:299
+#: lib/messages.php:301
 msgid ""
 "Correct image sizes also improve click through rates by presenting your "
 "content at its best on social sites and in search results."
 msgstr ""
 
-#: lib/messages.php:301
+#: lib/messages.php:303
 msgid "Consider replacing the original image with a higher resolution version."
 msgstr ""
 
-#: lib/messages.php:305
+#: lib/messages.php:307
 msgid ""
 "A larger image can also be uploaded and/or selected in the %1$s metabox "
 "under the %2$s tab."
 msgstr ""
 
-#: lib/messages.php:308
+#: lib/messages.php:310
 msgid ""
 "See <a href=\"%s\">Why shouldn't I upload small images to the media library?"
 "</a> for more information on how WordPress uses high resolution images and "
 "automatically creates smaller images from them."
 msgstr ""
 
-#: lib/messages.php:336
+#: lib/messages.php:338
 msgctxt "lib file description"
 msgid "Image Sizes"
 msgstr ""
 
-#: lib/messages.php:340
+#: lib/messages.php:342
 msgid "Actions available to resolve this issue, in order of preference:"
 msgstr ""
 
-#: lib/messages.php:346
+#: lib/messages.php:348
 msgid "Replace the uploaded full size image with a higher resolution version."
 msgstr ""
 
-#: lib/messages.php:351
+#: lib/messages.php:353
 msgid "Select a higher resolution image under the %1$s &gt; %2$s tab."
 msgstr ""
 
-#: lib/messages.php:357
+#: lib/messages.php:359
 msgid "Enable the %s option to use attached images (recommended)."
 msgstr ""
 
-#: lib/messages.php:363
+#: lib/messages.php:365
 msgid "Enable the %s option to search the content text for more images."
 msgstr ""
 
-#: lib/messages.php:366
+#: lib/messages.php:368
 msgid "Disable the %s option if uploaded content images are too small."
 msgstr ""
 
-#: lib/messages.php:371
+#: lib/messages.php:373
 msgid "Enable the %s option."
 msgstr ""
 
-#: lib/messages.php:373
+#: lib/messages.php:375
 msgid "Increase the %s option value."
 msgstr ""
 
-#: lib/messages.php:384
+#: lib/messages.php:386
 msgid "Reduce the image size dimensions in the %s settings page."
 msgstr ""
 
-#: lib/messages.php:389
+#: lib/messages.php:391
 msgid "Disable the %s option (not recommended)."
 msgstr ""
 
-#: lib/messages.php:408
+#: lib/messages.php:410
 msgid ""
 "An Open Graph %1$s meta tag could not be generated from this content or its "
 "custom %2$s metabox options."
 msgstr ""
 
-#: lib/messages.php:411
+#: lib/messages.php:413
 msgid ""
 "Facebook requires at least one %1$s meta tag to render shared content "
 "correctly."
 msgstr ""
 
-#: lib/messages.php:422
+#: lib/messages.php:424
 msgid ""
 "A Schema %1$s property could not be generated from this content or its "
 "custom %2$s metabox options."
 msgstr ""
 
-#: lib/messages.php:427
+#: lib/messages.php:429
 msgid "Google requires at least one %1$s property for this Schema type."
 msgstr ""
 
-#: lib/messages.php:432
+#: lib/messages.php:434
 msgid "Google requires at least one %1$s property for the Schema %2$s type."
 msgstr ""
 
-#: lib/messages.php:443
+#: lib/messages.php:446
 msgid ""
 "An Authentication ID for %1$s has been entered in the %2$s settings page but "
 "the plugin has not been installed yet."
 msgstr ""
 
-#: lib/messages.php:445
+#: lib/messages.php:448
 msgid ""
 "You can install and activate the %3$s plugin from the %2$s settings page."
 msgstr ""
 
-#: lib/messages.php:454
+#: lib/messages.php:458
 msgid ""
 "An Authentication ID for %1$s has been entered in the %2$s settings page but "
 "the %3$s version has not been installed yet."
 msgstr ""
 
-#: lib/messages.php:456
+#: lib/messages.php:460
 msgid "Don't forget to update the plugin to install the latest %3$s version."
 msgstr ""
 
-#: lib/messages.php:471
+#: lib/messages.php:476
 msgctxt "tooltip fragment"
 msgid "ratings and reviews"
 msgstr ""
 
-#: lib/messages.php:473
+#: lib/messages.php:478
 msgid ""
 "WooCommerce product reviews are not compatible with the selected %s service "
 "API."
 msgstr ""
 
-#: lib/messages.php:476
+#: lib/messages.php:481
 msgid ""
 "Please choose another %1$s or <a href=\"%2$s\">disable product reviews in "
 "WooCommerce</a>."
 msgstr ""
 
-#: lib/messages.php:483 lib/register.php:314
+#: lib/messages.php:488 lib/register.php:314
 msgid ""
 "You are using %1$s version %2$s - <a href=\"%3$s\">this %1$s version is "
 "outdated, unsupported, possibly insecure</a>, and may lack important updates "
 "and features."
 msgstr ""
 
-#: lib/messages.php:504
+#: lib/messages.php:511
 msgid ""
 "An Authentication ID has been entered in the %1$s settings page, but the "
 "%2$s add-on is not active."
 msgstr ""
 
-#: lib/messages.php:506
+#: lib/messages.php:513
 msgid ""
 "The %1$s add-on is required to enable %2$s features and get %2$s updates."
 msgstr ""
 
-#: lib/messages.php:510
+#: lib/messages.php:517
 msgid ""
 "You can install and activate the %1$s add-on from the %2$s settings page."
 msgstr ""
 
-#: lib/messages.php:514
+#: lib/messages.php:521
 msgid ""
 "You can activate the %1$s add-on from <a href=\"%2$s\">the WordPress Plugins "
 "page</a>."
 msgstr ""
 
-#: lib/messages.php:517
+#: lib/messages.php:524
 msgid ""
 "Once the %1$s add-on is active, %2$s updates may be available for the %3$s "
 "plugin."
 msgstr ""
 
-#: lib/messages.php:528
+#: lib/messages.php:535
 msgctxt "submit button"
 msgid "Check for Plugin Updates"
 msgstr ""
 
-#: lib/messages.php:531
+#: lib/messages.php:539
 msgid "Updates"
 msgstr ""
 
-#: lib/messages.php:534
+#: lib/messages.php:542
 msgid ""
 "%1$s version %2$s requires the use of %3$s version %4$s or newer (version "
 "%5$s is currently installed)."
 msgstr ""
 
 #. translators: %1$s is the WPSSO Update Manager add-on name.
-#: lib/messages.php:537
+#: lib/messages.php:545
 msgid ""
 "If an update for the %1$s add-on is not available under the WordPress %2$s "
 "page, use the <em>%3$s</em> button in the %4$s settings page to force an "
 "immediate refresh of the plugin update information."
 msgstr ""
 
-#: lib/messages.php:566 lib/submenu/advanced.php:36
+#: lib/messages.php:574 lib/submenu/advanced.php:36
 msgctxt "metabox title"
 msgid "Attributes and Metadata"
 msgstr ""
 
-#: lib/messages.php:567 lib/submenu/advanced.php:210
+#: lib/messages.php:575 lib/submenu/advanced.php:210
 msgctxt "metabox tab"
 msgid "Product Attributes"
 msgstr ""
 
-#: lib/messages.php:569
+#: lib/messages.php:577
 msgid "%1$s can read additional WooCommerce product attributes: %2$s."
 msgstr ""
 
-#: lib/messages.php:572
+#: lib/messages.php:580
 msgid ""
 "You can view and modify the complete list of supported product attributes "
 "under the %s tab."
 msgstr ""
 
-#: lib/messages.php:587
+#: lib/messages.php:596
 msgid "WooCommerce product variations are children of their product page."
 msgstr ""
 
-#: lib/messages.php:589
+#: lib/messages.php:598
 msgid ""
 "Unless you have an image selected for each product variation, we recommend "
 "enabling this option."
 msgstr ""
 
-#: lib/messages.php:600
+#: lib/messages.php:609
 msgid "The %1$s constant definition in your %2$s file contains a variable."
 msgstr ""
 
-#: lib/messages.php:602
+#: lib/messages.php:611
 msgid ""
 "WordPress uses the %s constant to provide a single unique canonical URL for "
 "each webpage and Media Library content."
 msgstr ""
 
-#: lib/messages.php:604
+#: lib/messages.php:613
 msgid ""
 "A changing %s value will create different canonical URLs in your webpages, "
 "leading to duplicate content penalties from Google, incorrect social share "
@@ -13784,62 +13806,62 @@ msgid ""
 "certificate errors."
 msgstr ""
 
-#: lib/messages.php:606
+#: lib/messages.php:615
 msgid ""
 "Please update your %1$s file and provide a fixed, non-variable value for the "
 "%2$s constant."
 msgstr ""
 
-#: lib/messages.php:623
+#: lib/messages.php:632
 msgid "Premium plugin support."
 msgstr ""
 
-#: lib/messages.php:633
+#: lib/messages.php:642
 msgid "The %s plugin includes:"
 msgstr ""
 
-#: lib/messages.php:639
+#: lib/messages.php:648
 msgid ""
 "<strong><a href=\"%s\">Customize advanced settings</a></strong>, including "
 "image sizes, video services, shortening services, default types, contact "
 "fields, product attributes, custom fields, and more."
 msgstr ""
 
-#: lib/messages.php:641
+#: lib/messages.php:650
 msgid ""
 "<strong>Get video details from video hosting platforms</strong> (Facebook, "
 "Gravatar, SlideShare, Soundcloud, Vimeo, Wistia, Youtube)."
 msgstr ""
 
-#: lib/messages.php:643
+#: lib/messages.php:652
 msgid ""
 "<strong>Get short URLs from shortening services</strong> (Bitly, DLMY.App, "
 "Ow.ly, TinyURL, YOURLS)."
 msgstr ""
 
-#: lib/messages.php:653
+#: lib/messages.php:662
 msgid ""
 "<strong>Development of %s is driven by user requests</strong> - we welcome "
 "all your comments and suggestions."
 msgstr ""
 
-#: lib/messages.php:663
+#: lib/messages.php:672
 msgid ""
 "Great ratings are an excellent way to ensure the continued development of "
 "your favorite plugins."
 msgstr ""
 
-#: lib/messages.php:667
+#: lib/messages.php:676
 msgid ""
 "Without new ratings, plugins and add-ons that you and your site depend on "
 "could be discontinued prematurely."
 msgstr ""
 
-#: lib/messages.php:669
+#: lib/messages.php:678
 msgid "Don't let that happen!"
 msgstr ""
 
-#: lib/messages.php:671
+#: lib/messages.php:680
 msgid ""
 "Rate your active plugins today - it only takes a few seconds to rate a "
 "plugin!"
@@ -13847,747 +13869,747 @@ msgstr ""
 
 #. translators: %s is the wordpress.org URL for the WPSSO User Locale Selector
 #. add-on.
-#: lib/messages.php:691
+#: lib/messages.php:700
 msgid ""
 "This option is localized - <a href=\"%s\">you may change the WordPress "
 "locale</a> to define alternate values for different languages."
 msgstr ""
 
-#: lib/messages.php:725
+#: lib/messages.php:734
 msgctxt "tooltip fragment"
 msgid "Microdata type URLs"
 msgstr ""
 
-#: lib/messages.php:726
+#: lib/messages.php:735
 msgctxt "tooltip fragment"
 msgid "additional microdata type URLs"
 msgstr ""
 
-#: lib/messages.php:727
+#: lib/messages.php:736
 msgid "https://schema.org/additionalType"
 msgstr ""
 
-#: lib/messages.php:732
+#: lib/messages.php:741
 msgctxt "tooltip fragment"
 msgid "article section"
 msgstr ""
 
-#: lib/messages.php:733
+#: lib/messages.php:742
 msgctxt "tooltip fragment"
 msgid "an article section"
 msgstr ""
 
-#: lib/messages.php:734
+#: lib/messages.php:743
 msgid "https://schema.org/articleSection"
 msgstr ""
 
-#: lib/messages.php:739
+#: lib/messages.php:748
 msgctxt "tooltip fragment"
 msgid "book author name"
 msgstr ""
 
-#: lib/messages.php:740
+#: lib/messages.php:749
 msgctxt "tooltip fragment"
 msgid "a book author name"
 msgstr ""
 
-#: lib/messages.php:744
+#: lib/messages.php:753
 msgctxt "tooltip fragment"
 msgid "book ISBN"
 msgstr ""
 
-#: lib/messages.php:745 lib/messages.php:885
+#: lib/messages.php:754 lib/messages.php:894
 msgctxt "tooltip fragment"
 msgid "an ISBN code (aka International Standard Book Number)"
 msgstr ""
 
-#: lib/messages.php:746 lib/messages.php:850 lib/messages.php:856
-#: lib/messages.php:862 lib/messages.php:868 lib/messages.php:874
-#: lib/messages.php:886
+#: lib/messages.php:755 lib/messages.php:859 lib/messages.php:865
+#: lib/messages.php:871 lib/messages.php:877 lib/messages.php:883
+#: lib/messages.php:895
 msgid "https://support.google.com/merchants/answer/6324461"
 msgstr ""
 
-#: lib/messages.php:750 lib/messages.php:751
+#: lib/messages.php:759 lib/messages.php:760
 msgctxt "tooltip fragment"
 msgid "how-to steps"
 msgstr ""
 
-#: lib/messages.php:755 lib/messages.php:756
+#: lib/messages.php:764 lib/messages.php:765
 msgctxt "tooltip fragment"
 msgid "how-to supplies"
 msgstr ""
 
-#: lib/messages.php:760 lib/messages.php:761
+#: lib/messages.php:769 lib/messages.php:770
 msgctxt "tooltip fragment"
 msgid "how-to tools"
 msgstr ""
 
-#: lib/messages.php:764
+#: lib/messages.php:773
 msgctxt "option label"
 msgid "Image URL"
 msgstr ""
 
-#: lib/messages.php:765
+#: lib/messages.php:774
 msgctxt "tooltip fragment"
 msgid "image URL"
 msgstr ""
 
-#: lib/messages.php:766
+#: lib/messages.php:775
 msgctxt "tooltip fragment"
 msgid "an image URL"
 msgstr ""
 
-#: lib/messages.php:770
+#: lib/messages.php:779
 msgctxt "tooltip fragment"
 msgid "product adult type"
 msgstr ""
 
-#: lib/messages.php:771
+#: lib/messages.php:780
 msgctxt "tooltip fragment"
 msgid "a product adult type"
 msgstr ""
 
-#: lib/messages.php:772
+#: lib/messages.php:781
 msgid "https://support.google.com/merchants/answer/6324508"
-msgstr ""
-
-#: lib/messages.php:778
-msgctxt "tooltip fragment"
-msgid "product age group"
-msgstr ""
-
-#: lib/messages.php:779
-msgctxt "tooltip fragment"
-msgid "a product age group"
-msgstr ""
-
-#: lib/messages.php:780
-msgid "https://support.google.com/merchants/answer/6324463"
-msgstr ""
-
-#: lib/messages.php:786
-msgctxt "tooltip fragment"
-msgid "product availability"
 msgstr ""
 
 #: lib/messages.php:787
 msgctxt "tooltip fragment"
-msgid "a product availability"
+msgid "product age group"
 msgstr ""
 
 #: lib/messages.php:788
+msgctxt "tooltip fragment"
+msgid "a product age group"
+msgstr ""
+
+#: lib/messages.php:789
+msgid "https://support.google.com/merchants/answer/6324463"
+msgstr ""
+
+#: lib/messages.php:795
+msgctxt "tooltip fragment"
+msgid "product availability"
+msgstr ""
+
+#: lib/messages.php:796
+msgctxt "tooltip fragment"
+msgid "a product availability"
+msgstr ""
+
+#: lib/messages.php:797
 msgid "https://support.google.com/merchants/answer/6324448"
 msgstr ""
 
-#: lib/messages.php:793
+#: lib/messages.php:802
 msgctxt "tooltip fragment"
 msgid "product brand"
 msgstr ""
 
-#: lib/messages.php:794
+#: lib/messages.php:803
 msgctxt "tooltip fragment"
 msgid "a product brand"
 msgstr ""
 
-#: lib/messages.php:795
+#: lib/messages.php:804
 msgid "https://support.google.com/merchants/answer/6324351"
-msgstr ""
-
-#: lib/messages.php:800
-msgctxt "tooltip fragment"
-msgid "product Google category"
-msgstr ""
-
-#: lib/messages.php:801
-msgctxt "tooltip fragment"
-msgid "a product Google category"
-msgstr ""
-
-#: lib/messages.php:802
-msgid "https://support.google.com/merchants/answer/6324436"
 msgstr ""
 
 #: lib/messages.php:809
 msgctxt "tooltip fragment"
-msgid "product color"
+msgid "product Google category"
 msgstr ""
 
 #: lib/messages.php:810
 msgctxt "tooltip fragment"
-msgid "a product color"
+msgid "a product Google category"
 msgstr ""
 
 #: lib/messages.php:811
+msgid "https://support.google.com/merchants/answer/6324436"
+msgstr ""
+
+#: lib/messages.php:818
+msgctxt "tooltip fragment"
+msgid "product color"
+msgstr ""
+
+#: lib/messages.php:819
+msgctxt "tooltip fragment"
+msgid "a product color"
+msgstr ""
+
+#: lib/messages.php:820
 msgid "https://support.google.com/merchants/answer/6324487"
 msgstr ""
 
-#: lib/messages.php:815
+#: lib/messages.php:824
 msgctxt "tooltip fragment"
 msgid "product condition"
 msgstr ""
 
-#: lib/messages.php:816
+#: lib/messages.php:825
 msgctxt "tooltip fragment"
 msgid "a product condition"
 msgstr ""
 
-#: lib/messages.php:817
+#: lib/messages.php:826
 msgid "https://support.google.com/merchants/answer/6324469"
 msgstr ""
 
-#: lib/messages.php:821
+#: lib/messages.php:830
 msgctxt "option label"
 msgid "Product Currency"
 msgstr ""
 
-#: lib/messages.php:822
+#: lib/messages.php:831
 msgctxt "tooltip fragment"
 msgid "product currency"
 msgstr ""
 
-#: lib/messages.php:823
+#: lib/messages.php:832
 msgctxt "tooltip fragment"
 msgid "a product currency"
 msgstr ""
 
-#: lib/messages.php:827
+#: lib/messages.php:836
 msgctxt "tooltip fragment"
 msgid "product energy efficiency rating"
 msgstr ""
 
-#: lib/messages.php:828
+#: lib/messages.php:837
 msgctxt "tooltip fragment"
 msgid "a product energy efficiency rating"
 msgstr ""
 
-#: lib/messages.php:834
+#: lib/messages.php:843
 msgctxt "option label"
 msgid "Product Energy Rating Range"
 msgstr ""
 
-#: lib/messages.php:835
+#: lib/messages.php:844
 msgctxt "tooltip fragment"
 msgid "product energy efficiency rating minimum and maximum"
 msgstr ""
 
-#: lib/messages.php:836
+#: lib/messages.php:845
 msgctxt "tooltip fragment"
 msgid "a product energy efficiency rating range"
 msgstr ""
 
-#: lib/messages.php:843
+#: lib/messages.php:852
 msgctxt "tooltip fragment"
 msgid "product fluid volume"
 msgstr ""
 
-#: lib/messages.php:844
+#: lib/messages.php:853
 msgctxt "tooltip fragment"
 msgid "a product fluid volume"
 msgstr ""
 
-#: lib/messages.php:848
+#: lib/messages.php:857
 msgctxt "tooltip fragment"
 msgid "product GTIN-14"
 msgstr ""
 
-#: lib/messages.php:849
+#: lib/messages.php:858
 msgctxt "tooltip fragment"
 msgid "a product GTIN-14 code (aka ITF-14)"
 msgstr ""
 
-#: lib/messages.php:854
+#: lib/messages.php:863
 msgctxt "tooltip fragment"
 msgid "product GTIN-13 (EAN)"
 msgstr ""
 
-#: lib/messages.php:855
+#: lib/messages.php:864
 msgctxt "tooltip fragment"
 msgid "a product GTIN-13 code (aka 13-digit ISBN codes or EAN/UCC-13)"
 msgstr ""
 
-#: lib/messages.php:860
+#: lib/messages.php:869
 msgctxt "tooltip fragment"
 msgid "product GTIN-12 (UPC)"
 msgstr ""
 
-#: lib/messages.php:861
+#: lib/messages.php:870
 msgctxt "tooltip fragment"
 msgid ""
 "a product GTIN-12 code (12-digit GS1 identification key composed of a UPC "
 "company prefix, item reference, and check digit)"
 msgstr ""
 
-#: lib/messages.php:866
+#: lib/messages.php:875
 msgctxt "tooltip fragment"
 msgid "product GTIN-8"
 msgstr ""
 
-#: lib/messages.php:867
+#: lib/messages.php:876
 msgctxt "tooltip fragment"
 msgid "a product GTIN-8 code (aka EAN/UCC-8 or 8-digit EAN)"
 msgstr ""
 
-#: lib/messages.php:872
+#: lib/messages.php:881
 msgctxt "tooltip fragment"
 msgid "product GTIN"
 msgstr ""
 
-#: lib/messages.php:873
+#: lib/messages.php:882
 msgctxt "tooltip fragment"
 msgid "a product GTIN code (GTIN-8, GTIN-12/UPC, GTIN-13/EAN, or GTIN-14)"
 msgstr ""
 
-#: lib/messages.php:878
+#: lib/messages.php:887
 msgctxt "tooltip fragment"
 msgid "product net height"
 msgstr ""
 
-#: lib/messages.php:879
+#: lib/messages.php:888
 msgctxt "tooltip fragment"
 msgid ""
 "a product net height, as opposed to a shipping or packaged height used for "
 "shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:880 lib/messages.php:892 lib/messages.php:1001
-#: lib/messages.php:1007
+#: lib/messages.php:889 lib/messages.php:901 lib/messages.php:1010
+#: lib/messages.php:1016
 msgid "https://support.google.com/merchants/answer/11018531"
 msgstr ""
 
-#: lib/messages.php:884
+#: lib/messages.php:893
 msgctxt "tooltip fragment"
 msgid "product ISBN"
 msgstr ""
 
-#: lib/messages.php:890
+#: lib/messages.php:899
 msgctxt "tooltip fragment"
 msgid "product net length or depth"
 msgstr ""
 
-#: lib/messages.php:891
+#: lib/messages.php:900
 msgctxt "tooltip fragment"
 msgid ""
 "a product net length or depth, as opposed to a shipping or packaged length "
 "used for shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:896
+#: lib/messages.php:905
 msgctxt "tooltip fragment"
 msgid "product material"
 msgstr ""
 
-#: lib/messages.php:897
+#: lib/messages.php:906
 msgctxt "tooltip fragment"
 msgid "a product material"
 msgstr ""
 
-#: lib/messages.php:898
+#: lib/messages.php:907
 msgid "https://support.google.com/merchants/answer/6324410"
 msgstr ""
 
-#: lib/messages.php:902
+#: lib/messages.php:911
 msgctxt "tooltip fragment"
 msgid "product MPN"
 msgstr ""
 
-#: lib/messages.php:903
+#: lib/messages.php:912
 msgctxt "tooltip fragment"
 msgid "a Manufacturer Part Number (MPN)"
 msgstr ""
 
-#: lib/messages.php:904
+#: lib/messages.php:913
 msgid "https://support.google.com/merchants/answer/6324482"
 msgstr ""
 
-#: lib/messages.php:908
+#: lib/messages.php:917
 msgctxt "tooltip fragment"
 msgid "product minimum advertised price"
 msgstr ""
 
-#: lib/messages.php:909
+#: lib/messages.php:918
 msgctxt "tooltip fragment"
 msgid "a Minimum Advertised Price (MAP)"
 msgstr ""
 
-#: lib/messages.php:914
+#: lib/messages.php:923
 msgctxt "tooltip fragment"
 msgid "product return policy"
 msgstr ""
 
-#: lib/messages.php:915
+#: lib/messages.php:924
 msgctxt "tooltip fragment"
 msgid "a product return policy"
 msgstr ""
 
-#: lib/messages.php:922
+#: lib/messages.php:931
 msgctxt "tooltip fragment"
 msgid "product pattern"
 msgstr ""
 
-#: lib/messages.php:923
+#: lib/messages.php:932
 msgctxt "tooltip fragment"
 msgid "a product pattern"
 msgstr ""
 
-#: lib/messages.php:924
+#: lib/messages.php:933
 msgid "https://support.google.com/merchants/answer/6324483"
 msgstr ""
 
-#: lib/messages.php:928
+#: lib/messages.php:937
 msgctxt "tooltip fragment"
 msgid "product price"
 msgstr ""
 
-#: lib/messages.php:929
+#: lib/messages.php:938
 msgctxt "tooltip fragment"
 msgid "a product price"
 msgstr ""
 
-#: lib/messages.php:933
+#: lib/messages.php:942
 msgctxt "tooltip fragment"
 msgid "product price type"
 msgstr ""
 
-#: lib/messages.php:934
+#: lib/messages.php:943
 msgctxt "tooltip fragment"
 msgid "a product price type"
 msgstr ""
 
-#: lib/messages.php:940
+#: lib/messages.php:949
 msgctxt "tooltip fragment"
 msgid "product SKU"
 msgstr ""
 
-#: lib/messages.php:941
+#: lib/messages.php:950
 msgctxt "tooltip fragment"
 msgid "a Stock-Keeping Unit (SKU)"
 msgstr ""
 
-#: lib/messages.php:945
+#: lib/messages.php:954
 msgctxt "tooltip fragment"
 msgid "product shipping height"
 msgstr ""
 
-#: lib/messages.php:946
+#: lib/messages.php:955
 msgctxt "tooltip fragment"
 msgid ""
 "a product shipping or packaged height used for shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:947 lib/messages.php:953 lib/messages.php:965
+#: lib/messages.php:956 lib/messages.php:962 lib/messages.php:974
 msgid "https://support.google.com/merchants/answer/6324498"
 msgstr ""
 
-#: lib/messages.php:951
+#: lib/messages.php:960
 msgctxt "tooltip fragment"
 msgid "product shipping length"
 msgstr ""
 
-#: lib/messages.php:952
+#: lib/messages.php:961
 msgctxt "tooltip fragment"
 msgid ""
 "a product shipping or packaged length used for shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:957
+#: lib/messages.php:966
 msgctxt "tooltip fragment"
 msgid "product shipping weight"
 msgstr ""
 
-#: lib/messages.php:958
+#: lib/messages.php:967
 msgctxt "tooltip fragment"
 msgid ""
 "a product shipping or packaged weight used for shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:959
+#: lib/messages.php:968
 msgid "https://support.google.com/merchants/answer/6324503"
 msgstr ""
 
-#: lib/messages.php:963
+#: lib/messages.php:972
 msgctxt "tooltip fragment"
 msgid "product shipping width"
 msgstr ""
 
-#: lib/messages.php:964
+#: lib/messages.php:973
 msgctxt "tooltip fragment"
 msgid ""
 "a product shipping or packaged width used for shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:969
+#: lib/messages.php:978
 msgctxt "tooltip fragment"
 msgid "product size"
 msgstr ""
 
-#: lib/messages.php:970
+#: lib/messages.php:979
 msgctxt "tooltip fragment"
 msgid "a product size"
 msgstr ""
 
-#: lib/messages.php:971
+#: lib/messages.php:980
 msgid "https://support.google.com/merchants/answer/6324492"
-msgstr ""
-
-#: lib/messages.php:975
-msgctxt "tooltip fragment"
-msgid "product size group"
-msgstr ""
-
-#: lib/messages.php:976
-msgctxt "tooltip fragment"
-msgid "a product size group"
-msgstr ""
-
-#: lib/messages.php:977
-msgid "https://support.google.com/merchants/answer/6324497"
-msgstr ""
-
-#: lib/messages.php:983
-msgctxt "tooltip fragment"
-msgid "product size system"
 msgstr ""
 
 #: lib/messages.php:984
 msgctxt "tooltip fragment"
-msgid "a product size system"
+msgid "product size group"
 msgstr ""
 
 #: lib/messages.php:985
-msgid "https://support.google.com/merchants/answer/6324502"
+msgctxt "tooltip fragment"
+msgid "a product size group"
 msgstr ""
 
-#: lib/messages.php:991
-msgctxt "tooltip fragment"
-msgid "product target gender"
+#: lib/messages.php:986
+msgid "https://support.google.com/merchants/answer/6324497"
 msgstr ""
 
 #: lib/messages.php:992
 msgctxt "tooltip fragment"
-msgid "a product target gender"
+msgid "product size system"
 msgstr ""
 
 #: lib/messages.php:993
+msgctxt "tooltip fragment"
+msgid "a product size system"
+msgstr ""
+
+#: lib/messages.php:994
+msgid "https://support.google.com/merchants/answer/6324502"
+msgstr ""
+
+#: lib/messages.php:1000
+msgctxt "tooltip fragment"
+msgid "product target gender"
+msgstr ""
+
+#: lib/messages.php:1001
+msgctxt "tooltip fragment"
+msgid "a product target gender"
+msgstr ""
+
+#: lib/messages.php:1002
 msgid "https://support.google.com/merchants/answer/6324479"
 msgstr ""
 
-#: lib/messages.php:999
+#: lib/messages.php:1008
 msgctxt "tooltip fragment"
 msgid "product net weight"
 msgstr ""
 
-#: lib/messages.php:1000
+#: lib/messages.php:1009
 msgctxt "tooltip fragment"
 msgid ""
 "a product net weight, as opposed to a shipping or packaged weight used for "
 "shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:1005
+#: lib/messages.php:1014
 msgctxt "tooltip fragment"
 msgid "product net width"
 msgstr ""
 
-#: lib/messages.php:1006
+#: lib/messages.php:1015
 msgctxt "tooltip fragment"
 msgid ""
 "a product net width, as opposed to a shipping or packaged width used for "
 "shipping cost calculations"
 msgstr ""
 
-#: lib/messages.php:1010
+#: lib/messages.php:1019
 msgctxt "option label"
 msgid "Review Subject Name"
 msgstr ""
 
-#: lib/messages.php:1011
+#: lib/messages.php:1020
 msgctxt "tooltip fragment"
 msgid "review subject name"
 msgstr ""
 
-#: lib/messages.php:1012
+#: lib/messages.php:1021
 msgctxt "tooltip fragment"
 msgid "a Schema Review subject (aka item reviewed) name"
 msgstr ""
 
-#: lib/messages.php:1013
+#: lib/messages.php:1022
 msgid ""
 "https://developers.google.com/search/docs/appearance/structured-data/review-"
 "snippet#review-properties"
 msgstr ""
 
-#: lib/messages.php:1016
+#: lib/messages.php:1025
 msgctxt "option label"
 msgid "Review Subject Description"
 msgstr ""
 
-#: lib/messages.php:1017
+#: lib/messages.php:1026
 msgctxt "tooltip fragment"
 msgid "review subject description"
 msgstr ""
 
-#: lib/messages.php:1018
+#: lib/messages.php:1027
 msgctxt "tooltip fragment"
 msgid "a Schema Review subject (aka item reviewed) description"
 msgstr ""
 
-#: lib/messages.php:1022
+#: lib/messages.php:1031
 msgctxt "tooltip fragment"
 msgid "review rating"
 msgstr ""
 
-#: lib/messages.php:1023
+#: lib/messages.php:1032
 msgctxt "tooltip fragment"
 msgid "a Schema Review rating"
 msgstr ""
 
-#: lib/messages.php:1024
+#: lib/messages.php:1033
 msgid "https://schema.org/Review"
 msgstr ""
 
-#: lib/messages.php:1028
+#: lib/messages.php:1037
 msgctxt "tooltip fragment"
 msgid "rating alternate name"
 msgstr ""
 
-#: lib/messages.php:1029
+#: lib/messages.php:1038
 msgctxt "tooltip fragment"
 msgid "a Schema Review rating alternate name"
 msgstr ""
 
-#: lib/messages.php:1030
+#: lib/messages.php:1039
 msgid ""
 "https://developers.google.com/search/docs/appearance/structured-data/"
 "factcheck#rating"
 msgstr ""
 
-#: lib/messages.php:1034 lib/messages.php:1035
+#: lib/messages.php:1043 lib/messages.php:1044
 msgctxt "tooltip fragment"
 msgid "recipe ingredients"
 msgstr ""
 
-#: lib/messages.php:1039 lib/messages.php:1040
+#: lib/messages.php:1048 lib/messages.php:1049
 msgctxt "tooltip fragment"
 msgid "recipe instructions"
 msgstr ""
 
-#: lib/messages.php:1044
+#: lib/messages.php:1053
 msgctxt "tooltip fragment"
 msgid "same-as URLs"
 msgstr ""
 
-#: lib/messages.php:1045
+#: lib/messages.php:1054
 msgctxt "tooltip fragment"
 msgid "additional same-as URLs"
 msgstr ""
 
-#: lib/messages.php:1050
+#: lib/messages.php:1059
 msgctxt "tooltip fragment"
 msgid "video embed HTML"
 msgstr ""
 
-#: lib/messages.php:1051
+#: lib/messages.php:1060
 msgctxt "tooltip fragment"
 msgid "video embed HTML code (not a URL)"
 msgstr ""
 
-#: lib/messages.php:1054
+#: lib/messages.php:1063
 msgctxt "option label"
 msgid "Video URL"
 msgstr ""
 
-#: lib/messages.php:1055
+#: lib/messages.php:1064
 msgctxt "tooltip fragment"
 msgid "video URL"
 msgstr ""
 
-#: lib/messages.php:1056
+#: lib/messages.php:1065
 msgctxt "tooltip fragment"
 msgid "a video URL (not HTML code)"
 msgstr ""
 
-#: lib/messages.php:1109
+#: lib/messages.php:1118
 msgctxt "option value"
 msgid "uncropped"
 msgstr ""
 
-#: lib/messages.php:1109
+#: lib/messages.php:1118
 msgctxt "option value"
 msgid "cropped"
 msgstr ""
 
-#: lib/messages.php:1123 lib/messages.php:1139 lib/util-metabox.php:232
+#: lib/messages.php:1132 lib/messages.php:1148 lib/util-metabox.php:240
 msgid "No options available."
 msgstr ""
 
-#: lib/messages.php:1165
+#: lib/messages.php:1178
 msgid ""
 "Facebook prefers images of %1$s cropped (for Retina and high-PPI displays), "
 "%2$s cropped as a recommended minimum, and ignores images smaller than %3$s."
 msgstr ""
 
-#: lib/messages.php:1195 lib/messages.php:1243 lib/messages.php:1287
+#: lib/messages.php:1208 lib/messages.php:1256 lib/messages.php:1301
 msgid "Modifications disabled (SEO plugin detected)."
 msgstr ""
 
-#: lib/messages.php:1201
+#: lib/messages.php:1214
 msgid "No theme support for <a href=\"%s\">WordPress Title Tag</a>."
 msgstr ""
 
-#: lib/messages.php:1205 lib/messages.php:1251
+#: lib/messages.php:1218 lib/messages.php:1264
 msgid "Modifications disabled (%s constant is true)."
 msgstr ""
 
-#: lib/messages.php:1247
+#: lib/messages.php:1260
 msgid "Modifications disabled (no theme support)."
 msgstr ""
 
-#: lib/messages.php:1260
+#: lib/messages.php:1274
 msgid "Modifications disabled (%1$s option not \"%2$s\")."
 msgstr ""
 
-#: lib/messages.php:1289
+#: lib/messages.php:1303
 msgid "Modifications disabled (<code>%s</code> tag disabled)."
 msgstr ""
 
-#: lib/messages.php:1313
+#: lib/messages.php:1327
 msgid "Note that the <code>%s</code> HTML tag is currently disabled."
 msgstr ""
 
-#: lib/messages.php:1314
+#: lib/messages.php:1328
 msgid "You can re-enable this option under the %s tab."
 msgstr ""
 
-#: lib/messages.php:1346
+#: lib/messages.php:1361
 msgctxt "wpsso"
 msgid ""
 "Activating the %s add-on is recommended to manage the values for this option."
 msgstr ""
 
-#: lib/messages.php:1365
+#: lib/messages.php:1380
 msgctxt "option comment"
 msgid "video preview images are enabled (and included first)"
 msgstr ""
 
 #. translators: %s is the option name, linked to its settings page.
-#: lib/messages.php:1379
+#: lib/messages.php:1395
 msgid "Modifications disabled (%s option is disabled)."
 msgstr ""
 
-#: lib/messages.php:1386
+#: lib/messages.php:1402
 msgctxt "option comment"
 msgid "video preview images are included first"
 msgstr ""
 
-#: lib/messages.php:1404
+#: lib/messages.php:1420
 msgid "Video service API modules are provided with the %1$s edition."
 msgstr ""
 
-#: lib/messages.php:1415
+#: lib/messages.php:1431
 msgid "adding video markup"
 msgstr ""
 
-#: lib/messages.php:1419
+#: lib/messages.php:1435
 msgid ""
 "A %1$s video was found but details about this video (title, description, "
 "preview image, upload date, duration, width, height, encoding, etc.) could "
@@ -14595,11 +14617,11 @@ msgid ""
 "edition."
 msgstr ""
 
-#: lib/messages.php:1443
+#: lib/messages.php:1459
 msgid "The WordPress sitemaps functionality is disabled."
 msgstr ""
 
-#: lib/messages.php:1461
+#: lib/messages.php:1477
 msgid ""
 "A theme or plugin is returning <code>false</code> for the "
 "'wp_sitemaps_enabled' filter."
@@ -14637,259 +14659,259 @@ msgctxt "option label"
 msgid "Organization Logo URL"
 msgstr ""
 
-#: lib/options.php:1320 lib/submenu/general.php:471
+#: lib/options.php:1321 lib/submenu/general.php:471
 msgctxt "option label"
 msgid "Organization Banner URL"
 msgstr ""
 
 #. translators: %s is a link to the option label.
-#: lib/options.php:1327
+#: lib/options.php:1329
 msgid "The %s image is missing and required."
 msgstr ""
 
 #. translators: %s is a link to the option label.
-#: lib/options.php:1342
+#: lib/options.php:1344
 msgid "The %s image dimensions cannot be determined."
 msgstr ""
 
 #. translators: %s is the image URL.
-#: lib/options.php:1345
+#: lib/options.php:1347
 msgid ""
 "Please make sure this site can access %s using the PHP getimagesize() "
 "function."
 msgstr ""
 
 #. translators: %1$s is a link to the option label.
-#: lib/options.php:1359
+#: lib/options.php:1361
 msgid "The %1$s image dimensions are %2$s and must be greater than %3$s."
 msgstr ""
 
 #. translators: %s is the image URL.
-#: lib/options.php:1363
+#: lib/options.php:1365
 msgid "Please correct the %s logo image or select a different logo image."
 msgstr ""
 
 #. translators: %1$s is a link to the option label.
-#: lib/options.php:1378
+#: lib/options.php:1380
 msgid "The %1$s image dimensions are %2$s and must be exactly %3$s."
 msgstr ""
 
 #. translators: %s is the image URL.
-#: lib/options.php:1382
+#: lib/options.php:1384
 msgid "Please correct the %s banner image or select a different banner image."
 msgstr ""
 
-#: lib/options.php:1407
+#: lib/options.php:1409
 msgid ""
 "The value of option \"%s\" must be an array - resetting this option to its "
 "default value."
 msgstr ""
 
-#: lib/options.php:1408
+#: lib/options.php:1410
 msgid ""
 "The value of option \"%s\" must be alpha-numeric - resetting this option to "
 "its default value."
 msgstr ""
 
-#: lib/options.php:1409
+#: lib/options.php:1411
 msgid ""
 "The value of option \"%s\" must be blank or numeric - resetting this option "
 "to its default value."
 msgstr ""
 
-#: lib/options.php:1410
+#: lib/options.php:1412
 msgid ""
 "The value of option \"%s\" must be a CSS color code - resetting this option "
 "to its default value."
 msgstr ""
 
-#: lib/options.php:1411
+#: lib/options.php:1413
 msgid ""
 "The value of option \"%s\" must be a comma-delimited list of URL(s) - "
 "resetting this option to its default value."
 msgstr ""
 
-#: lib/options.php:1412
+#: lib/options.php:1414
 msgid ""
 "The value of option \"%s\" must be a yyyy-mm-dd date - resetting this option "
 "to its default value."
 msgstr ""
 
-#: lib/options.php:1413
+#: lib/options.php:1415
 msgid ""
 "The value of option \"%s\" must be HTML code - resetting this option to its "
 "default value."
 msgstr ""
 
-#: lib/options.php:1414
+#: lib/options.php:1416
 msgid ""
 "The value of option \"%s\" must be an image ID - resetting this option to "
 "its default value."
 msgstr ""
 
-#: lib/options.php:1415
+#: lib/options.php:1417
 msgid ""
 "The value of option \"%s\" must be a valid image URL - resetting this option "
 "to its default value."
 msgstr ""
 
-#: lib/options.php:1416
+#: lib/options.php:1418
 msgid ""
 "The value of option \"%s\" cannot be an empty string - resetting this option "
 "to its default value."
 msgstr ""
 
-#: lib/options.php:1417
+#: lib/options.php:1419
 msgid ""
 "The value of option \"%s\" must be numeric - resetting this option to its "
 "default value."
 msgstr ""
 
-#: lib/options.php:1418
+#: lib/options.php:1420
 msgid ""
 "The value of option \"%1$s\" must be equal to or greater than %2$s - "
 "resetting this option to its default value."
 msgstr ""
 
-#: lib/options.php:1419
+#: lib/options.php:1421
 msgid ""
 "The value of option \"%1$s\" must be greater than %2$s - resetting this "
 "option to its default value."
 msgstr ""
 
-#: lib/options.php:1420
+#: lib/options.php:1422
 msgid ""
 "The value of option \"%s\" must be a hh:mm time - resetting this option to "
 "its default value."
 msgstr ""
 
-#: lib/options.php:1421
+#: lib/options.php:1423
 msgid ""
 "The value of option \"%s\" must be a valid URL - resetting this option to "
 "its default value."
 msgstr ""
 
-#: lib/options.php:2004 lib/options.php:2042
+#: lib/options.php:2006 lib/options.php:2044
 msgctxt "option value"
 msgid "%%sitename%%"
 msgstr ""
 
-#: lib/options.php:2008
+#: lib/options.php:2010
 msgctxt "option value"
 msgid "%%sitedesc%%"
 msgstr ""
 
-#: lib/options.php:2012
+#: lib/options.php:2014
 msgctxt "option value"
 msgid "Image:"
 msgstr ""
 
-#: lib/options.php:2016
+#: lib/options.php:2018
 msgctxt "option value"
 msgid "Caption:"
 msgstr ""
 
-#: lib/options.php:2023
+#: lib/options.php:2025
 msgctxt "option value"
 msgid "Comment by %%comment_author%% on %%comment_date%%"
 msgstr ""
 
-#: lib/options.php:2030
+#: lib/options.php:2032
 msgctxt "option value"
 msgid "Reply by %%comment_author%% on %%comment_date%%"
 msgstr ""
 
-#: lib/options.php:2034
+#: lib/options.php:2036
 msgctxt "option value"
 msgid "Review by %%comment_author%%"
 msgstr ""
 
-#: lib/options.php:2038
+#: lib/options.php:2040
 msgctxt "option value"
 msgid "%%var_title%% %%sep%% %%var_attrs%%"
 msgstr ""
 
-#: lib/options.php:2046
+#: lib/options.php:2048
 msgctxt "option value"
 msgid "Page Not Found"
 msgstr ""
 
-#: lib/options.php:2050
+#: lib/options.php:2052
 msgctxt "option value"
 msgid "Page \"%%pagename%%\" not found."
 msgstr ""
 
-#: lib/options.php:2054
+#: lib/options.php:2056
 msgctxt "option value"
 msgid "No Title"
 msgstr ""
 
-#: lib/options.php:2058
+#: lib/options.php:2060
 msgctxt "option value"
 msgid "No description."
 msgstr ""
 
-#: lib/options.php:2062
+#: lib/options.php:2064
 msgctxt "option value"
 msgid "%%term_hierarchy%%"
 msgstr ""
 
-#: lib/options.php:2066
+#: lib/options.php:2068
 msgctxt "option value"
 msgid "%%term_tax_single%% archive page for %%term_name%%."
 msgstr ""
 
-#: lib/options.php:2070
+#: lib/options.php:2072
 msgctxt "option value"
 msgid "%%author_name%%, Author at %%sitename%%"
 msgstr ""
 
-#: lib/options.php:2074
+#: lib/options.php:2076
 msgctxt "option value"
 msgid "Author archive page for %%author_name%%."
 msgstr ""
 
-#: lib/options.php:2078
+#: lib/options.php:2080
 msgctxt "option value"
 msgid "Search Results %%sep%% %%query_search%%"
 msgstr ""
 
-#: lib/options.php:2082
+#: lib/options.php:2084
 msgctxt "option value"
 msgid "Search results for &#8220;%%query_search%%&#8221;."
 msgstr ""
 
-#: lib/options.php:2086
+#: lib/options.php:2088
 msgctxt "option value"
 msgid "%%query_year%%"
 msgstr ""
 
-#: lib/options.php:2090
+#: lib/options.php:2092
 msgctxt "option value"
 msgid "Yearly archive for %%query_year%%."
 msgstr ""
 
-#: lib/options.php:2094
+#: lib/options.php:2096
 msgctxt "option value"
 msgid "%%query_month%% %%query_year%%"
 msgstr ""
 
-#: lib/options.php:2098
+#: lib/options.php:2100
 msgctxt "option value"
 msgid "Monthly archive for %%query_month%%, %%query_year%%."
 msgstr ""
 
-#: lib/options.php:2102
+#: lib/options.php:2104
 msgctxt "option value"
 msgid "%%query_month%% %%query_day%%, %%query_year%%"
 msgstr ""
 
-#: lib/options.php:2106
+#: lib/options.php:2108
 msgctxt "option value"
 msgid "Daily archive for %%query_month%% %%query_day%%, %%query_year%%."
 msgstr ""
 
-#: lib/page.php:1081 lib/util-inline.php:469
+#: lib/page.php:1081 lib/util-inline.php:471
 msgid "Page %1$d of %2$d"
 msgstr ""
 
@@ -15330,19 +15352,19 @@ msgctxt "video service name"
 msgid "YouTube"
 msgstr ""
 
-#: lib/std/review/judgeme.php:36
+#: lib/std/review/judgeme.php:40
 msgid "Judge.me"
 msgstr ""
 
-#: lib/std/review/judgeme.php:37
+#: lib/std/review/judgeme.php:41
 msgid "Judge.me Product Reviews for WooCommerce"
 msgstr ""
 
-#: lib/std/review/judgeme.php:39
+#: lib/std/review/judgeme.php:43
 msgid "The %1$s plugin is active."
 msgstr ""
 
-#: lib/std/review/judgeme.php:40
+#: lib/std/review/judgeme.php:44
 msgid ""
 "Please note that service API modules, like the one required to retrieve data "
 "from the %1$s service API, are provided with the %2$s edition."
@@ -15508,7 +15530,7 @@ msgctxt "option label"
 msgid "Use Plugin MO Translations"
 msgstr ""
 
-#: lib/submenu/advanced.php:288 lib/util.php:3619
+#: lib/submenu/advanced.php:288 lib/util.php:3645
 msgctxt "option label"
 msgid "Disable Cache for Debugging"
 msgstr ""
@@ -15768,41 +15790,41 @@ msgctxt "metabox title"
 msgid "Plugin and Add-on Licenses"
 msgstr ""
 
-#: lib/submenu/licenses.php:102
+#: lib/submenu/licenses.php:106
 msgctxt "option label"
 msgid "%s Authentication ID"
 msgstr ""
 
-#: lib/submenu/licenses.php:112
+#: lib/submenu/licenses.php:116
 msgctxt "option label"
 msgid "Current Site Address"
 msgstr ""
 
-#: lib/submenu/licenses.php:118
+#: lib/submenu/licenses.php:122
 msgctxt "option label"
 msgid "Support and Updates Expire"
 msgstr ""
 
-#: lib/submenu/licenses.php:119
+#: lib/submenu/licenses.php:123
 msgctxt "option label"
 msgid "License Information"
 msgstr ""
 
-#: lib/submenu/licenses.php:128
+#: lib/submenu/licenses.php:132
 msgctxt "option value"
 msgid "Not available"
 msgstr ""
 
-#: lib/submenu/licenses.php:134
+#: lib/submenu/licenses.php:138
 msgctxt "option value"
 msgid "Never (Nontransferable Lifetime License)"
 msgstr ""
 
-#: lib/submenu/licenses.php:144
+#: lib/submenu/licenses.php:148
 msgid "%d of %d site addresses registered"
 msgstr ""
 
-#: lib/submenu/licenses.php:146
+#: lib/submenu/licenses.php:150
 msgid "%s site addresses registered"
 msgstr ""
 
@@ -15811,114 +15833,114 @@ msgctxt "metabox title"
 msgid "Setup Guide"
 msgstr ""
 
-#: lib/submenu/tools.php:46
+#: lib/submenu/tools.php:47
 msgctxt "submit button"
 msgid "Refresh Cache"
 msgstr ""
 
-#: lib/submenu/tools.php:48
+#: lib/submenu/tools.php:49
 msgctxt "submit button"
 msgid "Clear %s Cached File"
 msgid_plural "Clear %s Cached Files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:51
+#: lib/submenu/tools.php:52
 msgctxt "submit button"
 msgid "Clear %s Failed URL Connection"
 msgid_plural "Clear %s Failed URL Connections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:54
+#: lib/submenu/tools.php:55
 msgctxt "submit button"
 msgid "Clear %s Database Transient"
 msgid_plural "Clear %s Database Transients"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:57
+#: lib/submenu/tools.php:58
 msgctxt "submit button"
 msgid "Clear %s Short URL DB Transient"
 msgid_plural "Clear %s Short URL DB Transients"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:60
+#: lib/submenu/tools.php:61
 msgctxt "submit button"
 msgid "Clear %s Expired DB Transient"
 msgid_plural "Clear %s Expired DB Transients"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:63
+#: lib/submenu/tools.php:64
 msgctxt "submit button"
 msgid "Clear %s WordPress Cron Job"
 msgid_plural "Clear %s WordPress Cron Jobs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/submenu/tools.php:66
+#: lib/submenu/tools.php:67
 msgctxt "submit button"
 msgid "Flush WordPress Rewrite Rules"
 msgstr ""
 
-#: lib/submenu/tools.php:71
+#: lib/submenu/tools.php:72
 msgctxt "submit button"
 msgid "Export Plugin and Add-on Settings"
 msgstr ""
 
-#: lib/submenu/tools.php:72
+#: lib/submenu/tools.php:73
 msgctxt "submit button"
 msgid "Import Plugin and Add-on Settings"
 msgstr ""
 
-#: lib/submenu/tools.php:77
+#: lib/submenu/tools.php:78
 msgctxt "submit button"
 msgid "Add %s Role to Content Creators"
 msgstr ""
 
-#: lib/submenu/tools.php:78
+#: lib/submenu/tools.php:79
 msgctxt "submit button"
 msgid "Remove %s Role from All Users"
 msgstr ""
 
-#: lib/submenu/tools.php:79
+#: lib/submenu/tools.php:80
 msgctxt "submit button"
 msgid "Reload Default Image Sizes"
 msgstr ""
 
-#: lib/submenu/tools.php:131
+#: lib/submenu/tools.php:132
 msgctxt "submit button"
 msgid "Reset Dismissed Notices"
 msgstr ""
 
-#: lib/submenu/tools.php:132
+#: lib/submenu/tools.php:133
 msgctxt "submit button"
 msgid "Reset Metabox Layout"
 msgstr ""
 
-#: lib/submenu/tools.php:150
+#: lib/submenu/tools.php:151
 msgid ""
 "The maximum execution time for this background task is currently set to %s."
 msgstr ""
 
-#: lib/submenu/tools.php:155
+#: lib/submenu/tools.php:156
 msgid ""
 "All database transients are cleared, except for the shortened URL database "
 "transients."
 msgstr ""
 
-#: lib/submenu/tools.php:169
+#: lib/submenu/tools.php:170
 msgid "Members of the role are used for some Schema property selections."
 msgstr ""
 
-#: lib/submenu/tools.php:170
+#: lib/submenu/tools.php:171
 msgid ""
 "Content Creators are administrators, editors, authors, and contributors."
 msgstr ""
 
-#: lib/submenu/tools.php:178
+#: lib/submenu/tools.php:179
 msgid "%s Failed URL Connections:"
 msgstr ""
 
@@ -16019,7 +16041,7 @@ msgctxt "toolbar menu title"
 msgid "View Profile"
 msgstr ""
 
-#: lib/user.php:1851 lib/user.php:1942 lib/util-cache.php:378
+#: lib/user.php:1851 lib/user.php:1942 lib/util-cache.php:380
 msgctxt "time on date"
 msgid "%2$s on %1$s"
 msgstr ""
@@ -16150,250 +16172,250 @@ msgid ""
 "another one."
 msgstr ""
 
-#: lib/util-cache.php:178
+#: lib/util-cache.php:180
 msgid "A task to %s is currently running."
 msgstr ""
 
-#: lib/util-cache.php:252 lib/util-cache.php:332 lib/util-cache.php:368
+#: lib/util-cache.php:254 lib/util-cache.php:334 lib/util-cache.php:370
 msgctxt "task name"
 msgid "refresh the cache"
 msgstr ""
 
-#: lib/util-cache.php:268 lib/util-cache.php:340
+#: lib/util-cache.php:270 lib/util-cache.php:342
 msgid ""
 "A background task will begin in %1$s to %2$s for posts, terms and users."
 msgstr ""
 
-#: lib/util-cache.php:285
+#: lib/util-cache.php:287
 msgid ""
 "A background task was scheduled to begin %1$s ago to %2$s for posts, terms "
 "and users."
 msgstr ""
 
-#: lib/util-cache.php:288
+#: lib/util-cache.php:290
 msgid "WordPress should have run the %s event hook at that time."
 msgstr ""
 
-#: lib/util-cache.php:291
+#: lib/util-cache.php:293
 msgid ""
 "If the task does not run, this could indicate a problem with your hosting "
 "provider's event scheduler and/or a lack of support for the WordPress %s "
 "function."
 msgstr ""
 
-#: lib/util-cache.php:293
+#: lib/util-cache.php:295
 msgid "You can activate a plugin like %s to manage scheduled events."
 msgstr ""
 
-#: lib/util-cache.php:295
+#: lib/util-cache.php:297
 msgid "WP Crontrol"
 msgstr ""
 
-#: lib/util-cache.php:379
+#: lib/util-cache.php:381
 msgid "A task to %1$s was started at %2$s."
 msgstr ""
 
-#: lib/util-cache.php:466
+#: lib/util-cache.php:468
 msgid "Processing %1$s ID #%2$d (%1$s %3$d of %4$d)."
 msgstr ""
 
-#: lib/util-cache.php:475
+#: lib/util-cache.php:477
 msgid "The cache refresh time limit of %s has been reached."
 msgstr ""
 
-#: lib/util-cache.php:478
+#: lib/util-cache.php:480
 msgid "The cache refresh task aborted after %1$s ID #%2$d (%1$s %3$d of %4$d)."
 msgstr ""
 
-#: lib/util-cache.php:497
+#: lib/util-cache.php:499
 msgid ""
 "The transient cache for %1$d posts, %2$d terms, and %3$d users has been "
 "refreshed."
 msgstr ""
 
-#: lib/util-cache.php:519
+#: lib/util-cache.php:521
 msgid "The total execution time for this task was %s (%s peak memory use)."
 msgstr ""
 
-#: lib/util-cache.php:568
+#: lib/util-cache.php:570
 msgid "Ignoring request to %s - this task is already running."
 msgstr ""
 
-#: lib/util-cache.php:671
+#: lib/util-cache.php:673
 msgid ""
 "The PHP %1$s function failed to set a maximum execution time of %2$s to %3$s."
 msgstr ""
 
-#: lib/util-cache.php:721
+#: lib/util-cache.php:723
 msgid "The cache for <strong>%s</strong> has also been cleared."
 msgstr ""
 
-#: lib/util-cache.php:730
+#: lib/util-cache.php:732
 msgid "WordPress object cache"
 msgstr ""
 
-#: lib/util-cache.php:750
+#: lib/util-cache.php:752
 msgid "Autoptimize"
 msgstr ""
 
-#: lib/util-cache.php:765
+#: lib/util-cache.php:767
 msgid "Cache Enabler"
 msgstr ""
 
-#: lib/util-cache.php:778
+#: lib/util-cache.php:780
 msgid "Comet Cache"
 msgstr ""
 
-#: lib/util-cache.php:792
+#: lib/util-cache.php:794
 msgid "Hummingbird Cache"
 msgstr ""
 
-#: lib/util-cache.php:807
+#: lib/util-cache.php:809
 msgid "LiteSpeed Cache"
 msgstr ""
 
-#: lib/util-cache.php:820
+#: lib/util-cache.php:822
 msgid "Pagely"
 msgstr ""
 
-#: lib/util-cache.php:831
+#: lib/util-cache.php:833
 msgid "Siteground Cache"
 msgstr ""
 
-#: lib/util-cache.php:846
+#: lib/util-cache.php:848
 msgid "W3 Total Cache"
 msgstr ""
 
-#: lib/util-cache.php:864
+#: lib/util-cache.php:866
 msgid "WP Engine Cache"
 msgstr ""
 
-#: lib/util-cache.php:876
+#: lib/util-cache.php:878
 msgid "WP Fastest Cache"
 msgstr ""
 
-#: lib/util-cache.php:886
+#: lib/util-cache.php:888
 msgid "WP Rocket Cache"
 msgstr ""
 
-#: lib/util-cache.php:898
+#: lib/util-cache.php:900
 msgid "WP Super Cache"
 msgstr ""
 
-#: lib/util-cache.php:1039
+#: lib/util-cache.php:1041
 msgid "Failed to open the cache folder %s for reading."
 msgstr ""
 
-#: lib/util-metabox.php:43
+#: lib/util-metabox.php:51
 msgid "Reload the page to show this content."
-msgstr ""
-
-#: lib/util-units.php:190
-msgctxt "option value"
-msgid "mm"
-msgstr ""
-
-#: lib/util-units.php:191
-msgctxt "option value"
-msgid "cm"
 msgstr ""
 
 #: lib/util-units.php:192
 msgctxt "option value"
-msgid "m"
+msgid "mm"
 msgstr ""
 
 #: lib/util-units.php:193
 msgctxt "option value"
-msgid "in"
+msgid "cm"
 msgstr ""
 
 #: lib/util-units.php:194
 msgctxt "option value"
-msgid "ft"
+msgid "m"
 msgstr ""
 
 #: lib/util-units.php:195
 msgctxt "option value"
+msgid "in"
+msgstr ""
+
+#: lib/util-units.php:196
+msgctxt "option value"
+msgid "ft"
+msgstr ""
+
+#: lib/util-units.php:197
+msgctxt "option value"
 msgid "yd"
-msgstr ""
-
-#: lib/util-units.php:284
-msgctxt "option value"
-msgid "ml"
-msgstr ""
-
-#: lib/util-units.php:285
-msgctxt "option value"
-msgid "cl"
 msgstr ""
 
 #: lib/util-units.php:286
 msgctxt "option value"
-msgid "l"
+msgid "ml"
 msgstr ""
 
 #: lib/util-units.php:287
 msgctxt "option value"
-msgid "US tsp"
+msgid "cl"
 msgstr ""
 
 #: lib/util-units.php:288
 msgctxt "option value"
-msgid "US tbsp"
+msgid "l"
 msgstr ""
 
 #: lib/util-units.php:289
 msgctxt "option value"
-msgid "US fl oz"
+msgid "US tsp"
 msgstr ""
 
 #: lib/util-units.php:290
 msgctxt "option value"
-msgid "US cup"
+msgid "US tbsp"
 msgstr ""
 
 #: lib/util-units.php:291
 msgctxt "option value"
-msgid "US pt"
+msgid "US fl oz"
 msgstr ""
 
 #: lib/util-units.php:292
 msgctxt "option value"
-msgid "US qt"
+msgid "US cup"
 msgstr ""
 
 #: lib/util-units.php:293
 msgctxt "option value"
+msgid "US pt"
+msgstr ""
+
+#: lib/util-units.php:294
+msgctxt "option value"
+msgid "US qt"
+msgstr ""
+
+#: lib/util-units.php:295
+msgctxt "option value"
 msgid "US gal"
-msgstr ""
-
-#: lib/util-units.php:398
-msgctxt "option value"
-msgid "mg"
-msgstr ""
-
-#: lib/util-units.php:399
-msgctxt "option value"
-msgid "g"
 msgstr ""
 
 #: lib/util-units.php:400
 msgctxt "option value"
-msgid "kg"
+msgid "mg"
 msgstr ""
 
 #: lib/util-units.php:401
 msgctxt "option value"
-msgid "oz"
+msgid "g"
 msgstr ""
 
 #: lib/util-units.php:402
 msgctxt "option value"
-msgid "lbs"
+msgid "kg"
 msgstr ""
 
 #: lib/util-units.php:403
+msgctxt "option value"
+msgid "oz"
+msgstr ""
+
+#: lib/util-units.php:404
+msgctxt "option value"
+msgid "lbs"
+msgstr ""
+
+#: lib/util-units.php:405
 msgctxt "option value"
 msgid "st"
 msgstr ""
@@ -16414,192 +16436,192 @@ msgstr ""
 msgid "Slow PHP function detected - %1$s took %2$.3f secs for %3$s (%4$s)."
 msgstr ""
 
-#: lib/util.php:914 lib/util.php:3600
+#: lib/util.php:914 lib/util.php:3626
 msgid "See %s for more information."
 msgstr ""
 
-#: lib/util.php:915 lib/util.php:3601
+#: lib/util.php:915 lib/util.php:3627
 msgid "Server request URI = %s"
 msgstr ""
 
-#: lib/util.php:1447
+#: lib/util.php:1473
 msgid "Error reading the %s file for the article sections list."
 msgstr ""
 
-#: lib/util.php:1549
+#: lib/util.php:1575
 msgid "Error reading the %s file for the product categories list."
 msgstr ""
 
-#: lib/util.php:1690
+#: lib/util.php:1716
 msgid "The <code>%1$s</code> request argument is not HTML or a valid URL."
 msgstr ""
 
-#: lib/util.php:1718
+#: lib/util.php:1744
 msgid "Error getting HTML from <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: lib/util.php:1743
+#: lib/util.php:1769
 msgid "Webpage retrieved from <a href=\"%1$s\">%1$s</a> is empty."
 msgstr ""
 
 #. translators: %1$s is the class name.
-#: lib/util.php:1854
+#: lib/util.php:1880
 msgid ""
 "The PHP %s class is missing &ndash; contact your hosting provider to have "
 "the missing class installed."
 msgstr ""
 
 #. translators: %1$s is the function name.
-#: lib/util.php:1868
+#: lib/util.php:1894
 msgid ""
 "The PHP %s function is missing &ndash; contact your hosting provider to have "
 "the missing function installed."
 msgstr ""
 
-#: lib/util.php:3593
+#: lib/util.php:3619
 msgid "https://developer.wordpress.org/reference/hooks/%s/"
 msgstr ""
 
-#: lib/util.php:3597
+#: lib/util.php:3623
 msgid ""
 "Slow filter hook(s) detected - WordPress took %1$.3f secs to execute the "
 "\"%2$s\" filter (%3$s)."
 msgstr ""
 
-#: lib/util.php:3625
+#: lib/util.php:3652
 msgid ""
 "Slow filter hook(s) detected - the WordPress %1$s filter took %2$.3f seconds "
 "to execute."
 msgstr ""
 
-#: lib/util.php:3627
+#: lib/util.php:3654
 msgid ""
 "This is longer than the recommended maximum of %1$.3f seconds and may affect "
 "page load time."
 msgstr ""
 
-#: lib/util.php:3629
+#: lib/util.php:3656
 msgid ""
 "You should consider reviewing active plugin and theme functions hooked into "
 "the WordPress %1$s filter for slow and/or sub-optimal PHP code."
 msgstr ""
 
-#: lib/util.php:3631
+#: lib/util.php:3658
 msgid ""
 "Activating the %1$s plugin and enabling the %2$s option (to apply the filter "
 "consistently) may provide more information on the specific hooks or PHP code "
 "affecting performance."
 msgstr ""
 
-#: lib/util.php:4013
+#: lib/util.php:4037
 msgctxt "option label"
 msgid "Facebook Sharing Debugger"
 msgstr ""
 
-#: lib/util.php:4014
+#: lib/util.php:4038
 msgctxt "validator type"
 msgid "Open Graph"
 msgstr ""
 
-#: lib/util.php:4018
+#: lib/util.php:4042
 msgctxt "option label"
 msgid "Facebook Microdata Debug Tool"
 msgstr ""
 
-#: lib/util.php:4019
+#: lib/util.php:4043
 msgctxt "validator type"
 msgid "Microdata"
 msgstr ""
 
-#: lib/util.php:4023
+#: lib/util.php:4047
 msgctxt "option label"
 msgid "Google AMP Test"
 msgstr ""
 
-#: lib/util.php:4024
+#: lib/util.php:4048
 msgctxt "validator type"
 msgid "AMP Markup"
 msgstr ""
 
-#: lib/util.php:4028
+#: lib/util.php:4052
 msgctxt "option label"
 msgid "Google PageSpeed Insights"
 msgstr ""
 
-#: lib/util.php:4029
+#: lib/util.php:4053
 msgctxt "validator type"
 msgid "PageSpeed"
 msgstr ""
 
-#: lib/util.php:4033
+#: lib/util.php:4057
 msgctxt "option label"
 msgid "Google Rich Results Test"
 msgstr ""
 
-#: lib/util.php:4034
+#: lib/util.php:4058
 msgctxt "validator type"
 msgid "Rich Results"
 msgstr ""
 
-#: lib/util.php:4038
+#: lib/util.php:4062
 msgctxt "option label"
 msgid "LinkedIn Post Inspector"
 msgstr ""
 
-#: lib/util.php:4039
+#: lib/util.php:4063
 msgctxt "validator type"
 msgid "oEmbed Data"
 msgstr ""
 
-#: lib/util.php:4043
+#: lib/util.php:4067
 msgctxt "option label"
 msgid "Pinterest Rich Pins Validator"
 msgstr ""
 
-#: lib/util.php:4044
+#: lib/util.php:4068
 msgctxt "validator type"
 msgid "Rich Pins"
 msgstr ""
 
-#: lib/util.php:4048
+#: lib/util.php:4072
 msgctxt "option label"
 msgid "Schema Markup Validator"
 msgstr ""
 
-#: lib/util.php:4049
+#: lib/util.php:4073
 msgctxt "validator type"
 msgid "Schema Markup"
 msgstr ""
 
-#: lib/util.php:4053
+#: lib/util.php:4077
 msgctxt "option label"
 msgid "X (Twitter) Card Validator"
 msgstr ""
 
-#: lib/util.php:4054
+#: lib/util.php:4078
 msgctxt "validator type"
 msgid "X (Twitter) Card"
 msgstr ""
 
-#: lib/util.php:4059
+#: lib/util.php:4083
 msgctxt "option label"
 msgid "W3C Markup Validator"
 msgstr ""
 
-#: lib/util.php:4060
+#: lib/util.php:4084
 msgctxt "validator type"
 msgid "HTML Markup"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type
 #. name.
-#: lib/util.php:4130
+#: lib/util.php:4154
 msgid "%1$s for this %2$s"
 msgstr ""
 
 #. translators: %1$s is an action message, %2$s is the module or post type name
 #. and %3$d is the object ID.
-#: lib/util.php:4142
+#: lib/util.php:4166
 msgid "%1$s for %2$s ID %3$d"
 msgstr ""
 

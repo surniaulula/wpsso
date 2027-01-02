@@ -46,7 +46,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -55,13 +55,21 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			$doing_ajax = SucomUtilWP::doing_ajax();
 
-			require_once WPSSO_PLUGINDIR . 'lib/admin-head.php';
-
-			new WpssoAdminHead( $plugin );
-
+			/*
+			 * Adds metaboxes to the WordPress Dashboard.
+			 */
 			require_once WPSSO_PLUGINDIR . 'lib/admin-dashboard.php';
 
 			new WpssoAdminDashboard( $plugin );
+
+			/*
+			 * Hooks the 'admin_head' action to output notices for WP/PHP config or version issues, pending updates,
+			 * and timed notices (plugin review and upsell). Loads the WpssoAdminHeadSuggest class to suggest enabling
+			 * some settings or add-ons (depending on active plugins found).
+			 */
+			require_once WPSSO_PLUGINDIR . 'lib/admin-head.php';
+
+			new WpssoAdminHead( $plugin );
 
 			/*
 			 * The WpssoScript add_iframe_inline_script() method includes jQuery in the thickbox iframe to add the
@@ -549,6 +557,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		protected function add_menu_page( $menu_slug ) {
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info    = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$page_title  = $pkg_info[ 'wpsso' ][ 'short_pkg' ] . ' - ' . $this->menu_name;
 			$menu_title  = $this->get_menu_title();
@@ -565,6 +577,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		protected function add_submenu_page( $parent_slug, $menu_id, $menu_title, $menu_lib, $menu_ext, $css_class = '' ) {
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info    = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$page_title  = $pkg_info[ $menu_ext ][ 'short_pkg' ] . ' - ' . $menu_title;			// Define before wrapping title.
 			$css_class   = trim( 'wpsso-menu-item wpsso-' . $menu_id . ' ' . $css_class );
@@ -612,14 +628,14 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 			$ext               = $this->p->cf[ '*' ][ 'base' ][ $plugin_base ];
 			$info              = $this->p->cf[ 'plugin' ][ $ext ];
 			$settings_page     = empty( $info[ 'lib' ][ $menu_lib ] ) ? '' : key( $info[ 'lib' ][ $menu_lib ] );
-			$settings_page_url = $this->p->util->get_admin_url( $settings_page );
+			$settings_page_url = $this->p->util->get_admin_url( $settings_page );	// Returns a sanitized URL.
 
 			switch ( $ext ) {
 
 				case 'wpsso':
 
 					$addons_page     = 'sitesubmenu' === $menu_lib ? 'site-addons' : 'addons';
-					$addons_page_url = $this->p->util->get_admin_url( $addons_page );
+					$addons_page_url = $this->p->util->get_admin_url( $addons_page );	// Returns a sanitized URL.
 
 					if ( ! empty( $settings_page ) ) {
 
@@ -815,7 +831,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( $cache_exp_secs > 0 ) {
 
-				$refresh_cache_url  = $this->p->util->get_admin_url( $menu_id = 'tools' );
+				$refresh_cache_url  = $this->p->util->get_admin_url( $menu_id = 'tools' );	// Returns a sanitized URL.
 				$refresh_cache_url  = add_query_arg( 'wpsso-action', 'refresh_cache', $refresh_cache_url );
 				$refresh_cache_url  = wp_nonce_url( $refresh_cache_url, WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME );
 				$refresh_cache_link = '<a href="' . $refresh_cache_url . '">' . __( 'refresh the cache now', 'wpsso' ) . '</a>';
@@ -830,9 +846,9 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 		public function save_site_settings() {
 
 			$default_page     = key( $this->p->cf[ '*' ][ 'lib' ][ 'sitesubmenu' ] );
-			$default_page_url = $this->p->util->get_admin_url( $default_page );
+			$default_page_url = $this->p->util->get_admin_url( $default_page );	// Returns a sanitized URL.
 			$setting_page     = SucomUtil::get_request_value( 'page', 'POST', $default_page );
-			$setting_page_url = $this->p->util->get_admin_url( $setting_page );
+			$setting_page_url = $this->p->util->get_admin_url( $setting_page );	// Returns a sanitized URL.
 
 			if ( empty( $_POST[ WPSSO_NONCE_NAME ] ) ) {
 
@@ -1366,8 +1382,8 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 					 * Match WordPress behavior (users page for admins, profile page for everyone else).
 					 */
 					$referer_admin_url = current_user_can( 'list_users' ) ?
-						$this->p->util->get_admin_url( $this->menu_id, null, 'users' ) :
-						$this->p->util->get_admin_url( $this->menu_id, null, $this->menu_lib );
+						$this->p->util->get_admin_url( $this->menu_id, '', 'users' ) :	// Returns a sanitized URL.
+						$this->p->util->get_admin_url( $this->menu_id, '', $this->menu_lib );	// Returns a sanitized URL.
 
 					echo '<form name="wpsso" id="' . esc_attr( $form_css_id ) . '" action="user-edit.php" method="post">' . "\n";
 					echo '<input type="hidden" name="wp_http_referer" value="' . esc_url( $referer_admin_url ) . '" />' . "\n";
@@ -1434,8 +1450,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 		protected function get_side_col_boxes() {
 
-			$col_boxes = array();
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info  = $this->p->util->get_pkg_info();	// Uses a local cache.
+			$col_boxes = array();
 			$icon_px   = 128;
 
 			foreach ( $this->p->cf[ 'plugin' ] as $ext => $info ) {
@@ -1527,7 +1547,7 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 						} else {
 
-							$action_url   = $this->p->util->get_admin_url( '?wpsso-action=' . $action_value );
+							$action_url   = $this->p->util->get_admin_url( '?wpsso-action=' . $action_value );	// Returns a sanitized URL.
 							$button_url   = wp_nonce_url( $action_url, WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME );
 							$buttons_html .= $this->form->get_button( $mixed, $css_class, '', $button_url );
 						}
@@ -1678,6 +1698,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( ! SucomPlugin::is_plugin_active( 'wpsso/wpsso.php' ) ) {
 
+				/*
+				 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+				 * all its add-ons) based on the static Wpsso::$cf array.
+				 */
 				$pkg_info   = $this->p->util->get_pkg_info();	// Uses a local cache.
 				$notice_msg = sprintf( __( 'The %s plugin is not active and/or not found.', 'wpsso' ), $pkg_info[ 'wpsso' ][ 'name' ] );
 				$notice_key = 'wpsso-not-found';
@@ -1753,6 +1777,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				return '';
 			}
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info    = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$footer_html = '<div class="admin-footer-ext">';
 
@@ -1833,7 +1861,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( $network ) {
 
-				$wpsso      = Wpsso::get_instance();
+				$wpsso = Wpsso::get_instance();
+
+				/*
+				 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+				 * all its add-ons) based on the static Wpsso::$cf array.
+				 */
 				$pkg_info   = $wpsso->util->get_pkg_info();	// Uses a local cache.
 				$is_enabled = $is_enabled || $pkg_info[ 'wpsso' ][ 'pp' ] ? true : false;
 
@@ -1905,8 +1938,12 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 
 			if ( class_exists( 'WpssoUm' ) ) {
 
+				/*
+				 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and
+				 * all its add-ons) based on the static Wpsso::$cf array.
+				 */
 				$pkg_info  = $this->p->util->get_pkg_info();	// Uses a local cache.
-				$check_url = $this->p->util->get_admin_url( 'um-general?wpsso-action=check_for_updates' );
+				$check_url = $this->p->util->get_admin_url( 'um-general?wpsso-action=check_for_updates' );	// Returns a sanitized URL.
 				$check_url = wp_nonce_url( $check_url, WpssoAdmin::get_nonce_action(), WPSSO_NONCE_NAME );
 
 				// translators: %1$s is the URL, %2$s is the short plugin name.
@@ -2552,6 +2589,10 @@ if ( ! class_exists( 'WpssoAdmin' ) ) {
 				$this->p->debug->mark();
 			}
 
+			/*
+			 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+			 * add-ons) based on the static Wpsso::$cf array.
+			 */
 			$pkg_info     = $this->p->util->get_pkg_info();	// Uses a local cache.
 			$action_links = array();
 

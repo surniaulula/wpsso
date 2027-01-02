@@ -153,7 +153,7 @@ if ( ! class_exists( 'WpssoUpgradeMeta' ) ) {
 
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 

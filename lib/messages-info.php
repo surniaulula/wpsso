@@ -51,7 +51,8 @@ if ( ! class_exists( 'WpssoMessagesInfo' ) ) {
 
 					$um_info       = $this->p->cf[ 'plugin' ][ 'wpssoum' ];
 					$um_info_name  = _x( $um_info[ 'name' ], 'plugin name', 'wpsso' );
-					$um_addon_link = $this->p->util->get_admin_url( 'addons#wpssoum', $um_info_name );
+					$um_addon_link = $this->p->util->get_admin_url( 'addons#wpssoum',
+						$um_info_name );	// Returns a link with escaped values.
 
 					$text = '<blockquote class="top-info">';
 
@@ -73,7 +74,8 @@ if ( ! class_exists( 'WpssoMessagesInfo' ) ) {
 
 					$um_info            = $this->p->cf[ 'plugin' ][ 'wpssoum' ];
 					$um_info_name       = _x( $um_info[ 'name' ], 'plugin name', 'wpsso' );
-					$licenses_page_link = $this->p->util->get_admin_url( 'licenses', _x( 'Premium Licenses', 'lib file description', 'wpsso' ) );
+					$licenses_page_link = $this->p->util->get_admin_url( 'licenses',
+						_x( 'Premium Licenses', 'lib file description', 'wpsso' ) );	// Returns a link with escaped values.
 
 					$text = '<blockquote class="top-info">';
 
@@ -169,7 +171,8 @@ if ( ! class_exists( 'WpssoMessagesInfo' ) ) {
 
 						$wcmd_info        = $this->p->cf[ 'plugin' ][ 'wpssowcmd' ];
 						$wcmd_name_transl = _x( $wcmd_info[ 'name' ], 'plugin name', 'wpsso' );
-						$wcmd_addons_link = $this->p->util->get_admin_url( 'addons#wpssowcmd', $wcmd_name_transl );
+						$wcmd_addons_link = $this->p->util->get_admin_url( 'addons#wpssowcmd',
+							$wcmd_name_transl );	// Returns a link with escaped values.
 						// translators: Please ignore - translation uses a different text domain.
 						$used_for_variations = __( 'Used for variations', 'woocommerce' );
 
@@ -254,7 +257,8 @@ if ( ! class_exists( 'WpssoMessagesInfo' ) ) {
 
 				case 'info-image_dimensions':
 
-					$tools_page_link = $this->p->util->get_admin_url( 'tools', _x( 'Tools and Actions', 'lib file description', 'wpsso' ) );
+					$tools_page_link = $this->p->util->get_admin_url( 'tools',
+						_x( 'Tools and Actions', 'lib file description', 'wpsso' ) );	// Returns a link with escaped values.
 
 					$text = '<blockquote class="top-info">';
 

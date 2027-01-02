@@ -30,7 +30,7 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -1313,12 +1313,14 @@ if ( ! class_exists( 'WpssoOptions' ) ) {
 				if ( 'site_org_logo' === $img_prefix ) {
 
 					$option_label = _x( 'Organization Logo URL', 'option label', 'wpsso' );
-					$option_link  = $this->p->util->get_admin_url( 'essential', $option_label );
+					$option_link  = $this->p->util->get_admin_url( 'essential',
+						$option_label );	// Returns a link with escaped values.
 
 				} elseif ( 'site_org_banner' === $img_prefix ) {
 
 					$option_label  = _x( 'Organization Banner URL', 'option label', 'wpsso' );
-					$option_link   = $this->p->util->get_admin_url( 'essential', $option_label );
+					$option_link   = $this->p->util->get_admin_url( 'essential',
+						$option_label );	// Returns a link with escaped values.
 				}
 
 				if ( empty( $first_image_url ) ) {

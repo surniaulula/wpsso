@@ -36,7 +36,7 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 		 */
 		public function __construct( &$plugin ) {
 
-			$this->p =& $plugin;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
 
 			if ( $this->p->debug->enabled ) {
 
@@ -247,7 +247,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-check-img-dims-disabled':
 
 						$opt_label = _x( 'Image Dimension Checks', 'option label', 'wpsso' );
-						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $opt_label );
+						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+							$opt_label );	// Returns a link with escaped values.
 
 						$text = '<p class="top">';
 
@@ -266,7 +267,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-content-filters-disabled':
 
 						$opt_label = _x( 'Use Filtered Content', 'option label', 'wpsso' );
-						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $opt_label );
+						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+							$opt_label );	// Returns a link with escaped values.
 
 						$text = '<p class="top">';
 
@@ -318,22 +320,22 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 							if ( current_user_can( 'manage_options' ) ) {
 
 								$image_dim_opt_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
-									_x( 'Image Dimension Checks', 'option label', 'wpsso' ) );
+									_x( 'Image Dimension Checks', 'option label', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$attached_img_opt_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
-									_x( 'Consider Attached Images', 'option label', 'wpsso' ) );
+									_x( 'Consider Attached Images', 'option label', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$content_img_opt_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
-									_x( 'Consider Content Images', 'option label', 'wpsso' ) );
+									_x( 'Consider Content Images', 'option label', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$upscale_opt_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
-									_x( 'Upscale Media Library Images', 'option label', 'wpsso' ) );
+									_x( 'Upscale Media Library Images', 'option label', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$percent_opt_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
-									_x( 'Maximum Image Upscale Percent', 'option label', 'wpsso' ) );
+									_x( 'Maximum Image Upscale Percent', 'option label', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$image_sizes_tab_link = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_image_sizes',
-									_x( 'Image Sizes', 'lib file description', 'wpsso' ) );
+									_x( 'Image Sizes', 'lib file description', 'wpsso' ) ); // Returns a link with escaped values.
 
 								$text .= ' <p><strong>';
 
@@ -438,7 +440,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-pro-not-installed':
 
 						$licenses_page_text = _x( 'Premium Licenses', 'lib file description', 'wpsso' );
-						$licenses_page_link = $this->p->util->get_admin_url( 'licenses', $licenses_page_text );
+						$licenses_page_link = $this->p->util->get_admin_url( 'licenses',
+							$licenses_page_text );	// Returns a link with escaped values.
 
 						$text = sprintf( __( 'An Authentication ID for %1$s has been entered in the %2$s settings page but the plugin has not been installed yet.', 'wpsso' ), '<b>' . $info[ 'name' ] . '</b>', $licenses_page_link, $this->pkg_pro_transl ) . ' ';
 
@@ -449,7 +452,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-pro-not-updated':
 
 						$licenses_page_text = _x( 'Premium Licenses', 'lib file description', 'wpsso' );
-						$licenses_page_link = $this->p->util->get_admin_url( 'licenses', $licenses_page_text );
+						$licenses_page_link = $this->p->util->get_admin_url( 'licenses',
+							$licenses_page_text );	// Returns a link with escaped values.
 
 						$text = sprintf( __( 'An Authentication ID for %1$s has been entered in the %2$s settings page but the %3$s version has not been installed yet.', 'wpsso' ), '<b>' . $info[ 'name' ] . '</b>', $licenses_page_link, $this->pkg_pro_transl ) . ' ';
 
@@ -465,7 +469,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-ratings-reviews-wc-enabled':
 
 						$opt_label        = _x( 'Ratings and Reviews Service', 'option label', 'wpsso' );
-						$opt_link         = $this->p->util->get_admin_url( 'advanced#sucom-tabset_services-tab_ratings_reviews', $opt_label );
+						$opt_link         = $this->p->util->get_admin_url( 'advanced#sucom-tabset_services-tab_ratings_reviews',
+							$opt_label );	// Returns a link with escaped values.
 						$wc_settings_url  = get_admin_url( $blog_id = null, 'admin.php?page=wc-settings&tab=products' );
 						$svc_label_transl = empty( $info[ 'svc_title_transl' ] ) ?
 							_x( 'ratings and reviews', 'tooltip fragment', 'wpsso' ) : $info[ 'svc_title_transl' ];
@@ -493,10 +498,12 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 						$um_info_name = _x( $um_info[ 'name' ], 'plugin name', 'wpsso' );
 
 						$addons_page_text = _x( 'Plugin Add-ons', 'lib file description', 'wpsso' );
-						$addons_page_link = $this->p->util->get_admin_url( 'addons#wpssoum', $addons_page_text );
+						$addons_page_link = $this->p->util->get_admin_url( 'addons#wpssoum',
+							$addons_page_text );	// Returns a link with escaped values.
 
 						$licenses_page_text = _x( 'Premium Licenses', 'lib file description', 'wpsso' );
-						$licenses_page_link = $this->p->util->get_admin_url( 'licenses', $licenses_page_text );
+						$licenses_page_link = $this->p->util->get_admin_url( 'licenses',
+							$licenses_page_text );	// Returns a link with escaped values.
 
 						$search_url = get_admin_url( $blog_id = null, 'plugins.php' );
 						$search_url = add_query_arg( array( 's' => $um_info[ 'slug' ] ), $search_url );
@@ -527,7 +534,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 						$um_rec_version       = WpssoConfig::$cf[ 'um' ][ 'rec_version' ];
 						$um_check_updates     = _x( 'Check for Plugin Updates', 'submit button', 'wpsso' );
 						$tools_page_text      = _x( 'Tools and Actions', 'lib file description', 'wpsso' );
-						$tools_page_link      = $this->p->util->get_admin_url( 'tools', $tools_page_text );
+						$tools_page_link      = $this->p->util->get_admin_url( 'tools',
+							$tools_page_text );	// Returns a link with escaped values.
 						$wp_updates_page_text = __( 'Dashboard' ) . ' &gt; ' . __( 'Updates' );
 						$wp_updates_page_link = '<a href="' . admin_url( 'update-core.php' ) . '">' . $wp_updates_page_text . '</a>';
 
@@ -564,7 +572,7 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 								_x( 'SSO', 'menu title', 'wpsso' ) . ' &gt; ' .
 								_x( 'Advanced Settings', 'lib file description', 'wpsso' ) . ' &gt; ' .
 								_x( 'Attributes and Metadata', 'metabox title', 'wpsso' ) . ' &gt; ' .
-								_x( 'Product Attributes', 'metabox tab', 'wpsso' ) );
+								_x( 'Product Attributes', 'metabox tab', 'wpsso' ) );	// Returns a link with escaped values.
 
 							$text .= sprintf( __( '%1$s can read additional WooCommerce product attributes: %2$s.',
 								'wpsso' ), $this->p_name, '<strong>' . $suggest_list . '</strong>' ) . ' ';
@@ -578,7 +586,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					case 'notice-wc-inherit-featured-disabled':
 
 						$opt_label = _x( 'Inherit Featured Image', 'option label', 'wpsso' );
-						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $opt_label );
+						$opt_link  = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+							$opt_label );	// Returns a link with escaped values.
 
 						$text = '<p class="top">';
 
@@ -628,7 +637,7 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 
 					case 'column-purchase-wpsso':
 
-						$advanced_page_url = $this->p->util->get_admin_url( 'advanced' );
+						$advanced_page_url = $this->p->util->get_admin_url( 'advanced' );	// Returns a sanitized URL.
 
 						$text = '<p><strong>' . sprintf( __( 'The %s plugin includes:', 'wpsso' ), $info[ 'name_pro' ] ) . '</strong></p>';
 
@@ -1157,6 +1166,10 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 						$this->p->debug->log( 'setting properties' );
 					}
 
+					/*
+					 * WpssoUtil->get_pkg_info() returns a multi-dimensional array of known keys (for WPSSO Core and all its
+					 * add-ons) based on the static Wpsso::$cf array.
+					 */
 					$this->pkg_info        = $this->p->util->get_pkg_info();	// Uses a local cache.
 					$this->p_name          = $this->pkg_info[ 'wpsso' ][ 'name' ];
 					$this->p_name_pro      = $this->pkg_info[ 'wpsso' ][ 'name_pro' ];
@@ -1255,7 +1268,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					$opt_key          = 'seo_title';
 					$opt_val_transl   = _x( $this->p->cf[ 'form' ][ 'document_title' ][ $opt_key ], 'option value', 'wpsso' );
 					$opt_label_transl = _x( 'Webpage Title Tag', 'option label', 'wpsso' );
-					$opt_link         = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration', $opt_label_transl );
+					$opt_link         = $this->p->util->get_admin_url( 'advanced#sucom-tabset_plugin-tab_integration',
+						$opt_label_transl );	// Returns a link with escaped values.
 
 					$html = sprintf( __( 'Modifications disabled (%1$s option not "%2$s").', 'wpsso' ), $opt_link, $opt_val_transl );
 				}
@@ -1308,7 +1322,7 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 					_x( 'SSO', 'menu title', 'wpsso' ) . ' &gt; ' .
 					_x( 'Advanced Settings', 'lib file description', 'wpsso' ) . ' &gt; ' .
 					_x( 'HTML Tags', 'metabox title', 'wpsso' ) . ' &gt; ' .
-					_x( 'SEO / Other', 'metabox tab', 'wpsso' ) );
+					_x( 'SEO / Other', 'metabox tab', 'wpsso' ) );	// Returns a link with escaped values.
 
 				return ' ' . sprintf( __( 'Note that the <code>%s</code> HTML tag is currently disabled.', 'wpsso' ), $mt_name ) . ' ' .
 					sprintf( __( 'You can re-enable this option under the %s tab.', 'wpsso' ), $seo_other_tab_link );
@@ -1341,7 +1355,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 				return '';
 			}
 
-			$ext_name_link = $this->p->util->get_admin_url( 'addons#' . $ext, $this->p->cf[ 'plugin' ][ $ext ][ 'name' ] );
+			$ext_name_link = $this->p->util->get_admin_url( 'addons#' . $ext,
+				$this->p->cf[ 'plugin' ][ $ext ][ 'name' ] );	// Returns a link with escaped values.
 
 			return ' ' . sprintf( _x( 'Activating the %s add-on is recommended to manage the values for this option.', 'wpsso' ), $ext_name_link );
 		}
@@ -1373,7 +1388,8 @@ if ( ! class_exists( 'WpssoMessages' ) ) {
 		public function pin_img_disabled( $extra_css_class = '' ) {
 
 			$opt_label = _x( 'Add Hidden Image for Pinterest', 'option label', 'wpsso' );
-			$opt_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_social_search-tab_pinterest', $opt_label );
+			$opt_link  = $this->p->util->get_admin_url( 'general#sucom-tabset_social_search-tab_pinterest',
+				$opt_label );	// Returns a link with escaped values.
 
 			// translators: %s is the option name, linked to its settings page.
 			$text = sprintf( __( 'Modifications disabled (%s option is disabled).', 'wpsso' ), $opt_link );

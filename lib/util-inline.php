@@ -24,11 +24,13 @@ if ( ! class_exists( 'WpssoUtilInline' ) ) {
 
 		/*
 		 * Instantiated by WpssoUtil->__construct().
+		 *
+		 * See WpssoUtil->set_util_instances()
 		 */
 		public function __construct( &$plugin, &$util ) {
 
-			$this->p =& $plugin;
-			$this->u =& $util;
+			$this->p =& $plugin;	// Same as `$this->p = Wpsso::get_instance()`.
+			$this->u =& $util;	// Same as `$this->p = Wpsso::get_instance()->util`
 
 			if ( $this->p->debug->enabled ) {
 
